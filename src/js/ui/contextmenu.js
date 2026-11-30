@@ -71,6 +71,8 @@ function showMenu(x, y, items, o) {
                     }
                 },
                 h("span", {class: "ctxlbl"}, (isCheck ? (it.checked ? "✓ " : "\u2003") : "") + it.label + (it.submenu ? " ▸" : "")),
+                it.swatches ? h("span", {class: "ctxswatches", "aria-hidden": "true"},
+                    ...it.swatches.map(c => h("span", {class: "ctxswatch", style: `background:${c}`}))) : null,
                 it.kbd ? h("kbd", {class: "ctxkbd"}, it.kbd) : null);
             if (!it.disabled) buttons.push(b);
             return b;

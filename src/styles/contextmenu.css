@@ -61,3 +61,17 @@
     margin: 4px 6px;
     background: var(--line2)
 }
+
+.ctxmenu .ctxswatches {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px
+}
+
+.ctxmenu .ctxswatch {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    box-shadow: inset 0 0 0 1px color-mix(in oklab, var(--fg) 22%, transparent)
+}

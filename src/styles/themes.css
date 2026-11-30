@@ -1,123 +1,183 @@
-/* Point-CAD theme — 10 colours, themes: light, dark, valentines, stPatricks, independenceDay, halloween, thanksgiving, christmas */
+/* Point-CAD theme — 10 colours, themes: light, warm, sakura, oceanic, solarized, lavender, dark, synthwave, cyberAmber, nordic, emerald, crimson, highContrast */
 :root {
-    --color-canvas: oklch(97.11% 0.00805 278.64);
-    --color-brand: oklch(58.493% 0.2322 280.29);
-    --color-accent-cyan: oklch(73.459% 0.15887 236.36);
-    --color-accent-pink: oklch(69.371% 0.22137 356.75);
-    --color-surface-1: oklch(100% 0 89.88);
-    --color-text: oklch(22.302% 0.03796 271.81);
-    --color-text-muted: oklch(55.229% 0.05361 275.47);
-    --color-danger: oklch(62.557% 0.19334 23.03);
-    --color-accent-mint: oklch(82.692% 0.15491 170.07);
-    --color-accent-gold: oklch(86.249% 0.13495 80.96);
+  --color-canvas: oklch(97.11% 0.00805 278.64);
+  --color-brand: oklch(58.493% 0.2322 280.29);
+  --color-accent-cyan: oklch(73.459% 0.15887 236.36);
+  --color-accent-pink: oklch(69.371% 0.22137 356.75);
+  --color-surface-1: oklch(99.364% 0.003 278.57);
+  --color-text: oklch(22.151% 0.01607 275.47);
+  --color-text-muted: oklch(54.984% 0.05361 275.47);
+  --color-danger: oklch(58.797% 0.19908 23);
+  --color-accent-mint: oklch(81.9% 0.14771 168.84);
+  --color-accent-gold: oklch(85.8% 0.13009 80.52);
 }
 @media (prefers-color-scheme: dark) {
-    :root {
-        --color-canvas: oklch(13.122% 0.01647 276.19);
-        --color-brand: oklch(67.973% 0.17634 284.74);
-        --color-accent-cyan: oklch(80.822% 0.13535 222.42);
-        --color-accent-pink: oklch(73.939% 0.19409 348.42);
-        --color-surface-1: oklch(20.841% 0.03985 275.91);
-        --color-text: oklch(94.234% 0.0176 279.05);
-        --color-text-muted: oklch(66.089% 0.05244 277.26);
-        --color-danger: oklch(70.135% 0.19013 21.2);
-        --color-accent-mint: oklch(82.692% 0.15491 170.07);
-        --color-accent-gold: oklch(86.249% 0.13495 80.96);
-    }
-}
-[data-theme="light"] {
-    --color-canvas: oklch(97.11% 0.00805 278.64);
-    --color-brand: oklch(58.493% 0.2322 280.29);
-    --color-accent-cyan: oklch(73.459% 0.15887 236.36);
-    --color-accent-pink: oklch(69.371% 0.22137 356.75);
-    --color-surface-1: oklch(100% 0 89.88);
-    --color-text: oklch(22.302% 0.03796 271.81);
-    --color-text-muted: oklch(55.229% 0.05361 275.47);
-    --color-danger: oklch(62.557% 0.19334 23.03);
-    --color-accent-mint: oklch(82.692% 0.15491 170.07);
-    --color-accent-gold: oklch(86.249% 0.13495 80.96);
-}
-[data-theme="dark"] {
+  :root {
     --color-canvas: oklch(13.122% 0.01647 276.19);
     --color-brand: oklch(67.973% 0.17634 284.74);
     --color-accent-cyan: oklch(80.822% 0.13535 222.42);
     --color-accent-pink: oklch(73.939% 0.19409 348.42);
-    --color-surface-1: oklch(20.841% 0.03985 275.91);
-    --color-text: oklch(94.234% 0.0176 279.05);
-    --color-text-muted: oklch(66.089% 0.05244 277.26);
-    --color-danger: oklch(70.135% 0.19013 21.2);
-    --color-accent-mint: oklch(82.692% 0.15491 170.07);
-    --color-accent-gold: oklch(86.249% 0.13495 80.96);
+    --color-surface-1: oklch(20.581% 0.03833 276.39);
+    --color-text: oklch(94.167% 0.02066 276.43);
+    --color-text-muted: oklch(66.295% 0.05558 276.43);
+    --color-danger: oklch(70.076% 0.18398 23);
+    --color-accent-mint: oklch(81.9% 0.14771 168.84);
+    --color-accent-gold: oklch(85.8% 0.13009 80.52);
+  }
 }
-[data-theme="valentines"] {
-    --color-canvas: oklch(97.847% 0.01102 3.49);
-    --color-brand: oklch(58.584% 0.22204 17.58);
-    --color-accent-cyan: oklch(71.919% 0.16898 13.43);
-    --color-accent-pink: oklch(64.503% 0.2154 16.44);
-    --color-surface-1: oklch(100% 0 89.88);
-    --color-text: oklch(20.962% 0.05835 6.09);
-    --color-text-muted: oklch(50.331% 0.08006 2.58);
-    --color-danger: oklch(57.71% 0.21516 27.33);
-    --color-accent-mint: oklch(82.692% 0.15491 170.07);
-    --color-accent-gold: oklch(86.249% 0.13495 80.96);
+[data-theme="light"] {
+  --color-canvas: oklch(97.11% 0.00805 278.64);
+  --color-brand: oklch(58.493% 0.2322 280.29);
+  --color-accent-cyan: oklch(73.459% 0.15887 236.36);
+  --color-accent-pink: oklch(69.371% 0.22137 356.75);
+  --color-surface-1: oklch(99.364% 0.003 278.57);
+  --color-text: oklch(22.151% 0.01607 275.47);
+  --color-text-muted: oklch(54.984% 0.05361 275.47);
+  --color-danger: oklch(58.797% 0.19908 23);
+  --color-accent-mint: oklch(81.9% 0.14771 168.84);
+  --color-accent-gold: oklch(85.8% 0.13009 80.52);
 }
-[data-theme="stPatricks"] {
-    --color-canvas: oklch(97.969% 0.01233 157.01);
-    --color-brand: oklch(52.73% 0.1371 150.07);
-    --color-accent-cyan: oklch(69.587% 0.14907 162.48);
-    --color-accent-pink: oklch(79.524% 0.16167 86.05);
-    --color-surface-1: oklch(100% 0 89.88);
-    --color-text: oklch(24.077% 0.04899 153.26);
-    --color-text-muted: oklch(52.333% 0.06358 155.35);
-    --color-danger: oklch(62.557% 0.19334 23.03);
-    --color-accent-mint: oklch(82.692% 0.15491 170.07);
-    --color-accent-gold: oklch(86.249% 0.13495 80.96);
+[data-theme="warm"] {
+  --color-canvas: oklch(91.5% 0.036 76);
+  --color-brand: oklch(46% 0.15 152);
+  --color-accent-cyan: oklch(56% 0.13 195);
+  --color-accent-pink: oklch(52% 0.145 322);
+  --color-surface-1: oklch(95% 0.01 74);
+  --color-text: oklch(22% 0.03 64);
+  --color-text-muted: oklch(45.5% 0.032 64);
+  --color-danger: oklch(51% 0.175 23);
+  --color-accent-mint: oklch(81.9% 0.14771 168.84);
+  --color-accent-gold: oklch(85.8% 0.13009 80.52);
 }
-[data-theme="independenceDay"] {
-    --color-canvas: oklch(97.305% 0.007 268.55);
-    --color-brand: oklch(48.82% 0.21717 264.38);
-    --color-accent-cyan: oklch(58.762% 0.13887 241.97);
-    --color-accent-pink: oklch(57.71% 0.21516 27.33);
-    --color-surface-1: oklch(100% 0 89.88);
-    --color-text: oklch(20.768% 0.03982 265.75);
-    --color-text-muted: oklch(49.818% 0.05404 262.21);
-    --color-danger: oklch(57.71% 0.21516 27.33);
-    --color-accent-mint: oklch(82.692% 0.15491 170.07);
-    --color-accent-gold: oklch(86.249% 0.13495 80.96);
+[data-theme="sakura"] {
+  --color-canvas: oklch(90.5% 0.052 352);
+  --color-brand: oklch(48% 0.195 356);
+  --color-accent-cyan: oklch(55% 0.125 162);
+  --color-accent-pink: oklch(56% 0.205 340);
+  --color-surface-1: oklch(94% 0.012 350);
+  --color-text: oklch(21.5% 0.034 346);
+  --color-text-muted: oklch(44.5% 0.036 346);
+  --color-danger: oklch(50% 0.18 23);
+  --color-accent-mint: oklch(81.9% 0.14771 168.84);
+  --color-accent-gold: oklch(85.8% 0.13009 80.52);
 }
-[data-theme="halloween"] {
-    --color-canvas: oklch(13.122% 0.01754 305.61);
-    --color-brand: oklch(70.223% 0.20044 45.1);
-    --color-accent-cyan: oklch(62.685% 0.23254 303.9);
-    --color-accent-pink: oklch(76.814% 0.2044 130.85);
-    --color-surface-1: oklch(19.565% 0.0381 297.3);
-    --color-text: oklch(95.86% 0.01998 308.23);
-    --color-text-muted: oklch(66.386% 0.07156 302.98);
-    --color-danger: oklch(66.892% 0.21892 20.91);
-    --color-accent-mint: oklch(82.692% 0.15491 170.07);
-    --color-accent-gold: oklch(86.249% 0.13495 80.96);
+[data-theme="oceanic"] {
+  --color-canvas: oklch(90% 0.048 216);
+  --color-brand: oklch(46% 0.175 252);
+  --color-accent-cyan: oklch(58% 0.14 205);
+  --color-accent-pink: oklch(56% 0.155 48);
+  --color-surface-1: oklch(93.5% 0.012 220);
+  --color-text: oklch(21.5% 0.032 232);
+  --color-text-muted: oklch(44% 0.034 232);
+  --color-danger: oklch(50% 0.175 23);
+  --color-accent-mint: oklch(81.9% 0.14771 168.84);
+  --color-accent-gold: oklch(85.8% 0.13009 80.52);
 }
-[data-theme="thanksgiving"] {
-    --color-canvas: oklch(97.729% 0.01021 81.8);
-    --color-brand: oklch(55.528% 0.14551 49);
-    --color-accent-cyan: oklch(66.584% 0.15742 58.32);
-    --color-accent-pink: oklch(44.369% 0.16132 26.9);
-    --color-surface-1: oklch(99.447% 0.00569 84.57);
-    --color-text: oklch(23.237% 0.04168 57.53);
-    --color-text-muted: oklch(51.624% 0.04713 61.72);
-    --color-danger: oklch(57.71% 0.21516 27.33);
-    --color-accent-mint: oklch(82.692% 0.15491 170.07);
-    --color-accent-gold: oklch(86.249% 0.13495 80.96);
+[data-theme="solarized"] {
+  --color-canvas: oklch(91.5% 0.062 92);
+  --color-brand: oklch(45% 0.135 198);
+  --color-accent-cyan: oklch(54% 0.13 220);
+  --color-accent-pink: oklch(52% 0.16 350);
+  --color-surface-1: oklch(95% 0.014 88);
+  --color-text: oklch(22% 0.032 84);
+  --color-text-muted: oklch(45.5% 0.032 84);
+  --color-danger: oklch(50.5% 0.175 23);
+  --color-accent-mint: oklch(81.9% 0.14771 168.84);
+  --color-accent-gold: oklch(85.8% 0.13009 80.52);
 }
-[data-theme="christmas"] {
-    --color-canvas: oklch(15.93% 0.02175 160.82);
-    --color-brand: oklch(63.683% 0.20785 25.33);
-    --color-accent-cyan: oklch(72.275% 0.19201 149.58);
-    --color-accent-pink: oklch(79.524% 0.16167 86.05);
-    --color-surface-1: oklch(23.842% 0.03592 157.16);
-    --color-text: oklch(96.624% 0.01893 157.88);
-    --color-text-muted: oklch(69.505% 0.05684 157.14);
-    --color-danger: oklch(69.095% 0.19869 23.91);
-    --color-accent-mint: oklch(82.692% 0.15491 170.07);
-    --color-accent-gold: oklch(86.249% 0.13495 80.96);
+[data-theme="lavender"] {
+  --color-canvas: oklch(89.5% 0.056 294);
+  --color-brand: oklch(45.5% 0.2 288);
+  --color-accent-cyan: oklch(55% 0.135 235);
+  --color-accent-pink: oklch(54% 0.155 340);
+  --color-surface-1: oklch(93% 0.014 292);
+  --color-text: oklch(21% 0.034 288);
+  --color-text-muted: oklch(43.5% 0.036 288);
+  --color-danger: oklch(49.5% 0.175 23);
+  --color-accent-mint: oklch(81.9% 0.14771 168.84);
+  --color-accent-gold: oklch(85.8% 0.13009 80.52);
+}
+[data-theme="dark"] {
+  --color-canvas: oklch(13.122% 0.01647 276.19);
+  --color-brand: oklch(67.973% 0.17634 284.74);
+  --color-accent-cyan: oklch(80.822% 0.13535 222.42);
+  --color-accent-pink: oklch(73.939% 0.19409 348.42);
+  --color-surface-1: oklch(20.581% 0.03833 276.39);
+  --color-text: oklch(94.167% 0.02066 276.43);
+  --color-text-muted: oklch(66.295% 0.05558 276.43);
+  --color-danger: oklch(70.076% 0.18398 23);
+  --color-accent-mint: oklch(81.9% 0.14771 168.84);
+  --color-accent-gold: oklch(85.8% 0.13009 80.52);
+}
+[data-theme="synthwave"] {
+  --color-canvas: oklch(22% 0.095 292);
+  --color-brand: oklch(73% 0.24 348);
+  --color-accent-cyan: oklch(82% 0.135 192);
+  --color-accent-pink: oklch(75% 0.21 325);
+  --color-surface-1: oklch(28% 0.09 288);
+  --color-text: oklch(95% 0.018 295);
+  --color-text-muted: oklch(75.5% 0.035 295);
+  --color-danger: oklch(72.53% 0.16999 23);
+  --color-accent-mint: oklch(81.9% 0.14771 168.84);
+  --color-accent-gold: oklch(85.8% 0.13009 80.52);
+}
+[data-theme="cyberAmber"] {
+  --color-canvas: oklch(23% 0.065 48);
+  --color-brand: oklch(82.5% 0.175 84);
+  --color-accent-cyan: oklch(78% 0.135 244);
+  --color-accent-pink: oklch(76% 0.165 36);
+  --color-surface-1: oklch(29% 0.065 54);
+  --color-text: oklch(95% 0.018 68);
+  --color-text-muted: oklch(75.5% 0.032 68);
+  --color-danger: oklch(72.53% 0.16999 23);
+  --color-accent-mint: oklch(81.9% 0.14771 168.84);
+  --color-accent-gold: oklch(85.8% 0.13009 80.52);
+}
+[data-theme="nordic"] {
+  --color-canvas: oklch(24.5% 0.072 244);
+  --color-brand: oklch(84% 0.135 198);
+  --color-accent-cyan: oklch(80% 0.13 220);
+  --color-accent-pink: oklch(79% 0.145 18);
+  --color-surface-1: oklch(31.572% 0.07 238);
+  --color-text: oklch(95.5% 0.016 232);
+  --color-text-muted: oklch(77% 0.028 232);
+  --color-danger: oklch(73.154% 0.16498 23);
+  --color-accent-mint: oklch(81.9% 0.14771 168.84);
+  --color-accent-gold: oklch(85.8% 0.13009 80.52);
+}
+[data-theme="emerald"] {
+  --color-canvas: oklch(23.5% 0.068 164);
+  --color-brand: oklch(84% 0.165 142);
+  --color-accent-cyan: oklch(81% 0.13 182);
+  --color-accent-pink: oklch(79% 0.145 317);
+  --color-surface-1: oklch(30.059% 0.068 160);
+  --color-text: oklch(95% 0.016 158);
+  --color-text-muted: oklch(76% 0.028 158);
+  --color-danger: oklch(73.154% 0.16499 23);
+  --color-accent-mint: oklch(81.9% 0.14771 168.84);
+  --color-accent-gold: oklch(85.8% 0.13009 80.52);
+}
+[data-theme="crimson"] {
+  --color-canvas: oklch(22.5% 0.082 16);
+  --color-brand: oklch(78% 0.185 42);
+  --color-accent-cyan: oklch(83% 0.125 200);
+  --color-accent-pink: oklch(77% 0.175 352);
+  --color-surface-1: oklch(28.5% 0.078 20);
+  --color-text: oklch(95% 0.016 24);
+  --color-text-muted: oklch(75.5% 0.028 24);
+  --color-danger: oklch(72.53% 0.16999 23);
+  --color-accent-mint: oklch(81.9% 0.14771 168.84);
+  --color-accent-gold: oklch(85.8% 0.13009 80.52);
+}
+[data-theme="highContrast"] {
+  --color-canvas: oklch(11% 0.005 261);
+  --color-brand: oklch(90% 0.175 95);
+  --color-accent-cyan: oklch(85% 0.135 205);
+  --color-accent-pink: oklch(80% 0.175 340);
+  --color-surface-1: oklch(18% 0.008 261);
+  --color-text: oklch(98.5% 0.004 258);
+  --color-text-muted: oklch(80% 0.006 258);
+  --color-danger: oklch(71.309% 0.17997 23);
+  --color-accent-mint: oklch(81.9% 0.14771 168.84);
+  --color-accent-gold: oklch(85.8% 0.13009 80.52);
 }

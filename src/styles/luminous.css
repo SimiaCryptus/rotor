@@ -14,14 +14,15 @@
 }
 
 @media (prefers-color-scheme: dark) {
-     :root:not([data-theme="light"]) {
+    :root:not([data-color-scheme]):not([data-theme="light"]) {
         --edge: inset 0 1px 0 rgba(255, 255, 255, .09), inset 0 0 0 1px rgba(255, 255, 255, .035);
         --glow: 0 0 0 1px color-mix(in oklab, var(--acc) 22%, transparent), 0 24px 64px -18px color-mix(in oklab, var(--acc) 50%, transparent);
     }
 }
+:root[data-color-scheme="dark"],
 [data-theme="dark"] {
-     --edge: inset 0 1px 0 rgba(255, 255, 255, .09), inset 0 0 0 1px rgba(255, 255, 255, .035);
-     --glow: 0 0 0 1px color-mix(in oklab, var(--acc) 22%, transparent), 0 24px 64px -18px color-mix(in oklab, var(--acc) 50%, transparent);
+    --edge: inset 0 1px 0 rgba(255, 255, 255, .09), inset 0 0 0 1px rgba(255, 255, 255, .035);
+    --glow: 0 0 0 1px color-mix(in oklab, var(--acc) 22%, transparent), 0 24px 64px -18px color-mix(in oklab, var(--acc) 50%, transparent);
 }
 
 @keyframes rotateAng { to { --ang: 360deg } }

@@ -7,8 +7,9 @@
   "scripts": {
     "build": "node build.mjs",
     "build:debug": "node build.mjs --no-minify",
-     "dev": "node build.mjs --watch",
-     "serve:drive": "npx --yes http-server dist/drive -p 8080 -c-1"
+    "dev": "node build.mjs --watch",
+    "serve:drive": "npx --yes http-server dist/drive -p 8080 -c-1",
+    "theme:solve": "node .themecad/themecad.mjs solve theme.themecad.js --strict --json"
   },
   "dependencies": {
     "@milkdown/core": "^7.5.0",
