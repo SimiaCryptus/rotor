@@ -6,12 +6,13 @@ export const API_KEY = __GOOGLE_API_KEY__;
 export const APP_ID = __GOOGLE_APP_ID__;
 
 // drive.file: access only to files the user opens/creates with Rotor or picks in the Picker.
-export const SCOPES = "https://www.googleapis.com/auth/drive.file";
+export const SCOPES = 'https://www.googleapis.com/auth/drive.file';
 
 // Must match the Drive UI integration registered in the Cloud console.
-export const MIME = "application/vnd.rotor+json";
-export const EXT = ".rotor";
+export const MIME = 'application/vnd.rotor+json';
+export const EXT = '.rotor';
 
 // Drive needs a real origin (OAuth), so the Drive build is inert under file:// (e.g. a downloaded copy).
-export const driveAvailable = () => DRIVE_BUILD &&
-    (location.protocol === "https:" || /^(localhost|127\.0\.0\.1)$/.test(location.hostname));
+export const driveAvailable = () =>
+  DRIVE_BUILD &&
+  (location.protocol === 'https:' || /^(localhost|127\.0\.0\.1)$/.test(location.hostname));

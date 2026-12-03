@@ -2,7 +2,7 @@
 
 ## The core idea
 
-A note is not in a folder or on a page. It has *coordinates* on named dimensions.
+A note is not in a folder or on a page. It has _coordinates_ on named dimensions.
 You look at the same notes through any pair of dimensions, or nested groups of them.
 Creating, moving, renaming and deleting happen directly in that view. See [views.md](views.md) for the precise rules.
 
@@ -34,14 +34,14 @@ They are not part of undo, so undoing a typo never un-rotates your view.
 - Switch with the number keys `1`–`9`, or via **View ▸ Saved views**.
 - **Save current layout as a view…** duplicates the active view under a new name.
 - Per-view options:
-  - *Show empty rows and columns*
-  - *Show unassigned (—) bucket*
-  - *Cell display*: **Stack** (cards), **List** (first line only) or **Count** (heat-shaded number)
-  - *Sort within cells*: oldest first, recently modified, or A–Z
+  - _Show empty rows and columns_
+  - _Show unassigned (—) bucket_
+  - _Cell display_: **Stack** (cards), **List** (first line only) or **Count** (heat-shaded number)
+  - _Sort within cells_: oldest first, recently modified, or A–Z
 - **Filters** come in two kinds:
   - whitelist, shown as `Dimension = value`;
   - blacklist, shown as `Dimension ≠ value`.
-- Right-click a header for *Show only* / *Hide*. Filter chips on the Filter shelf offer value checklists.
+- Right-click a header for _Show only_ / _Hide_. Filter chips on the Filter shelf offer value checklists.
 
 ## Notes
 
@@ -104,4 +104,4 @@ Details in [storage.md](storage.md).
 
 ## Starter notebook
 
-First run opens a small *Starter notebook*: a Topic and Status dimension, a Week date dimension (parked on the Unused shelf), six notes that explain the app by example, and two views. **File ▸ New empty notebook…** starts from scratch.
+First run opens a small _Starter notebook_: a Topic and Status dimension, a Week date dimension (parked on the Unused shelf), six notes that explain the app by example, and two views. **File ▸ New empty notebook…** starts from scratch.

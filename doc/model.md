@@ -1,6 +1,6 @@
 # Data model
 
-The notebook (the *cube*) is one JSON document. Everything else, including the grid, is derived from it.
+The notebook (the _cube_) is one JSON document. Everything else, including the grid, is derived from it.
 
 ## Document format: `rotor/1`
 
@@ -13,22 +13,46 @@ The notebook (the *cube*) is one JSON document. Everything else, including the g
   "savedAt": "2026-01-14T18:22:05.000Z",
   "savedRev": 140,
   "dimensions": [
-    { "id": "d_topic", "name": "Topic", "kind": "categorical", "note": "Optional Markdown description",
-      "values": [ { "id": "v_ai", "label": "AI", "note": "Optional description" } ] },
-    { "id": "d_week", "name": "Week", "kind": "date", "source": "created", "granularity": "week", "values": [] }
+    {
+      "id": "d_topic",
+      "name": "Topic",
+      "kind": "categorical",
+      "note": "Optional Markdown description",
+      "values": [{ "id": "v_ai", "label": "AI", "note": "Optional description" }]
+    },
+    {
+      "id": "d_week",
+      "name": "Week",
+      "kind": "date",
+      "source": "created",
+      "granularity": "week",
+      "values": []
+    }
   ],
   "items": [
-    { "id": "i_1a2b3c4d",
+    {
+      "id": "i_1a2b3c4d",
       "content": "Markdown text",
       "coords": { "d_topic": ["v_ai"] },
       "created": "2026-01-14T17:05:11.000Z",
-      "modified": "2026-01-14T17:09:40.000Z" }
+      "modified": "2026-01-14T17:09:40.000Z"
+    }
   ],
   "views": [
-    { "id": "w_main", "name": "Topic × Status",
-      "rows": ["d_topic"], "cols": ["d_status"],
-      "pages": {}, "excludes": {},
-      "options": { "showEmpty": true, "showUnassigned": true, "cellMode": "stack", "sort": "created" } }
+    {
+      "id": "w_main",
+      "name": "Topic × Status",
+      "rows": ["d_topic"],
+      "cols": ["d_status"],
+      "pages": {},
+      "excludes": {},
+      "options": {
+        "showEmpty": true,
+        "showUnassigned": true,
+        "cellMode": "stack",
+        "sort": "created"
+      }
+    }
   ],
   "activeView": "w_main"
 }
@@ -36,48 +60,48 @@ The notebook (the *cube*) is one JSON document. Everything else, including the g
 
 ### Document fields
 
-| Field | Meaning |
-|---|---|
-| `format` | Must start with `rotor/`. A higher major version triggers a warning on load. |
-| `id` | Identity of the notebook. The browser working copy is keyed by it, and it links an embedded copy to its local copy. |
-| `title` | Shown in the header and used for file names. |
-| `rev` | Incremented on every committed change, including undo and redo. Used for conflict detection. |
-| `savedAt`, `savedRev` | Set when saved to a file. `rev − savedRev` drives the "changes not in a file" nudge. |
-| `activeView` | ID of the current view. |
+| Field                 | Meaning                                                                                                             |
+| --------------------- | ------------------------------------------------------------------------------------------------------------------- |
+| `format`              | Must start with `rotor/`. A higher major version triggers a warning on load.                                        |
+| `id`                  | Identity of the notebook. The browser working copy is keyed by it, and it links an embedded copy to its local copy. |
+| `title`               | Shown in the header and used for file names.                                                                        |
+| `rev`                 | Incremented on every committed change, including undo and redo. Used for conflict detection.                        |
+| `savedAt`, `savedRev` | Set when saved to a file. `rev − savedRev` drives the "changes not in a file" nudge.                                |
+| `activeView`          | ID of the current view.                                                                                             |
 
 ### Dimensions
 
-| Field | Meaning |
-|---|---|
-| `kind` | `categorical`, `ordinal` or `date`. |
-| `values[]` | `{id, label, note?}` in display order. Always empty for date dimensions. |
-| `source` | Date dimensions only: the item timestamp field to bucket (default `created`). |
+| Field         | Meaning                                                                             |
+| ------------- | ----------------------------------------------------------------------------------- |
+| `kind`        | `categorical`, `ordinal` or `date`.                                                 |
+| `values[]`    | `{id, label, note?}` in display order. Always empty for date dimensions.            |
+| `source`      | Date dimensions only: the item timestamp field to bucket (default `created`).       |
 | `granularity` | Date dimensions only: `day`, `week`, `month`, `quarter` or `year` (default `week`). |
-| `note` | Optional Markdown description. |
+| `note`        | Optional Markdown description.                                                      |
 
 ### Items
 
-| Field | Meaning |
-|---|---|
-| `content` | Markdown source, stored exactly as typed. |
-| `coords` | Map of dimension ID → array of value IDs. A missing key or empty array means unassigned. |
-| `created`, `modified` | ISO timestamps. `modified` changes on content or coordinate edits. |
-| `enc` | Present on encrypted notes: the ciphertext envelope (see [crypto.md](crypto.md)). `content` then holds a placeholder. |
-| `provenance` | Present on notes created or rewritten by an accepted agent proposal: `{agent, model, at, sources[], edited?}`. |
+| Field                 | Meaning                                                                                                               |
+| --------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| `content`             | Markdown source, stored exactly as typed.                                                                             |
+| `coords`              | Map of dimension ID → array of value IDs. A missing key or empty array means unassigned.                              |
+| `created`, `modified` | ISO timestamps. `modified` changes on content or coordinate edits.                                                    |
+| `enc`                 | Present on encrypted notes: the ciphertext envelope (see [crypto.md](crypto.md)). `content` then holds a placeholder. |
+| `provenance`          | Present on notes created or rewritten by an accepted agent proposal: `{agent, model, at, sources[], edited?}`.        |
 
 `provenance` is informational. `sources` is history, not a reference, so it may name notes that no longer exist. Editing the note by hand sets `edited: true`. The ✦ badge hides from then on, but the field stays.
 
 ### Views
 
-| Field | Meaning |
-|---|---|
-| `rows`, `cols` | Ordered dimension IDs; nesting goes left to right. |
-| `pages` | Whitelist filter: `{dimId: [valueId \| null]}`. Only notes with at least one listed value are shown. `null` stands for the unassigned bucket. An empty array on a Filter-shelf dimension means "no restriction yet". |
-| `excludes` | Blacklist filter, same shape. Notes with any listed value are hidden. Optional. |
-| `options.showEmpty` | Show rows and columns with no notes. |
-| `options.showUnassigned` | Include the `—` bucket. |
-| `options.cellMode` | `stack` (default), `list` or `count`. |
-| `options.sort` | `created` (default), `modified` or `alpha`. |
+| Field                    | Meaning                                                                                                                                                                                                              |
+| ------------------------ | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `rows`, `cols`           | Ordered dimension IDs; nesting goes left to right.                                                                                                                                                                   |
+| `pages`                  | Whitelist filter: `{dimId: [valueId \| null]}`. Only notes with at least one listed value are shown. `null` stands for the unassigned bucket. An empty array on a Filter-shelf dimension means "no restriction yet". |
+| `excludes`               | Blacklist filter, same shape. Notes with any listed value are hidden. Optional.                                                                                                                                      |
+| `options.showEmpty`      | Show rows and columns with no notes.                                                                                                                                                                                 |
+| `options.showUnassigned` | Include the `—` bucket.                                                                                                                                                                                              |
+| `options.cellMode`       | `stack` (default), `list` or `count`.                                                                                                                                                                                |
+| `options.sort`           | `created` (default), `modified` or `alpha`.                                                                                                                                                                          |
 
 A view contains no content. Deleting a view never touches notes.
 
@@ -104,7 +128,7 @@ The UI additionally keeps dimension names unique (case-insensitive) when you add
 All document changes go through `commit(mutator, {coalesceKey?})` in `store.js`:
 
 1. Clone the document, apply the mutator to the clone, run the invariants.
-2. If valid: increment `rev`, push the *previous* document on the undo stack (max 200), clear the redo stack, persist, re-render.
+2. If valid: increment `rev`, push the _previous_ document on the undo stack (max 200), clear the redo stack, persist, re-render.
 3. Commits with the same `coalesceKey` within 1 s share one undo entry. This is how typing in a note becomes a single step.
 
 An accepted agent proposal is a single `commit`, so it undoes in one step.

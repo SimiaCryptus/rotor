@@ -13,15 +13,15 @@ Rotor works in three layers: an automatic **working copy** in the browser, expli
 
 ### localStorage keys
 
-| Key | Contents |
-|---|---|
-| `rotor:<docId>` | Working copy of a notebook |
-| `rotor:last` | ID of the most recent notebook |
-| `rotor:snap:<docId>:<ms>` | Snapshots |
-| `rotorui:editor`, `rotorui:panel` | Editor window and panel layout (preferences) |
-| `rotorai:*` | Agent settings, key, consent and log ([agents.md](agents.md)) |
+| Key                               | Contents                                                      |
+| --------------------------------- | ------------------------------------------------------------- |
+| `rotor:<docId>`                   | Working copy of a notebook                                    |
+| `rotor:last`                      | ID of the most recent notebook                                |
+| `rotor:snap:<docId>:<ms>`         | Snapshots                                                     |
+| `rotorui:editor`, `rotorui:panel` | Editor window and panel layout (preferences)                  |
+| `rotorai:*`                       | Agent settings, key, consent and log ([agents.md](agents.md)) |
 
-Under `file://`, some browsers share `localStorage` between *all* local HTML files, so remembered API keys there are shared too.
+Under `file://`, some browsers share `localStorage` between _all_ local HTML files, so remembered API keys there are shared too.
 
 ## Snapshots
 
@@ -72,12 +72,12 @@ Opening a file **replaces** the current notebook (not undoable). The previous no
 
 `Ctrl/Cmd+S` and the Save button:
 
-| Situation | Action |
-|---|---|
-| Drive build, notebook linked to a Drive file | Save to Drive |
-| Installed PWA | Save as `.rotor` |
-| Drive build, not linked | Save to Drive (creates a file) |
-| Otherwise | Save as HTML |
+| Situation                                    | Action                         |
+| -------------------------------------------- | ------------------------------ |
+| Drive build, notebook linked to a Drive file | Save to Drive                  |
+| Installed PWA                                | Save as `.rotor`               |
+| Drive build, not linked                      | Save to Drive (creates a file) |
+| Otherwise                                    | Save as HTML                   |
 
 The palette's `/save` chooses between `.rotor` (installed) and HTML only. Use `/drive save` for Drive.
 

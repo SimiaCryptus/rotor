@@ -65,18 +65,18 @@ Rotations (`setView`, `switchView`) take the same route minus the undo stack: th
 
 `build.mjs` bundles `src/js/main.js` as an IIFE for each target, bundles the CSS, then fills the template slots:
 
-| Slot | Replaced with |
-|---|---|
-| `@rotor:csp` | The target's Content Security Policy |
-| `/*@rotor:css*/` | Bundled CSS |
-| `/*@rotor:js*/` | Bundled JavaScript (`</script` escaped) |
+| Slot             | Replaced with                           |
+| ---------------- | --------------------------------------- |
+| `@rotor:csp`     | The target's Content Security Policy    |
+| `/*@rotor:css*/` | Bundled CSS                             |
+| `/*@rotor:js*/`  | Bundled JavaScript (`</script` escaped) |
 
 Targets:
 
-| Target | Output | Notes |
-|---|---|---|
-| standalone | `dist/rotor.html` | `__DRIVE__ = false`; no Google code paths active |
-| drive | `dist/drive/index.html` | `__DRIVE__ = true`; Google IDs injected from the environment |
+| Target     | Output                  | Notes                                                        |
+| ---------- | ----------------------- | ------------------------------------------------------------ |
+| standalone | `dist/rotor.html`       | `__DRIVE__ = false`; no Google code paths active             |
+| drive      | `dist/drive/index.html` | `__DRIVE__ = true`; Google IDs injected from the environment |
 
 Build-time `define`s: `__DRIVE__`, `__GOOGLE_CLIENT_ID__`, `__GOOGLE_API_KEY__`, `__GOOGLE_APP_ID__`.
 

@@ -42,7 +42,7 @@ enough that a designer understands _why_ each rule exists. §3 defines every fie
 short form of where each one surfaces:
 
 | document field (§3)                                                              | in the UI                                | in the generated guide               |
-|----------------------------------------------------------------------------------|------------------------------------------|--------------------------------------|
+| -------------------------------------------------------------------------------- | ---------------------------------------- | ------------------------------------ |
 | `pcad` (top level, beside `doc`)                                                 | **Script** window                        | §11, and _Save .pcad_                |
 | `project`, `prefix`, `format`, `scope`, `switchMode`, `defaultTheme`, `fallback` | **Handoff › Project & emitter**          | title, file names, _At a glance_, §3 |
 | `summary`                                                                        | **Handoff › Migration guide › Summary**  | §1                                   |
@@ -91,7 +91,7 @@ go — they are markdown — and assemble the file in §2.11.
 Scan every matched file. Extract each colour literal together with its context:
 
 | record          | contents                                                                                                                                                        |
-|-----------------|-----------------------------------------------------------------------------------------------------------------------------------------------------------------|
+| --------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `literal`       | the text as written (`#3b5bdb`, `rgb(59 91 219)`, `hsl(…)`, `oklch(…)`, `rebeccapurple`, …)                                                                     |
 | `file:line`     | location (all occurrences)                                                                                                                                      |
 | `selector`      | the rule's selector, with pseudo-classes (`a:hover`, `.btn:disabled`)                                                                                           |
@@ -145,7 +145,7 @@ emitter and the sample stylesheet already use; extend it (`danger`, `success`, `
 `info`, `focusRing`, `selection`, `codeBg`, …) rather than inventing synonyms.
 
 | token         | typical evidence                                                           | usual role  |
-|---------------|----------------------------------------------------------------------------|-------------|
+| ------------- | -------------------------------------------------------------------------- | ----------- |
 | `canvas`      | `background` of `html`/`body`; the most common background                  | anchor      |
 | `brand`       | primary button background, logo colour, the hue links share                | anchor      |
 | `surface1..n` | container backgrounds that differ from `canvas` mostly in `L`              | derived     |
@@ -179,7 +179,7 @@ rule only if it holds within tolerance **in every theme found** (or is an access
 floor). Record the numbers in the document.
 
 | relation                         | how to detect                                                     | tolerance              | PCS                                              |
-|----------------------------------|-------------------------------------------------------------------|------------------------|--------------------------------------------------|
+| -------------------------------- | ----------------------------------------------------------------- | ---------------------- | ------------------------------------------------ |
 | even lightness ramp              | successive `dL` between `canvas, surface1, surface2, …` are equal | ±0.01 in `L`           | `dL A B = stepL` per step, `stepL` a variable    |
 | hue family                       | hue angles within a small arc                                     | ±5° (±10° if `C<0.05`) | `lock H ref A B C`                               |
 | equal chroma                     | `C` values equal                                                  | ±0.005                 | `lock C ref A B`                                 |
@@ -365,30 +365,30 @@ For the worked example in §6 the light block reads:
 ```css
 /* Point-CAD theme — 10 colours, themes: light, dark */
 :root {
-    --color-canvas: oklch(98% 0.005 90);
-    --color-brand: oklch(52.556% 0.19879 268.04);
-    --color-surface-1: oklch(94% 0.0059 88.4);
-    --color-surface-2: oklch(90% 0.0059 88.4);
-    --color-surface-3: oklch(86% 0.0059 88.4);
-    --color-text: oklch(45.075% 0.01 260);
-    --color-text-muted: oklch(55.422% 0.01 260);
-    --color-border: oklch(65.449% 0.01 260);
-    --color-accent: oklch(52.556% 0.12 88.04);
-    --color-link: oklch(52.556% 0.19879 268.04);
+  --color-canvas: oklch(98% 0.005 90);
+  --color-brand: oklch(52.556% 0.19879 268.04);
+  --color-surface-1: oklch(94% 0.0059 88.4);
+  --color-surface-2: oklch(90% 0.0059 88.4);
+  --color-surface-3: oklch(86% 0.0059 88.4);
+  --color-text: oklch(45.075% 0.01 260);
+  --color-text-muted: oklch(55.422% 0.01 260);
+  --color-border: oklch(65.449% 0.01 260);
+  --color-accent: oklch(52.556% 0.12 88.04);
+  --color-link: oklch(52.556% 0.19879 268.04);
 }
 
 @media (prefers-color-scheme: dark) {
-    :root {
-        /* dark theme, same ten properties */
-    }
+  :root {
+    /* dark theme, same ten properties */
+  }
 }
 
 [data-theme='light'] {
-    /* same as :root */
+  /* same as :root */
 }
 
 [data-theme='dark'] {
-    /* same as the media block */
+  /* same as the media block */
 }
 ```
 
@@ -506,71 +506,72 @@ observed values):
 
 ```css
 body {
-    margin: 0;
-    padding: 20px;
-    font: 14px/1.5 system-ui,
+  margin: 0;
+  padding: 20px;
+  font:
+    14px/1.5 system-ui,
     sans-serif;
-    background: var(--color-canvas, #fdfcf9);
-    color: var(--color-text, #222);
+  background: var(--color-canvas, #fdfcf9);
+  color: var(--color-text, #222);
 }
 
 h2 {
-    margin: 0 0 4px;
-    font-size: 20px;
+  margin: 0 0 4px;
+  font-size: 20px;
 }
 
 .muted {
-    color: var(--color-text-muted, #666);
+  color: var(--color-text-muted, #666);
 }
 
 a {
-    color: var(--color-link, #36c);
+  color: var(--color-link, #36c);
 }
 
 .card {
-    background: var(--color-surface-1, #f1efe9);
-    border: 1px solid var(--color-border, #ccc);
-    border-radius: 8px;
-    padding: 12px;
-    margin: 12px 0;
+  background: var(--color-surface-1, #f1efe9);
+  border: 1px solid var(--color-border, #ccc);
+  border-radius: 8px;
+  padding: 12px;
+  margin: 12px 0;
 }
 
 .card .card {
-    background: var(--color-surface-2, #e4e1d9);
+  background: var(--color-surface-2, #e4e1d9);
 }
 
 .card .card .card {
-    background: var(--color-surface-3, #d7d3c9);
+  background: var(--color-surface-3, #d7d3c9);
 }
 
 .btn {
-    display: inline-block;
-    background: var(--color-accent, #c60);
-    color: var(--color-canvas, #fff);
-    border-radius: 6px;
-    padding: 6px 12px;
-    font-weight: 600;
+  display: inline-block;
+  background: var(--color-accent, #c60);
+  color: var(--color-canvas, #fff);
+  border-radius: 6px;
+  padding: 6px 12px;
+  font-weight: 600;
 }
 ```
 
 ```html
 <h2>Sample page</h2>
 <p>
-    Body text on <code>canvas</code>.
-    <span class="muted">Secondary text uses <code>textMuted</code>.</span> A <a href="#">link</a> sits
-    on the brand hue.
+  Body text on <code>canvas</code>.
+  <span class="muted">Secondary text uses <code>textMuted</code>.</span> A <a href="#">link</a> sits
+  on the brand hue.
 </p>
 <div class="card">
-    <b>surface1</b>
-    <div class="card">
-        <b>surface2</b>
-        <div class="card"><b>surface3</b> — three even lightness steps.</div>
-    </div>
+  <b>surface1</b>
+  <div class="card">
+    <b>surface2</b>
+    <div class="card"><b>surface3</b> — three even lightness steps.</div>
+  </div>
 </div>
 <p><span class="btn">Accent action</span></p>
 <p class="muted">
-    Every colour above is a solved point in OKLab; edit an anchor or a rule in the script window and
-    re-solve.
+  Every colour above is a solved point in OKLab; edit an anchor or a rule in the script window and
+  re-solve.
 </p>
 ```
 
@@ -579,74 +580,77 @@ a {
 ```html
 <!doctype html>
 <html lang="en">
-<head>
-    <meta charset="utf-8"/>
-    <meta name="viewport" content="width=device-width, initial-scale=1"/>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
     <title>... — theme designer harness</title>
     <style>
-        html, body {
-            margin: 0;
-            height: 100%;
-            background: #15181f;
-            color: #e8ecf3;
-            font: 14px/1.4 system-ui, sans-serif;
-        }
+      html,
+      body {
+        margin: 0;
+        height: 100%;
+        background: #15181f;
+        color: #e8ecf3;
+        font:
+          14px/1.4 system-ui,
+          sans-serif;
+      }
 
-        point-cad {
-            display: block;
-            width: 100%;
-            height: 100%;
-        }
+      point-cad {
+        display: block;
+        width: 100%;
+        height: 100%;
+      }
     </style>
-</head>
-<body>
-<point-cad
-        id="cad"
-        panels="swatches,preview,handoff,variables,points,constraints,script,solve"
-></point-cad>
-<pre id="boot-error"></pre>
+  </head>
+  <body>
+    <point-cad
+      id="cad"
+      panels="swatches,preview,handoff,variables,points,constraints,script,solve"
+    ></point-cad>
+    <pre id="boot-error"></pre>
 
-<script type="application/json" id="theme-doc">
-    {
-      "generator": "analyze.op",
-      "generated": "2025-01-01T00:00:00Z",
-      "pcad": "# theme_design — one colour model, two themes\nspace oklab\nunits none deg\ngamut srgb\n…",
-      "doc": {
-        "project": "My app",
-        "prefix": "color-",
-        "format": "oklch",
-        "scope": ":root",
-        "switchMode": "media,attribute",
-        "defaultTheme": "",
-        "fallback": false,
-        "preview": {
-          "html": "<h2>Sample page</h2>…",
-          "css": "body { background: var(--color-canvas, #fdfcf9); … }"
+    <script type="application/json" id="theme-doc">
+      {
+        "generator": "analyze.op",
+        "generated": "2025-01-01T00:00:00Z",
+        "pcad": "# theme_design — one colour model, two themes\nspace oklab\nunits none deg\ngamut srgb\n…",
+        "doc": {
+          "project": "My app",
+          "prefix": "color-",
+          "format": "oklch",
+          "scope": ":root",
+          "switchMode": "media,attribute",
+          "defaultTheme": "",
+          "fallback": false,
+          "preview": {
+            "html": "<h2>Sample page</h2>…",
+            "css": "body { background: var(--color-canvas, #fdfcf9); … }"
+          }
         }
       }
-    }
-</script>
+    </script>
 
-<script type="module">
-    // Adjust this single constant if the Point-CAD library lives elsewhere.
-    const HARNESS_URL =
-            'https://math.cognotik.com/experiments/point-cad/extensions/theme/ui/harness.js';
-    try {
-        const {bootHarness} = await import(HARNESS_URL);
+    <script type="module">
+      // Adjust this single constant if the Point-CAD library lives elsewhere.
+      const HARNESS_URL =
+        'https://math.cognotik.com/experiments/point-cad/extensions/theme/ui/harness.js';
+      try {
+        const { bootHarness } = await import(HARNESS_URL);
         await bootHarness(document.getElementById('cad'));
-    } catch (err) {
+      } catch (err) {
         const el = document.getElementById('boot-error');
         el.style.display = 'block';
         el.textContent =
-                'Could not load the theme-designer harness from "' +
-                HARNESS_URL +
-                '".\n' +
-                'Edit HARNESS_URL at the bottom of this file to point at\n' +
-                'extensions/theme/ui/harness.js, then reload.\n\n' +
-                err;
-    }
-</script>
-</body>
+          'Could not load the theme-designer harness from "' +
+          HARNESS_URL +
+          '".\n' +
+          'Edit HARNESS_URL at the bottom of this file to point at\n' +
+          'extensions/theme/ui/harness.js, then reload.\n\n' +
+          err;
+      }
+    </script>
+  </body>
 </html>
 ```
 
@@ -673,4 +677,3 @@ a {
   `loaded embedded sketch` line). Escape `"`, `\` and newlines in
   `pcad`, and `</` as `<\/`.
   those in §4; `index.html` must open with no errors in the log.
-

@@ -1,16 +1,16 @@
 // ThemeCAD theme module — load in the ThemeCAD UI (Open… or ?src=<url>)
 // or solve directly to CSS with: node themecad.mjs solve <this-file>
 export default {
-  project: "Rotor",
+  project: 'Rotor',
 
   output: {
-    css: "src/styles/themes.css",
-    manifest: "src/styles/themes.js",
-    prefix: "color-",
-    format: "oklch",
-    scope: ":root",
-    switchMode: ["media", "attribute"],
-    defaultTheme: "light",
+    css: 'src/styles/themes.css',
+    manifest: 'src/styles/themes.js',
+    prefix: 'color-',
+    format: 'oklch',
+    scope: ':root',
+    switchMode: ['media', 'attribute'],
+    defaultTheme: 'light',
     fallback: false,
   },
 
