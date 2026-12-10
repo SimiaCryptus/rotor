@@ -3,68 +3,167 @@
   "slug": "01-cube-and-rotation",
   "title": "Episode 1 — The Note Cube & Rotation",
   "projectName": "Rotor",
-  "generatedAt": "2026-12-10T09:12:33.393Z",
-  "clockOriginEpochMs": 1796893946495,
+  "generatedAt": "2026-12-10T11:55:58.703Z",
+  "clockOriginEpochMs": 1796903675876,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 6898
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 76760,
+    "rawVideoDurationMs": 76240
   },
   "segments": {
-    "introSplash": null,
+    "introSplash": {
+      "startMs": 10,
+      "endMs": 2531,
+      "durationMs": 2521,
+      "label": "The Note Cube & Rotation"
+    },
     "gameplay": {
-      "startMs": 0,
-      "endMs": 6898,
-      "durationMs": 6898,
+      "startMs": 2531,
+      "endMs": 72432,
+      "durationMs": 69901,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 72432,
+      "endMs": 76302,
+      "durationMs": 3870,
+      "label": "Explore Rotor · Cube Notebook"
+    },
     "sections": [
       {
         "title": "Episode 1: The note cube, rotation, display modes, and saved views",
         "status": "passed",
         "startMs": 0,
-        "endMs": 6876,
-        "durationMs": 6918
+        "endMs": 76305,
+        "durationMs": 76414
       }
     ]
   },
   "events": [
     {
+      "kind": "splash_intro",
+      "label": "The Note Cube & Rotation",
+      "startMs": 10,
+      "endMs": 2531,
+      "box": {
+        "x": 165.1,
+        "y": 308.5,
+        "width": 1109.7,
+        "height": 405,
+        "normX": 0.1147,
+        "normY": 0.3085,
+        "normWidth": 0.7706,
+        "normHeight": 0.405
+      },
+      "data": {
+        "badge": "Episode 1",
+        "title": "The Note Cube & Rotation",
+        "subtitle": "See the same notes from any angle by rotating dimensions across rows and columns.",
+        "commands": [
+          "Ctrl+T Transpose",
+          "Cell Modes",
+          "Saved Views"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2521
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2846,
+      "endMs": 10046,
+      "durationMs": 7200,
+      "data": {
+        "cueIndex": 1,
+        "text": "Welcome to Rotor, a single-file notebook where your notes live in a multi-dimensional cube instead of rigid folders.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
       "kind": "screenshot",
       "label": "starter-cube",
-      "startMs": 388,
-      "endMs": 1192,
+      "startMs": 10520,
+      "endMs": 11682,
       "data": {
         "slug": "starter-cube",
         "narrative": "Starter notebook projected as Topic × Status, showing multi-topic echo badges.",
         "imageRelPath": "screenshots/01-starter-cube.png",
         "index": 1
       },
-      "id": 1,
-      "durationMs": 804
+      "id": 3,
+      "durationMs": 1162
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 11682,
+      "endMs": 20882,
+      "durationMs": 9200,
+      "data": {
+        "cueIndex": 2,
+        "text": "Here is the starter notebook projected as Topic on the rows and Status across the columns. A note belonging to two topics displays an echo icon.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 4
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 21339,
+      "endMs": 29499,
+      "durationMs": 8160,
+      "data": {
+        "cueIndex": 3,
+        "text": "Watch what happens when we rotate the cube. Pressing Control T transposes rows and columns with a smooth layout animation.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 5
     },
     {
       "kind": "screenshot",
       "label": "transposed-grid",
-      "startMs": 1221,
-      "endMs": 2365,
+      "startMs": 29974,
+      "endMs": 30984,
       "data": {
         "slug": "transposed-grid",
         "narrative": "Transposed grid with Status on rows and Topic on columns.",
         "imageRelPath": "screenshots/02-transposed-grid.png",
         "index": 2
       },
-      "id": 2,
-      "durationMs": 1144
+      "id": 6,
+      "durationMs": 1010
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 30984,
+      "endMs": 39864,
+      "durationMs": 8880,
+      "data": {
+        "cueIndex": 4,
+        "text": "You can switch cell display modes on the fly: from full cards, to a compact list of first lines, to a pure count matrix for high-level overviews.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
     },
     {
       "kind": "select",
       "label": "Cell display mode",
-      "startMs": 2366,
-      "endMs": 2426,
+      "startMs": 30984,
+      "endMs": 34351,
       "point": {
         "x": 1221,
         "y": 78.3,
@@ -89,14 +188,14 @@
       "data": {
         "value": "list"
       },
-      "id": 3,
-      "durationMs": 60
+      "id": 8,
+      "durationMs": 3367
     },
     {
       "kind": "select",
       "label": "Cell display mode",
-      "startMs": 2426,
-      "endMs": 2459,
+      "startMs": 34861,
+      "endMs": 38132,
       "point": {
         "x": 1221,
         "y": 78.3,
@@ -121,28 +220,28 @@
       "data": {
         "value": "count"
       },
-      "id": 4,
-      "durationMs": 33
+      "id": 9,
+      "durationMs": 3271
     },
     {
       "kind": "screenshot",
       "label": "count-mode",
-      "startMs": 2463,
-      "endMs": 3557,
+      "startMs": 40326,
+      "endMs": 41396,
       "data": {
         "slug": "count-mode",
         "narrative": "Count matrix cell mode for high-level overview of note distribution.",
         "imageRelPath": "screenshots/03-count-mode.png",
         "index": 3
       },
-      "id": 5,
-      "durationMs": 1094
+      "id": 10,
+      "durationMs": 1070
     },
     {
       "kind": "select",
       "label": "Cell display mode",
-      "startMs": 3557,
-      "endMs": 3583,
+      "startMs": 41396,
+      "endMs": 44764,
       "point": {
         "x": 1221,
         "y": 78.3,
@@ -167,14 +266,61 @@
       "data": {
         "value": "stack"
       },
-      "id": 6,
-      "durationMs": 26
+      "id": 11,
+      "durationMs": 3368
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 44764,
+      "endMs": 51164,
+      "durationMs": 6400,
+      "data": {
+        "cueIndex": 5,
+        "text": "Let's rotate again using the command palette to place Week on the rows, grouping every note by when it was created.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 12
+    },
+    {
+      "kind": "click",
+      "label": "palIn",
+      "startMs": 49110,
+      "endMs": 50026,
+      "point": {
+        "x": 720,
+        "y": 171.4,
+        "normX": 0.5,
+        "normY": 0.1714
+      },
+      "box": {
+        "x": 437.7,
+        "y": 146.9,
+        "width": 564.5,
+        "height": 49,
+        "normX": 0.304,
+        "normY": 0.1469,
+        "normWidth": 0.392,
+        "normHeight": 0.049
+      },
+      "target": {
+        "tag": "input",
+        "id": "palIn",
+        "ariaLabel": "Command"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 44829
+      },
+      "id": 13,
+      "durationMs": 916
     },
     {
       "kind": "type",
       "label": "palIn",
-      "startMs": 3623,
-      "endMs": 3650,
+      "startMs": 50026,
+      "endMs": 50683,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -199,28 +345,42 @@
       "data": {
         "text": "rows week"
       },
-      "id": 7,
-      "durationMs": 27
+      "id": 14,
+      "durationMs": 657
     },
     {
       "kind": "screenshot",
       "label": "week-on-rows",
-      "startMs": 3673,
-      "endMs": 4662,
+      "startMs": 51634,
+      "endMs": 52535,
       "data": {
         "slug": "week-on-rows",
         "narrative": "Nested rows with Status and Week after pivoting via the command palette.",
         "imageRelPath": "screenshots/04-week-on-rows.png",
         "index": 4
       },
-      "id": 8,
-      "durationMs": 989
+      "id": 15,
+      "durationMs": 901
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 52535,
+      "endMs": 60775,
+      "durationMs": 8240,
+      "data": {
+        "cueIndex": 6,
+        "text": "Rotor also lets you jump instantly between saved views. Here is the Status-only layout, and back to Topic by Status.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 16
     },
     {
       "kind": "click",
       "label": "View",
-      "startMs": 4662,
-      "endMs": 5017,
+      "startMs": 55215,
+      "endMs": 56066,
       "point": {
         "x": 140.8,
         "y": 26.1,
@@ -243,21 +403,22 @@
         "text": "View"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 52535
       },
-      "id": 9,
-      "durationMs": 355
+      "id": 17,
+      "durationMs": 851
     },
     {
       "kind": "click",
       "label": "Saved views ▸",
-      "startMs": 5017,
-      "endMs": 5392,
+      "startMs": 59687,
+      "endMs": 60385,
       "point": {
         "x": 255.7,
-        "y": 382.7,
+        "y": 395.6,
         "normX": 0.1776,
-        "normY": 0.3827
+        "normY": 0.3956
       },
       "box": {
         "x": 124.8,
@@ -275,21 +436,22 @@
         "text": "Saved views ▸"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 56066
       },
-      "id": 10,
-      "durationMs": 375
+      "id": 18,
+      "durationMs": 698
     },
     {
       "kind": "click",
       "label": "Status only 2",
-      "startMs": 5392,
-      "endMs": 5788,
+      "startMs": 63845,
+      "endMs": 64613,
       "point": {
         "x": 228.2,
-        "y": 122.2,
+        "y": 129.4,
         "normX": 0.1585,
-        "normY": 0.1222
+        "normY": 0.1294
       },
       "box": {
         "x": 123.9,
@@ -307,24 +469,73 @@
         "text": "Status only 2"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 60385
       },
-      "id": 11,
-      "durationMs": 396
+      "id": 19,
+      "durationMs": 768
     },
     {
       "kind": "screenshot",
       "label": "saved-view-return",
-      "startMs": 5804,
-      "endMs": 6875,
+      "startMs": 65702,
+      "endMs": 66765,
       "data": {
         "slug": "saved-view-return",
         "narrative": "Switched back to the saved Topic × Status view.",
         "imageRelPath": "screenshots/05-saved-view-return.png",
         "index": 5
       },
-      "id": 12,
-      "durationMs": 1071
+      "id": 20,
+      "durationMs": 1063
+    },
+    {
+      "kind": "narration",
+      "label": "cue-7",
+      "startMs": 66765,
+      "endMs": 71965,
+      "durationMs": 5200,
+      "data": {
+        "cueIndex": 7,
+        "text": "One underlying cube of notes, rotated into any projection in an instant.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 21
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Rotor · Cube Notebook",
+      "startMs": 72432,
+      "endMs": 76302,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Rotor · Cube Notebook",
+        "repoUrl": "https://github.com/SimiaCryptus/Rotor",
+        "installCmd": "npm install && npm run build && open dist/rotor.html",
+        "theme": "system",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 22,
+      "durationMs": 3870
     }
   ]
 }

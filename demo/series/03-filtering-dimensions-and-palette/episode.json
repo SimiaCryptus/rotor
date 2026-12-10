@@ -3,14 +3,23 @@
   "slug": "03-filtering-dimensions-and-palette",
   "title": "Episode 3 — Dimensions, Filtering & Command Palette",
   "projectName": "Rotor",
-  "generatedAt": "2026-12-10T09:12:50.979Z",
+  "generatedAt": "2026-12-10T11:59:17.366Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
     "sectionsFailed": 0,
     "screenshots": 5
   },
-  "video": null,
+  "video": {
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "ttsProvider": "elevenlabs",
+    "ttsVoice": "eVbXsk380msCd98VvvmQ",
+    "ttsModel": "eleven_v4",
+    "durationSec": 98.12,
+    "cueCount": 8
+  },
   "timelineRelPath": "timeline.json",
   "sections": [
     {
@@ -48,7 +57,7 @@
           "alt": "Saved the custom Priority × Status layout as Priority Board."
         }
       ],
-      "durationMs": 7621
+      "durationMs": 97755
     }
   ]
 }

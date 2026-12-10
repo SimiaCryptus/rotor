@@ -1,0 +1,47 @@
+<template>
+  <style>
+    #root { position: absolute; inset: 0; pointer-events: none; font-family: Inter, sans-serif; }
+    .banner-pill {
+      position: absolute;
+      left: 112px;
+      bottom: 96px;
+      padding: 18px 28px;
+      border-radius: 16px;
+      background: color-mix(in oklch, var(--bgSurface, #151829) 92%, transparent);
+      border-left: 5px solid var(--brandColor, #8e82ff);
+      color: var(--textColor, #eceeff);
+    }
+    .banner-eyebrow {
+      font-size: 16px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accentColor, #52d8f8);
+      margin-bottom: 4px;
+    }
+    .banner-title { font-size: 30px; font-weight: 700; margin: 0; }
+  </style>
+  <div id="root" data-composition-id="banner-4" data-width="1920" data-height="1080">
+    <div class="banner-pill">
+      <div class="banner-eyebrow" data-layout-ignore></div>
+      <div class="banner-title"></div>
+    </div>
+  </div>
+  <script>
+    (() => {
+      const vars = {"eyebrow":"04 · Rotor","title":"AES Encryption, Themes & Portable Saving"};
+      const hostRoot =
+        document.querySelector('[data-composition-id="banner-4"] > #root') ||
+        document.querySelector('#root[data-composition-id="banner-4"]');
+      if (!hostRoot) return;
+      hostRoot.querySelector(".banner-eyebrow").textContent = vars.eyebrow || "";
+      hostRoot.querySelector(".banner-title").textContent = vars.title || "";
+
+      const pill = hostRoot.querySelector(".banner-pill");
+      const tl = gsap.timeline({ paused: true });
+      tl.fromTo(pill, { opacity: 0, x: -36 }, { opacity: 1, x: 0, duration: 0.32, ease: "power3.out" }, 0.05)
+        .to(pill, { opacity: 0, x: -24, duration: 0.28, ease: "power2.in" }, 2.55);
+      window.__timelines["banner-4"] = tl;
+    })();
+  </script>
+</template>

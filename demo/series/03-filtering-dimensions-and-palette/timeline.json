@@ -3,40 +3,144 @@
   "slug": "03-filtering-dimensions-and-palette",
   "title": "Episode 3 — Dimensions, Filtering & Command Palette",
   "projectName": "Rotor",
-  "generatedAt": "2026-12-10T09:12:50.978Z",
-  "clockOriginEpochMs": 1796893963371,
+  "generatedAt": "2026-12-10T11:59:17.364Z",
+  "clockOriginEpochMs": 1796903851587,
   "viewport": {
     "width": 1440,
     "height": 1000
   },
   "video": {
-    "durationMs": 7606
+    "videoRelPath": "video.mp4",
+    "srtRelPath": "video.srt",
+    "vttRelPath": "video.vtt",
+    "durationMs": 98120,
+    "rawVideoDurationMs": 97600
   },
   "segments": {
-    "introSplash": null,
+    "introSplash": {
+      "startMs": 1,
+      "endMs": 2485,
+      "durationMs": 2484,
+      "label": "Dimensions, Filtering & Command Palette"
+    },
     "gameplay": {
-      "startMs": 0,
-      "endMs": 7606,
-      "durationMs": 7606,
+      "startMs": 2485,
+      "endMs": 93825,
+      "durationMs": 91340,
       "label": "gameplay"
     },
-    "outroSplash": null,
+    "outroSplash": {
+      "startMs": 93825,
+      "endMs": 97684,
+      "durationMs": 3859,
+      "label": "Explore Rotor · Cube Notebook"
+    },
     "sections": [
       {
         "title": "Episode 3: Custom dimensions, header filtering, live search, and saved views",
         "status": "passed",
         "startMs": 0,
-        "endMs": 7589,
-        "durationMs": 7621
+        "endMs": 97686,
+        "durationMs": 97755
       }
     ]
   },
   "events": [
     {
+      "kind": "splash_intro",
+      "label": "Dimensions, Filtering & Command Palette",
+      "startMs": 1,
+      "endMs": 2485,
+      "box": {
+        "x": 166.1,
+        "y": 280,
+        "width": 1107.8,
+        "height": 466.3,
+        "normX": 0.1154,
+        "normY": 0.28,
+        "normWidth": 0.7693,
+        "normHeight": 0.4663
+      },
+      "data": {
+        "badge": "Episode 3",
+        "title": "Dimensions, Filtering & Command Palette",
+        "subtitle": "Create custom dimensions, slice with whitelist/blacklist filters, and save custom views.",
+        "commands": [
+          "/ Command Palette",
+          "dim add",
+          "Filter & Search"
+        ],
+        "theme": "system"
+      },
+      "id": 1,
+      "durationMs": 2484
+    },
+    {
+      "kind": "narration",
+      "label": "cue-1",
+      "startMs": 2730,
+      "endMs": 10170,
+      "durationMs": 7440,
+      "data": {
+        "cueIndex": 1,
+        "text": "As your notebook grows, you can add new dimensions, slice the grid with filters, and drive every operation from the keyboard.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 2
+    },
+    {
+      "kind": "narration",
+      "label": "cue-2",
+      "startMs": 10630,
+      "endMs": 18710,
+      "durationMs": 8080,
+      "data": {
+        "cueIndex": 2,
+        "text": "Press slash to open the command palette and run dim add Priority. Rotor adds Priority to the Unused shelf immediately.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 3
+    },
+    {
+      "kind": "click",
+      "label": "palIn",
+      "startMs": 14218,
+      "endMs": 14874,
+      "point": {
+        "x": 720,
+        "y": 171.4,
+        "normX": 0.5,
+        "normY": 0.1714
+      },
+      "box": {
+        "x": 437.7,
+        "y": 146.9,
+        "width": 564.5,
+        "height": 49,
+        "normX": 0.304,
+        "normY": 0.1469,
+        "normWidth": 0.392,
+        "normHeight": 0.049
+      },
+      "target": {
+        "tag": "input",
+        "id": "palIn",
+        "ariaLabel": "Command"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 10699
+      },
+      "id": 4,
+      "durationMs": 656
+    },
+    {
       "kind": "type",
       "label": "palIn",
-      "startMs": 223,
-      "endMs": 265,
+      "startMs": 14874,
+      "endMs": 15787,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -61,28 +165,42 @@
       "data": {
         "text": "dim add Priority"
       },
-      "id": 1,
-      "durationMs": 42
+      "id": 5,
+      "durationMs": 913
     },
     {
       "kind": "screenshot",
       "label": "added-priority-dimension",
-      "startMs": 289,
-      "endMs": 1259,
+      "startMs": 19183,
+      "endMs": 20274,
       "data": {
         "slug": "added-priority-dimension",
         "narrative": "Added a new Priority dimension via the command palette.",
         "imageRelPath": "screenshots/01-added-priority-dimension.png",
         "index": 1
       },
-      "id": 2,
-      "durationMs": 970
+      "id": 6,
+      "durationMs": 1091
+    },
+    {
+      "kind": "narration",
+      "label": "cue-3",
+      "startMs": 20274,
+      "endMs": 27154,
+      "durationMs": 6880,
+      "data": {
+        "cueIndex": 3,
+        "text": "Let's capture two prioritized tasks with inline tags so we have High and Low priority notes ready to pivot.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 7
     },
     {
       "kind": "click",
       "label": "capture",
-      "startMs": 1259,
-      "endMs": 1573,
+      "startMs": 23738,
+      "endMs": 24308,
       "point": {
         "x": 476,
         "y": 969.5,
@@ -105,16 +223,50 @@
         "ariaLabel": "Quick capture"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 20274
       },
-      "id": 3,
-      "durationMs": 314
+      "id": 8,
+      "durationMs": 570
+    },
+    {
+      "kind": "click",
+      "label": "capture",
+      "startMs": 27571,
+      "endMs": 27775,
+      "point": {
+        "x": 476,
+        "y": 969.5,
+        "normX": 0.3306,
+        "normY": 0.9695
+      },
+      "box": {
+        "x": 16,
+        "y": 949,
+        "width": 920,
+        "height": 41,
+        "normX": 0.0111,
+        "normY": 0.949,
+        "normWidth": 0.6389,
+        "normHeight": 0.041
+      },
+      "target": {
+        "tag": "input",
+        "id": "capture",
+        "ariaLabel": "Quick capture"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 24322
+      },
+      "id": 9,
+      "durationMs": 204
     },
     {
       "kind": "type",
       "label": "capture",
-      "startMs": 1573,
-      "endMs": 1593,
+      "startMs": 27775,
+      "endMs": 30046,
       "point": {
         "x": 476,
         "y": 969.5,
@@ -139,14 +291,14 @@
       "data": {
         "text": "Review security audit topic:AI status:Open priority:High"
       },
-      "id": 4,
-      "durationMs": 20
+      "id": 10,
+      "durationMs": 2271
     },
     {
       "kind": "click",
       "label": "capture",
-      "startMs": 1609,
-      "endMs": 1952,
+      "startMs": 33585,
+      "endMs": 34201,
       "point": {
         "x": 476,
         "y": 969.5,
@@ -169,16 +321,50 @@
         "ariaLabel": "Quick capture"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 30423
       },
-      "id": 5,
-      "durationMs": 343
+      "id": 11,
+      "durationMs": 616
+    },
+    {
+      "kind": "click",
+      "label": "capture",
+      "startMs": 36827,
+      "endMs": 37207,
+      "point": {
+        "x": 476,
+        "y": 969.5,
+        "normX": 0.3306,
+        "normY": 0.9695
+      },
+      "box": {
+        "x": 16,
+        "y": 949,
+        "width": 920,
+        "height": 41,
+        "normX": 0.0111,
+        "normY": 0.949,
+        "normWidth": 0.6389,
+        "normHeight": 0.041
+      },
+      "target": {
+        "tag": "input",
+        "id": "capture",
+        "ariaLabel": "Quick capture"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 34216
+      },
+      "id": 12,
+      "durationMs": 380
     },
     {
       "kind": "type",
       "label": "capture",
-      "startMs": 1952,
-      "endMs": 1971,
+      "startMs": 37208,
+      "endMs": 39762,
       "point": {
         "x": 476,
         "y": 969.5,
@@ -203,14 +389,61 @@
       "data": {
         "text": "Archive legacy benchmarks topic:History status:Done priority:Low"
       },
-      "id": 6,
-      "durationMs": 19
+      "id": 13,
+      "durationMs": 2554
+    },
+    {
+      "kind": "narration",
+      "label": "cue-4",
+      "startMs": 40133,
+      "endMs": 46933,
+      "durationMs": 6800,
+      "data": {
+        "cueIndex": 4,
+        "text": "Now run rows priority in the command palette to place Priority on the rows and see our notebook organized by urgency.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 14
+    },
+    {
+      "kind": "click",
+      "label": "palIn",
+      "startMs": 44675,
+      "endMs": 45375,
+      "point": {
+        "x": 720,
+        "y": 174.3,
+        "normX": 0.5,
+        "normY": 0.1742
+      },
+      "box": {
+        "x": 437.7,
+        "y": 146.9,
+        "width": 564.5,
+        "height": 49,
+        "normX": 0.304,
+        "normY": 0.1469,
+        "normWidth": 0.392,
+        "normHeight": 0.049
+      },
+      "target": {
+        "tag": "input",
+        "id": "palIn",
+        "ariaLabel": "Command"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 40176
+      },
+      "id": 15,
+      "durationMs": 700
     },
     {
       "kind": "type",
       "label": "palIn",
-      "startMs": 2003,
-      "endMs": 2026,
+      "startMs": 45375,
+      "endMs": 46128,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -235,14 +468,47 @@
       "data": {
         "text": "unused topic"
       },
-      "id": 7,
-      "durationMs": 23
+      "id": 16,
+      "durationMs": 753
+    },
+    {
+      "kind": "click",
+      "label": "palIn",
+      "startMs": 51059,
+      "endMs": 51691,
+      "point": {
+        "x": 720,
+        "y": 174.3,
+        "normX": 0.5,
+        "normY": 0.1742
+      },
+      "box": {
+        "x": 437.7,
+        "y": 146.9,
+        "width": 564.5,
+        "height": 49,
+        "normX": 0.304,
+        "normY": 0.1469,
+        "normWidth": 0.392,
+        "normHeight": 0.049
+      },
+      "target": {
+        "tag": "input",
+        "id": "palIn",
+        "ariaLabel": "Command"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 46544
+      },
+      "id": 17,
+      "durationMs": 632
     },
     {
       "kind": "type",
       "label": "palIn",
-      "startMs": 2058,
-      "endMs": 2081,
+      "startMs": 51691,
+      "endMs": 52484,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -267,28 +533,42 @@
       "data": {
         "text": "rows priority"
       },
-      "id": 8,
-      "durationMs": 23
+      "id": 18,
+      "durationMs": 793
     },
     {
       "kind": "screenshot",
       "label": "priority-by-status",
-      "startMs": 2104,
-      "endMs": 3127,
+      "startMs": 52871,
+      "endMs": 53674,
       "data": {
         "slug": "priority-by-status",
         "narrative": "Pivoted the cube to Priority × Status.",
         "imageRelPath": "screenshots/02-priority-by-status.png",
         "index": 2
       },
-      "id": 9,
-      "durationMs": 1023
+      "id": 19,
+      "durationMs": 803
+    },
+    {
+      "kind": "narration",
+      "label": "cue-5",
+      "startMs": 53674,
+      "endMs": 62554,
+      "durationMs": 8880,
+      "data": {
+        "cueIndex": 5,
+        "text": "Right-click any column header to focus or hide a value. Here we hide Done notes, placing a removable blacklist token on the Filter shelf.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 20
     },
     {
       "kind": "click",
       "label": "Hide “Done”",
-      "startMs": 3490,
-      "endMs": 3672,
+      "startMs": 57270,
+      "endMs": 58020,
       "point": {
         "x": 1049,
         "y": 221.9,
@@ -311,30 +591,45 @@
         "text": "Hide “Done”"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 54051
       },
-      "id": 10,
-      "durationMs": 182
+      "id": 21,
+      "durationMs": 750
     },
     {
       "kind": "screenshot",
       "label": "header-blacklist-filter",
-      "startMs": 3679,
-      "endMs": 4904,
+      "startMs": 63032,
+      "endMs": 64141,
       "data": {
         "slug": "header-blacklist-filter",
         "narrative": "Hid Done notes using the column header context menu.",
         "imageRelPath": "screenshots/03-header-blacklist-filter.png",
         "index": 3
       },
-      "id": 11,
-      "durationMs": 1225
+      "id": 22,
+      "durationMs": 1109
+    },
+    {
+      "kind": "narration",
+      "label": "cue-6",
+      "startMs": 64141,
+      "endMs": 70141,
+      "durationMs": 6000,
+      "data": {
+        "cueIndex": 6,
+        "text": "Live search in the header narrows every cell instantaneously while keeping the cube structure intact.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 23
     },
     {
       "kind": "click",
       "label": "search",
-      "startMs": 4904,
-      "endMs": 5294,
+      "startMs": 67521,
+      "endMs": 68112,
       "point": {
         "x": 1329,
         "y": 26.1,
@@ -357,16 +652,50 @@
         "ariaLabel": "Search notes"
       },
       "data": {
-        "button": "left"
+        "button": "left",
+        "glideStartMs": 64142
       },
-      "id": 12,
-      "durationMs": 390
+      "id": 24,
+      "durationMs": 591
+    },
+    {
+      "kind": "click",
+      "label": "search",
+      "startMs": 71987,
+      "endMs": 72655,
+      "point": {
+        "x": 1294,
+        "y": 26.1,
+        "normX": 0.8986,
+        "normY": 0.0261
+      },
+      "box": {
+        "x": 1218.3,
+        "y": 10,
+        "width": 205.7,
+        "height": 32.3,
+        "normX": 0.846,
+        "normY": 0.01,
+        "normWidth": 0.1429,
+        "normHeight": 0.0323
+      },
+      "target": {
+        "tag": "input",
+        "id": "search",
+        "ariaLabel": "Search notes"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 68128
+      },
+      "id": 25,
+      "durationMs": 668
     },
     {
       "kind": "type",
       "label": "search",
-      "startMs": 5294,
-      "endMs": 5312,
+      "startMs": 72655,
+      "endMs": 73372,
       "point": {
         "x": 1329,
         "y": 26.1,
@@ -391,28 +720,75 @@
       "data": {
         "text": "security"
       },
-      "id": 13,
-      "durationMs": 18
+      "id": 26,
+      "durationMs": 717
     },
     {
       "kind": "screenshot",
       "label": "live-search",
-      "startMs": 5319,
-      "endMs": 6509,
+      "startMs": 73891,
+      "endMs": 74811,
       "data": {
         "slug": "live-search",
         "narrative": "Live search filtering cells while preserving the Priority × Status grid.",
         "imageRelPath": "screenshots/04-live-search.png",
         "index": 4
       },
-      "id": 14,
-      "durationMs": 1190
+      "id": 27,
+      "durationMs": 920
+    },
+    {
+      "kind": "narration",
+      "label": "cue-7",
+      "startMs": 74841,
+      "endMs": 80681,
+      "durationMs": 5840,
+      "data": {
+        "cueIndex": 7,
+        "text": "Finally, clear the filters and save this layout as a reusable view called Priority Board.",
+        "mode": "speakDuring",
+        "provider": "elevenlabs"
+      },
+      "id": 28
+    },
+    {
+      "kind": "click",
+      "label": "palIn",
+      "startMs": 78840,
+      "endMs": 79769,
+      "point": {
+        "x": 720,
+        "y": 171.4,
+        "normX": 0.5,
+        "normY": 0.1714
+      },
+      "box": {
+        "x": 437.7,
+        "y": 146.9,
+        "width": 564.5,
+        "height": 49,
+        "normX": 0.304,
+        "normY": 0.1469,
+        "normWidth": 0.392,
+        "normHeight": 0.049
+      },
+      "target": {
+        "tag": "input",
+        "id": "palIn",
+        "ariaLabel": "Command"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 74891
+      },
+      "id": 29,
+      "durationMs": 929
     },
     {
       "kind": "type",
       "label": "palIn",
-      "startMs": 6552,
-      "endMs": 6569,
+      "startMs": 79769,
+      "endMs": 80382,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -437,14 +813,47 @@
       "data": {
         "text": "unfilter"
       },
-      "id": 15,
-      "durationMs": 17
+      "id": 30,
+      "durationMs": 613
+    },
+    {
+      "kind": "click",
+      "label": "palIn",
+      "startMs": 84477,
+      "endMs": 85021,
+      "point": {
+        "x": 720,
+        "y": 171.4,
+        "normX": 0.5,
+        "normY": 0.1714
+      },
+      "box": {
+        "x": 437.7,
+        "y": 146.9,
+        "width": 564.5,
+        "height": 49,
+        "normX": 0.304,
+        "normY": 0.1469,
+        "normWidth": 0.392,
+        "normHeight": 0.049
+      },
+      "target": {
+        "tag": "input",
+        "id": "palIn",
+        "ariaLabel": "Command"
+      },
+      "data": {
+        "button": "left",
+        "glideStartMs": 80788
+      },
+      "id": 31,
+      "durationMs": 544
     },
     {
       "kind": "type",
       "label": "palIn",
-      "startMs": 6601,
-      "endMs": 6620,
+      "startMs": 85021,
+      "endMs": 86160,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -469,22 +878,70 @@
       "data": {
         "text": "view new Priority Board"
       },
-      "id": 16,
-      "durationMs": 19
+      "id": 32,
+      "durationMs": 1139
     },
     {
       "kind": "screenshot",
       "label": "saved-priority-board",
-      "startMs": 6640,
-      "endMs": 7588,
+      "startMs": 86539,
+      "endMs": 87366,
       "data": {
         "slug": "saved-priority-board",
         "narrative": "Saved the custom Priority × Status layout as Priority Board.",
         "imageRelPath": "screenshots/05-saved-priority-board.png",
         "index": 5
       },
-      "id": 17,
-      "durationMs": 948
+      "id": 33,
+      "durationMs": 827
+    },
+    {
+      "kind": "narration",
+      "label": "cue-8",
+      "startMs": 87366,
+      "endMs": 93366,
+      "durationMs": 6000,
+      "data": {
+        "cueIndex": 8,
+        "text": "Dimensions, filters, and the command palette turn one notebook into as many workspaces as you need.",
+        "mode": "say",
+        "provider": "elevenlabs"
+      },
+      "id": 34
+    },
+    {
+      "kind": "splash_outro",
+      "label": "Explore Rotor · Cube Notebook",
+      "startMs": 93825,
+      "endMs": 97684,
+      "box": {
+        "x": 168.4,
+        "y": 245.9,
+        "width": 1103.2,
+        "height": 544.2,
+        "normX": 0.1169,
+        "normY": 0.2459,
+        "normWidth": 0.7661,
+        "normHeight": 0.5442
+      },
+      "data": {
+        "heading": "Explore Rotor · Cube Notebook",
+        "repoUrl": "https://github.com/SimiaCryptus/Rotor",
+        "installCmd": "npm install && npm run build && open dist/rotor.html",
+        "theme": "system",
+        "qrBox": {
+          "x": 948.5,
+          "y": 378.6,
+          "width": 252.2,
+          "height": 278.8,
+          "normX": 0.6587,
+          "normY": 0.3786,
+          "normWidth": 0.1751,
+          "normHeight": 0.2788
+        }
+      },
+      "id": 35,
+      "durationMs": 3859
     }
   ]
 }

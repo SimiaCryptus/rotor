@@ -1,32 +1,32 @@
 1
-00:00:02,713 --> 00:00:10,153
+00:00:02,730 --> 00:00:10,170
 As your notebook grows, you can add new dimensions, slice the grid with filters, and drive every operation from the keyboard.
 
 2
-00:00:10,609 --> 00:00:18,769
+00:00:10,630 --> 00:00:18,710
 Press slash to open the command palette and run dim add Priority. Rotor adds Priority to the Unused shelf immediately.
 
 3
-00:00:20,275 --> 00:00:26,995
+00:00:20,274 --> 00:00:27,154
 Let's capture two prioritized tasks with inline tags so we have High and Low priority notes ready to pivot.
 
 4
-00:00:40,183 --> 00:00:47,223
+00:00:40,133 --> 00:00:46,933
 Now run rows priority in the command palette to place Priority on the rows and see our notebook organized by urgency.
 
 5
-00:00:52,150 --> 00:01:01,110
+00:00:53,674 --> 00:01:02,554
 Right-click any column header to focus or hide a value. Here we hide Done notes, placing a removable blacklist token on the Filter shelf.
 
 6
-00:01:02,434 --> 00:01:08,594
+00:01:04,141 --> 00:01:10,141
 Live search in the header narrows every cell instantaneously while keeping the cube structure intact.
 
 7
-00:01:12,521 --> 00:01:18,361
+00:01:14,841 --> 00:01:20,681
 Finally, clear the filters and save this layout as a reusable view called Priority Board.
 
 8
-00:01:24,048 --> 00:01:30,048
+00:01:27,366 --> 00:01:33,366
 Dimensions, filters, and the command palette turn one notebook into as many workspaces as you need.
 
