@@ -16,5 +16,6 @@
   "href": "https://rotor.cognotik.com/",
   "readme": "README.md",
   "demo": "demo/series/index.html",
+  "thumbnail": "logo.svg",
   "icon": "RO"
 }

@@ -1,0 +1,392 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-capture-and-editing",
+  "title": "Episode 2 — Quick Capture & Writable Projections",
+  "projectName": "Rotor",
+  "generatedAt": "2026-12-10T09:12:43.290Z",
+  "clockOriginEpochMs": 1796893953470,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "durationMs": 9820
+  },
+  "segments": {
+    "introSplash": null,
+    "gameplay": {
+      "startMs": 0,
+      "endMs": 9820,
+      "durationMs": 9820,
+      "label": "gameplay"
+    },
+    "outroSplash": null,
+    "sections": [
+      {
+        "title": "Episode 2: Quick capture, Markdown editing, multi-coordinates, and drag-to-move",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 9792,
+        "durationMs": 9823
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "click",
+      "label": "capture",
+      "startMs": 206,
+      "endMs": 575,
+      "point": {
+        "x": 476,
+        "y": 969.5,
+        "normX": 0.3306,
+        "normY": 0.9695
+      },
+      "box": {
+        "x": 16,
+        "y": 949,
+        "width": 920,
+        "height": 41,
+        "normX": 0.0111,
+        "normY": 0.949,
+        "normWidth": 0.6389,
+        "normHeight": 0.041
+      },
+      "target": {
+        "tag": "input",
+        "id": "capture",
+        "ariaLabel": "Quick capture"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 1,
+      "durationMs": 369
+    },
+    {
+      "kind": "type",
+      "label": "capture",
+      "startMs": 575,
+      "endMs": 595,
+      "point": {
+        "x": 476,
+        "y": 969.5,
+        "normX": 0.3306,
+        "normY": 0.9695
+      },
+      "box": {
+        "x": 16,
+        "y": 949,
+        "width": 920,
+        "height": 41,
+        "normX": 0.0111,
+        "normY": 0.949,
+        "normWidth": 0.6389,
+        "normHeight": 0.041
+      },
+      "target": {
+        "tag": "input",
+        "id": "capture",
+        "ariaLabel": "Quick capture"
+      },
+      "data": {
+        "text": "Draft Q4 roadmap topic:AI status:\"In progress\""
+      },
+      "id": 2,
+      "durationMs": 20
+    },
+    {
+      "kind": "screenshot",
+      "label": "quick-capture",
+      "startMs": 620,
+      "endMs": 1897,
+      "data": {
+        "slug": "quick-capture",
+        "narrative": "Captured a new note directly into the AI × In progress cell.",
+        "imageRelPath": "screenshots/01-quick-capture.png",
+        "index": 1
+      },
+      "id": 3,
+      "durationMs": 1277
+    },
+    {
+      "kind": "click",
+      "label": "capture",
+      "startMs": 1898,
+      "endMs": 2139,
+      "point": {
+        "x": 476,
+        "y": 969.5,
+        "normX": 0.3306,
+        "normY": 0.9695
+      },
+      "box": {
+        "x": 16,
+        "y": 949,
+        "width": 920,
+        "height": 41,
+        "normX": 0.0111,
+        "normY": 0.949,
+        "normWidth": 0.6389,
+        "normHeight": 0.041
+      },
+      "target": {
+        "tag": "input",
+        "id": "capture",
+        "ariaLabel": "Quick capture"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 4,
+      "durationMs": 241
+    },
+    {
+      "kind": "type",
+      "label": "capture",
+      "startMs": 2139,
+      "endMs": 2162,
+      "point": {
+        "x": 476,
+        "y": 969.5,
+        "normX": 0.3306,
+        "normY": 0.9695
+      },
+      "box": {
+        "x": 16,
+        "y": 949,
+        "width": 920,
+        "height": 41,
+        "normX": 0.0111,
+        "normY": 0.949,
+        "normWidth": 0.6389,
+        "normHeight": 0.041
+      },
+      "target": {
+        "tag": "input",
+        "id": "capture",
+        "ariaLabel": "Quick capture"
+      },
+      "data": {
+        "text": "Refresh icon system topic:Design topic:AI status:Open"
+      },
+      "id": 5,
+      "durationMs": 23
+    },
+    {
+      "kind": "screenshot",
+      "label": "auto-created-value",
+      "startMs": 2190,
+      "endMs": 3322,
+      "data": {
+        "slug": "auto-created-value",
+        "narrative": "Quick capture created the Design row and placed an echo of the note in both AI and Design.",
+        "imageRelPath": "screenshots/02-auto-created-value.png",
+        "index": 2
+      },
+      "id": 6,
+      "durationMs": 1132
+    },
+    {
+      "kind": "click",
+      "label": "Draft Q4 roadmap ✎",
+      "startMs": 3322,
+      "endMs": 3664,
+      "point": {
+        "x": 638,
+        "y": 251.8,
+        "normX": 0.443,
+        "normY": 0.2517
+      },
+      "box": {
+        "x": 502.3,
+        "y": 234,
+        "width": 271.4,
+        "height": 35.5,
+        "normX": 0.3488,
+        "normY": 0.234,
+        "normWidth": 0.1885,
+        "normHeight": 0.0355
+      },
+      "target": {
+        "tag": "div",
+        "className": "card",
+        "text": "Draft Q4 roadmap ✎"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 7,
+      "durationMs": 342
+    },
+    {
+      "kind": "click",
+      "label": "Source code",
+      "startMs": 3670,
+      "endMs": 4208,
+      "point": {
+        "x": 1380.7,
+        "y": 222.3,
+        "normX": 0.9588,
+        "normY": 0.2223
+      },
+      "box": {
+        "x": 1340.7,
+        "y": 211.2,
+        "width": 79.9,
+        "height": 22.2,
+        "normX": 0.9311,
+        "normY": 0.2112,
+        "normWidth": 0.0555,
+        "normHeight": 0.0222
+      },
+      "target": {
+        "tag": "button",
+        "className": "editor-mode-toggle",
+        "text": "Source code"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 8,
+      "durationMs": 538
+    },
+    {
+      "kind": "type",
+      "label": "Note content (Markdown)",
+      "startMs": 4213,
+      "endMs": 4244,
+      "point": {
+        "x": 1262,
+        "y": 345.2,
+        "normX": 0.8764,
+        "normY": 0.3452
+      },
+      "box": {
+        "x": 1103.4,
+        "y": 246.7,
+        "width": 317.2,
+        "height": 197,
+        "normX": 0.7663,
+        "normY": 0.2467,
+        "normWidth": 0.2203,
+        "normHeight": 0.197
+      },
+      "target": {
+        "tag": "textarea",
+        "ariaLabel": "Note content (Markdown)"
+      },
+      "data": {
+        "text": "**Draft Q4 roadmap** — align AI agents, offline sync, and theme polish."
+      },
+      "id": 9,
+      "durationMs": 31
+    },
+    {
+      "kind": "screenshot",
+      "label": "side-editor-markdown",
+      "startMs": 4247,
+      "endMs": 5257,
+      "data": {
+        "slug": "side-editor-markdown",
+        "narrative": "Side panel editor in Markdown source mode with live rendered preview.",
+        "imageRelPath": "screenshots/03-side-editor-markdown.png",
+        "index": 3
+      },
+      "id": 10,
+      "durationMs": 1010
+    },
+    {
+      "kind": "select",
+      "label": "Status",
+      "startMs": 5257,
+      "endMs": 5284,
+      "point": {
+        "x": 1223.5,
+        "y": 664.1,
+        "normX": 0.8497,
+        "normY": 0.6641
+      },
+      "box": {
+        "x": 1159,
+        "y": 648,
+        "width": 129,
+        "height": 32.3,
+        "normX": 0.8049,
+        "normY": 0.648,
+        "normWidth": 0.0896,
+        "normHeight": 0.0323
+      },
+      "target": {
+        "tag": "select",
+        "ariaLabel": "Status",
+        "text": "— Open In progress Done + New value…"
+      },
+      "data": {
+        "value": "v_done"
+      },
+      "id": 11,
+      "durationMs": 27
+    },
+    {
+      "kind": "screenshot",
+      "label": "updated-coordinates",
+      "startMs": 5294,
+      "endMs": 6442,
+      "data": {
+        "slug": "updated-coordinates",
+        "narrative": "Updating Status in the side editor moved the note to the Done column immediately.",
+        "imageRelPath": "screenshots/04-updated-coordinates.png",
+        "index": 4
+      },
+      "id": 12,
+      "durationMs": 1148
+    },
+    {
+      "kind": "click",
+      "label": "✕ close",
+      "startMs": 6442,
+      "endMs": 6568,
+      "point": {
+        "x": 1118.9,
+        "y": 186.4,
+        "normX": 0.777,
+        "normY": 0.1864
+      },
+      "box": {
+        "x": 1083,
+        "y": 170.3,
+        "width": 71.7,
+        "height": 32.3,
+        "normX": 0.7521,
+        "normY": 0.1703,
+        "normWidth": 0.0498,
+        "normHeight": 0.0323
+      },
+      "target": {
+        "tag": "button",
+        "text": "✕ close"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 13,
+      "durationMs": 126
+    },
+    {
+      "kind": "screenshot",
+      "label": "drag-and-undo",
+      "startMs": 8227,
+      "endMs": 9791,
+      "data": {
+        "slug": "drag-and-undo",
+        "narrative": "Dragged card across Status columns and restored it cleanly with Undo.",
+        "imageRelPath": "screenshots/05-drag-and-undo.png",
+        "index": 5
+      },
+      "id": 14,
+      "durationMs": 1564
+    }
+  ]
+}

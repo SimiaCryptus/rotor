@@ -11,7 +11,6 @@ import {readFile, writeFile, mkdir, copyFile} from "node:fs/promises";
 import {watch as fsWatch} from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
-import zlib from "node:zlib";
 
 const root = path.dirname(fileURLToPath(import.meta.url));
 const r = p => path.join(root, p);
@@ -114,64 +113,18 @@ async function emit(name) {
 }
 
 const emitAll = () => Promise.all(Object.keys(TARGETS).map(emit));
-// ---- Static-site assets (PNG icons, manifest, service worker), emitted next to each target ----
+// ---- Static-site assets (SVG/PNG icons, manifest, service worker), emitted next to each target ----
 // dist/         → rotor.html (+ PWA assets)
 // dist/drive/   → index.html (+ PWA assets): upload this folder as-is to the Drive "Open URL"
 const SITES = [["dist", "rotor.html"], ["dist/drive", "index.html"]];
-function generatePngIcon(size) {
-    const table = new Uint32Array(256);
-    for (let i = 0; i < 256; i++) {
-        let c = i;
-        for (let j = 0; j < 8; j++) c = (c & 1) ? (0xedb88320 ^ (c >>> 1)) : (c >>> 1);
-        table[i] = c;
-    }
-    function crc32(buf) {
-        let crc = 0xffffffff;
-        for (let i = 0; i < buf.length; i++) crc = (crc >>> 8) ^ table[(crc ^ buf[i]) & 0xff];
-        return (crc ^ 0xffffffff) >>> 0;
-    }
-    function chunk(type, data) {
-        const buf = Buffer.alloc(12 + data.length);
-        buf.writeUInt32BE(data.length, 0);
-        buf.write(type, 4, 4, "ascii");
-        data.copy(buf, 8);
-        buf.writeUInt32BE(crc32(buf.subarray(4, 8 + data.length)), 8 + data.length);
-        return buf;
-    }
-    const ihdr = Buffer.alloc(13);
-    ihdr.writeUInt32BE(size, 0);
-    ihdr.writeUInt32BE(size, 4);
-    ihdr[8] = 8; // 8 bits per channel
-    ihdr[9] = 6; // RGBA
-    const stride = 1 + size * 4;
-    const raw = Buffer.alloc(stride * size);
-    const cx = size / 2, cy = size / 2;
-    const outerR = size * 0.42, innerR = size * 0.28, dotR = size * 0.14;
-    for (let y = 0; y < size; y++) {
-        const offset = y * stride;
-        raw[offset] = 0; // Filter: None
-        for (let x = 0; x < size; x++) {
-            const d = Math.hypot(x - cx, y - cy);
-            const px = offset + 1 + x * 4;
-            const t = Math.min(1, Math.max(0, (x + y) / (size * 2)));
-            const r = Math.round(106 * (1 - t) + 255 * t);
-            const g = Math.round(92 * (1 - t) + 79 * t);
-            const b = Math.round(255 * (1 - t) + 159 * t);
-            if ((d <= outerR && d >= innerR) || d <= dotR) {
-                raw[px] = r; raw[px + 1] = g; raw[px + 2] = b; raw[px + 3] = 255;
-            } else {
-                raw[px] = 6; raw[px + 1] = 7; raw[px + 2] = 14; raw[px + 3] = 255;
-            }
-        }
-    }
-    const idat = zlib.deflateSync(raw);
-    return Buffer.concat([
-        Buffer.from([0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]),
-        chunk("IHDR", ihdr),
-        chunk("IDAT", idat),
-        chunk("IEND", Buffer.alloc(0))
-    ]);
-}
+const STATIC_ICONS = [
+    "favicon.svg",
+    "favicon-32.png",
+    "apple-touch-icon.png",
+    "icon-192.png",
+    "icon-512.png",
+    "maskable-512.png",
+];
 async function emitSiteAssets(dir, entry) {
      const d = r(dir);
      await mkdir(d, {recursive: true});
@@ -181,9 +134,7 @@ async function emitSiteAssets(dir, entry) {
      await Promise.all([
          writeFile(path.join(d, "manifest.webmanifest"), manifest),
          writeFile(path.join(d, "sw.js"), sw),
-         copyFile(r("src/pwa/icon.svg"), path.join(d, "icon.svg")),
-         writeFile(path.join(d, "icon-192.png"), generatePngIcon(192)),
-         writeFile(path.join(d, "icon-512.png"), generatePngIcon(512)),
+         ...STATIC_ICONS.map(file => copyFile(r(`src/pwa/${file}`), path.join(d, file))),
      ]);
 }
 const emitPwaAssets = () => Promise.all(SITES.map(([dir, entry]) => emitSiteAssets(dir, entry)));

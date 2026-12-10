@@ -1,0 +1,47 @@
+{
+  "schemaVersion": 1,
+  "projectName": "Rotor",
+  "generatedAt": "2026-12-10T09:13:01.129Z",
+  "episodes": [
+    {
+      "slug": "01-cube-and-rotation",
+      "title": "Episode 1 — The Note Cube & Rotation",
+      "hasVideo": false,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "02-capture-and-editing",
+      "title": "Episode 2 — Quick Capture & Writable Projections",
+      "hasVideo": false,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "03-filtering-dimensions-and-palette",
+      "title": "Episode 3 — Dimensions, Filtering & Command Palette",
+      "hasVideo": false,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    },
+    {
+      "slug": "04-encryption-themes-and-export",
+      "title": "Episode 4 — Encryption, Themes & Portable Saving",
+      "hasVideo": false,
+      "hasSrt": true,
+      "hasVtt": true,
+      "hasReport": true,
+      "hasManifest": true,
+      "hasTimeline": true
+    }
+  ]
+}

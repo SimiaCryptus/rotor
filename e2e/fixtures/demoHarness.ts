@@ -1,113 +1,61 @@
-import { createServer, type Server } from "node:http";
-import { existsSync, readFileSync, statSync } from "node:fs";
-import type { AddressInfo } from "node:net";
+import { existsSync } from "node:fs";
 import path from "node:path";
 import type { Page } from "@playwright/test";
-import { DemoReport } from "../demoReport";
-import { DemoNarrator } from "../narrator";
-import { createSplashHelpers } from "./splash";
-import { demoClick, demoSelect, demoType, installDemoCursor } from "./uiMotion";
+import {
+  createDemoHarness,
+  demoClick,
+  demoSelect,
+  demoType,
+  installDemoCursor,
+  startStaticServer,
+  type EpisodeContext,
+} from "@cognotik/e2e-demo-kit";
 
-export { demoClick, demoSelect, demoType, installDemoCursor };
+export {
+  demoClick,
+  demoSelect,
+  demoType,
+  installDemoCursor,
+  type EpisodeContext,
+};
 
-const PROJECT_NAME = "Rotor";
 const REPO_ROOT = path.resolve(import.meta.dirname, "..", "..");
-export const DEMO_ROOT = path.join(REPO_ROOT, "demo");
-export const SERIES_DIR = path.join(DEMO_ROOT, "series");
 const TOKENS_CSS_PATH = path.join(REPO_ROOT, "src", "styles", "themes.css");
 const DIST_DIR = path.join(REPO_ROOT, "dist");
 
-const splash = createSplashHelpers({
+export const harness = createDemoHarness({
+  projectName: "Rotor",
   brandLabel: "Rotor · Cube Notebook",
+  repoRoot: REPO_ROOT,
   repoUrl: "https://github.com/SimiaCryptus/Rotor",
   installCmd: "npm install && npm run build && open dist/rotor.html",
   tokensCssPath: TOKENS_CSS_PATH,
+  startServer: async () => {
+    const rotorHtml = path.join(DIST_DIR, "rotor.html");
+    if (!existsSync(rotorHtml)) {
+      throw new Error(
+        `Built Rotor bundle not found at ${rotorHtml}. Run "npm run build" in tools/Rotor first.`,
+      );
+    }
+    return startStaticServer({
+      rootDir: DIST_DIR,
+      defaultFile: "rotor.html",
+      mimeTypes: {
+        ".webmanifest": "application/manifest+json; charset=utf-8",
+      },
+    });
+  },
 });
 
-export const { showIntroSplash, showOutroSplash } = splash;
-
-const MIME_TYPES: Record<string, string> = {
-  ".html": "text/html; charset=utf-8",
-  ".js": "text/javascript; charset=utf-8",
-  ".mjs": "text/javascript; charset=utf-8",
-  ".css": "text/css; charset=utf-8",
-  ".json": "application/json; charset=utf-8",
-  ".webmanifest": "application/manifest+json; charset=utf-8",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".ico": "image/x-icon",
-};
-
-interface StaticServerHandle {
-  url: string;
-  stop: () => Promise<void>;
-}
-
-async function startRotorServer(): Promise<StaticServerHandle> {
-  const rotorHtml = path.join(DIST_DIR, "rotor.html");
-  if (!existsSync(rotorHtml)) {
-    throw new Error(
-      `Built Rotor bundle not found at ${rotorHtml}. Run "npm run build" in tools/Rotor first.`,
-    );
-  }
-
-  const server: Server = createServer((req, res) => {
-    const rawUrl = (req.url ?? "/").split("?")[0] ?? "/";
-    let decodedPath: string;
-    try {
-      decodedPath = decodeURIComponent(rawUrl);
-    } catch {
-      res.writeHead(400);
-      res.end("Bad Request");
-      return;
-    }
-
-    const relPath = decodedPath.replace(/^\/+/, "");
-    let filePath = path.resolve(DIST_DIR, relPath || "rotor.html");
-
-    if (!filePath.startsWith(DIST_DIR)) {
-      res.writeHead(403);
-      res.end("Forbidden");
-      return;
-    }
-
-    if (existsSync(filePath) && statSync(filePath).isDirectory()) {
-      filePath = path.join(filePath, "rotor.html");
-    }
-
-    if (!existsSync(filePath) || !statSync(filePath).isFile()) {
-      res.writeHead(404, { "Content-Type": "text/plain; charset=utf-8" });
-      res.end(`Not found: ${decodedPath}`);
-      return;
-    }
-
-    const ext = path.extname(filePath).toLowerCase();
-    const contentType = MIME_TYPES[ext] ?? "application/octet-stream";
-    res.writeHead(200, {
-      "Content-Type": contentType,
-      "Cache-Control": "no-cache",
-    });
-    res.end(readFileSync(filePath));
-  });
-
-  await new Promise<void>((resolve, reject) => {
-    server.once("error", reject);
-    server.listen(0, "127.0.0.1", () => resolve());
-  });
-
-  const addr = server.address() as AddressInfo;
-  const url = `http://127.0.0.1:${addr.port}/`;
-
-  return {
-    url,
-    stop: async () => {
-      await new Promise<void>((resolve) => {
-        server.close(() => resolve());
-      });
-    },
-  };
-}
+export const {
+  DEMO_ROOT,
+  SERIES_DIR,
+  setupEpisode,
+  defineEpisode,
+  showIntroSplash,
+  showOutroSplash,
+  buildSeriesIndex,
+} = harness;
 
 /**
  * Open Rotor's Command Palette (`Ctrl+K`), type a command with paced typing, and execute it.
@@ -117,7 +65,9 @@ export async function runPaletteCommand(
   command: string,
   paced: boolean,
 ): Promise<void> {
-  await page.evaluate(() => (document.activeElement as HTMLElement | null)?.blur());
+  await page.evaluate(() =>
+    (document.activeElement as HTMLElement | null)?.blur(),
+  );
   await page.keyboard.press("Control+k");
   const palIn = page.locator("#palIn");
   await palIn.waitFor({ state: "visible" });
@@ -141,70 +91,4 @@ export async function quickCapture(
   await page.keyboard.press("Enter");
   await capture.blur();
   if (paced) await page.waitForTimeout(350);
-}
-
-export interface EpisodeContext {
-  slug: string;
-  title: string;
-  appUrl: string;
-  demo: DemoReport;
-  narrator: DemoNarrator;
-  stopAll: (passed: boolean, rawVideoPath?: string) => Promise<void>;
-}
-
-export async function setupEpisode(options: {
-  slug: string;
-  title: string;
-  narrationLines: readonly string[];
-}): Promise<EpisodeContext> {
-  const episodeDir = path.join(SERIES_DIR, options.slug);
-  const demo = new DemoReport({
-    demoDir: episodeDir,
-    demoRoot: DEMO_ROOT,
-    title: options.title,
-    projectName: PROJECT_NAME,
-    tokensCssPath: TOKENS_CSS_PATH,
-  });
-  const narrator = new DemoNarrator();
-
-  demo.init();
-  // Prerender all TTS clips BEFORE Playwright starts recording video
-  await narrator.prerender(options.narrationLines);
-
-  if (process.env.DEMO_THEME?.trim()) {
-    demo.setTheme(process.env.DEMO_THEME.trim());
-  }
-
-  const server = await startRotorServer();
-
-  return {
-    slug: options.slug,
-    title: options.title,
-    appUrl: server.url,
-    demo,
-    narrator,
-    stopAll: async (passed: boolean, rawVideoPath?: string) => {
-      try {
-        if (passed && narrator.enabled && rawVideoPath) {
-          const composed = narrator.composeVideo(
-            rawVideoPath,
-            demo.demoDir,
-            "video",
-          );
-          demo.setVideo({
-            videoRelPath: path.basename(composed.videoPath),
-            srtRelPath: path.basename(composed.srtPath),
-            vttRelPath: path.basename(composed.vttPath),
-            ttsProvider: composed.provider,
-            durationSec: composed.durationSec,
-            cueCount: composed.cueCount,
-          });
-        }
-      } finally {
-        narrator.cleanup();
-        demo.write();
-        await server.stop();
-      }
-    },
-  };
 }

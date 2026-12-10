@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-cube-and-rotation",
+  "title": "Episode 1 — The Note Cube & Rotation",
+  "projectName": "Rotor",
+  "generatedAt": "2026-12-10T09:12:33.394Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 1: The note cube, rotation, display modes, and saved views",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Starter notebook projected as Topic × Status, showing multi-topic echo badges.",
+          "imageRelPath": "screenshots/01-starter-cube.png",
+          "alt": "Starter notebook projected as Topic × Status, showing multi-topic echo badges."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Transposed grid with Status on rows and Topic on columns.",
+          "imageRelPath": "screenshots/02-transposed-grid.png",
+          "alt": "Transposed grid with Status on rows and Topic on columns."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Count matrix cell mode for high-level overview of note distribution.",
+          "imageRelPath": "screenshots/03-count-mode.png",
+          "alt": "Count matrix cell mode for high-level overview of note distribution."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Nested rows with Status and Week after pivoting via the command palette.",
+          "imageRelPath": "screenshots/04-week-on-rows.png",
+          "alt": "Nested rows with Status and Week after pivoting via the command palette."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Switched back to the saved Topic × Status view.",
+          "imageRelPath": "screenshots/05-saved-view-return.png",
+          "alt": "Switched back to the saved Topic × Status view."
+        }
+      ],
+      "durationMs": 6918
+    }
+  ]
+}

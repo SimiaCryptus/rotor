@@ -2,9 +2,12 @@ const CACHE_NAME = 'rotor-pwa-v1';
 const ASSETS = [
   './rotor.html',
   './manifest.webmanifest',
-  './icon.svg',
+  './favicon.svg',
+  './favicon-32.png',
+  './apple-touch-icon.png',
   './icon-192.png',
   './icon-512.png',
+  './maskable-512.png',
 ];
 
 self.addEventListener('install', (event) => {

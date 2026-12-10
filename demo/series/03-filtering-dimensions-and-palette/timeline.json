@@ -1,0 +1,490 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-filtering-dimensions-and-palette",
+  "title": "Episode 3 — Dimensions, Filtering & Command Palette",
+  "projectName": "Rotor",
+  "generatedAt": "2026-12-10T09:12:50.978Z",
+  "clockOriginEpochMs": 1796893963371,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "durationMs": 7606
+  },
+  "segments": {
+    "introSplash": null,
+    "gameplay": {
+      "startMs": 0,
+      "endMs": 7606,
+      "durationMs": 7606,
+      "label": "gameplay"
+    },
+    "outroSplash": null,
+    "sections": [
+      {
+        "title": "Episode 3: Custom dimensions, header filtering, live search, and saved views",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 7589,
+        "durationMs": 7621
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "type",
+      "label": "palIn",
+      "startMs": 223,
+      "endMs": 265,
+      "point": {
+        "x": 720,
+        "y": 171.4,
+        "normX": 0.5,
+        "normY": 0.1714
+      },
+      "box": {
+        "x": 437.7,
+        "y": 146.9,
+        "width": 564.5,
+        "height": 49,
+        "normX": 0.304,
+        "normY": 0.1469,
+        "normWidth": 0.392,
+        "normHeight": 0.049
+      },
+      "target": {
+        "tag": "input",
+        "id": "palIn",
+        "ariaLabel": "Command"
+      },
+      "data": {
+        "text": "dim add Priority"
+      },
+      "id": 1,
+      "durationMs": 42
+    },
+    {
+      "kind": "screenshot",
+      "label": "added-priority-dimension",
+      "startMs": 289,
+      "endMs": 1259,
+      "data": {
+        "slug": "added-priority-dimension",
+        "narrative": "Added a new Priority dimension via the command palette.",
+        "imageRelPath": "screenshots/01-added-priority-dimension.png",
+        "index": 1
+      },
+      "id": 2,
+      "durationMs": 970
+    },
+    {
+      "kind": "click",
+      "label": "capture",
+      "startMs": 1259,
+      "endMs": 1573,
+      "point": {
+        "x": 476,
+        "y": 969.5,
+        "normX": 0.3306,
+        "normY": 0.9695
+      },
+      "box": {
+        "x": 16,
+        "y": 949,
+        "width": 920,
+        "height": 41,
+        "normX": 0.0111,
+        "normY": 0.949,
+        "normWidth": 0.6389,
+        "normHeight": 0.041
+      },
+      "target": {
+        "tag": "input",
+        "id": "capture",
+        "ariaLabel": "Quick capture"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 3,
+      "durationMs": 314
+    },
+    {
+      "kind": "type",
+      "label": "capture",
+      "startMs": 1573,
+      "endMs": 1593,
+      "point": {
+        "x": 476,
+        "y": 969.5,
+        "normX": 0.3306,
+        "normY": 0.9695
+      },
+      "box": {
+        "x": 16,
+        "y": 949,
+        "width": 920,
+        "height": 41,
+        "normX": 0.0111,
+        "normY": 0.949,
+        "normWidth": 0.6389,
+        "normHeight": 0.041
+      },
+      "target": {
+        "tag": "input",
+        "id": "capture",
+        "ariaLabel": "Quick capture"
+      },
+      "data": {
+        "text": "Review security audit topic:AI status:Open priority:High"
+      },
+      "id": 4,
+      "durationMs": 20
+    },
+    {
+      "kind": "click",
+      "label": "capture",
+      "startMs": 1609,
+      "endMs": 1952,
+      "point": {
+        "x": 476,
+        "y": 969.5,
+        "normX": 0.3306,
+        "normY": 0.9695
+      },
+      "box": {
+        "x": 16,
+        "y": 949,
+        "width": 920,
+        "height": 41,
+        "normX": 0.0111,
+        "normY": 0.949,
+        "normWidth": 0.6389,
+        "normHeight": 0.041
+      },
+      "target": {
+        "tag": "input",
+        "id": "capture",
+        "ariaLabel": "Quick capture"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 5,
+      "durationMs": 343
+    },
+    {
+      "kind": "type",
+      "label": "capture",
+      "startMs": 1952,
+      "endMs": 1971,
+      "point": {
+        "x": 476,
+        "y": 969.5,
+        "normX": 0.3306,
+        "normY": 0.9695
+      },
+      "box": {
+        "x": 16,
+        "y": 949,
+        "width": 920,
+        "height": 41,
+        "normX": 0.0111,
+        "normY": 0.949,
+        "normWidth": 0.6389,
+        "normHeight": 0.041
+      },
+      "target": {
+        "tag": "input",
+        "id": "capture",
+        "ariaLabel": "Quick capture"
+      },
+      "data": {
+        "text": "Archive legacy benchmarks topic:History status:Done priority:Low"
+      },
+      "id": 6,
+      "durationMs": 19
+    },
+    {
+      "kind": "type",
+      "label": "palIn",
+      "startMs": 2003,
+      "endMs": 2026,
+      "point": {
+        "x": 720,
+        "y": 171.4,
+        "normX": 0.5,
+        "normY": 0.1714
+      },
+      "box": {
+        "x": 437.7,
+        "y": 146.9,
+        "width": 564.5,
+        "height": 49,
+        "normX": 0.304,
+        "normY": 0.1469,
+        "normWidth": 0.392,
+        "normHeight": 0.049
+      },
+      "target": {
+        "tag": "input",
+        "id": "palIn",
+        "ariaLabel": "Command"
+      },
+      "data": {
+        "text": "unused topic"
+      },
+      "id": 7,
+      "durationMs": 23
+    },
+    {
+      "kind": "type",
+      "label": "palIn",
+      "startMs": 2058,
+      "endMs": 2081,
+      "point": {
+        "x": 720,
+        "y": 171.4,
+        "normX": 0.5,
+        "normY": 0.1714
+      },
+      "box": {
+        "x": 437.7,
+        "y": 146.9,
+        "width": 564.5,
+        "height": 49,
+        "normX": 0.304,
+        "normY": 0.1469,
+        "normWidth": 0.392,
+        "normHeight": 0.049
+      },
+      "target": {
+        "tag": "input",
+        "id": "palIn",
+        "ariaLabel": "Command"
+      },
+      "data": {
+        "text": "rows priority"
+      },
+      "id": 8,
+      "durationMs": 23
+    },
+    {
+      "kind": "screenshot",
+      "label": "priority-by-status",
+      "startMs": 2104,
+      "endMs": 3127,
+      "data": {
+        "slug": "priority-by-status",
+        "narrative": "Pivoted the cube to Priority × Status.",
+        "imageRelPath": "screenshots/02-priority-by-status.png",
+        "index": 2
+      },
+      "id": 9,
+      "durationMs": 1023
+    },
+    {
+      "kind": "click",
+      "label": "Hide “Done”",
+      "startMs": 3490,
+      "endMs": 3672,
+      "point": {
+        "x": 1049,
+        "y": 221.9,
+        "normX": 0.7285,
+        "normY": 0.2219
+      },
+      "box": {
+        "x": 953.9,
+        "y": 205.3,
+        "width": 190.1,
+        "height": 33.2,
+        "normX": 0.6625,
+        "normY": 0.2053,
+        "normWidth": 0.132,
+        "normHeight": 0.0332
+      },
+      "target": {
+        "tag": "button",
+        "role": "menuitem",
+        "text": "Hide “Done”"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 10,
+      "durationMs": 182
+    },
+    {
+      "kind": "screenshot",
+      "label": "header-blacklist-filter",
+      "startMs": 3679,
+      "endMs": 4904,
+      "data": {
+        "slug": "header-blacklist-filter",
+        "narrative": "Hid Done notes using the column header context menu.",
+        "imageRelPath": "screenshots/03-header-blacklist-filter.png",
+        "index": 3
+      },
+      "id": 11,
+      "durationMs": 1225
+    },
+    {
+      "kind": "click",
+      "label": "search",
+      "startMs": 4904,
+      "endMs": 5294,
+      "point": {
+        "x": 1329,
+        "y": 26.1,
+        "normX": 0.9229,
+        "normY": 0.0261
+      },
+      "box": {
+        "x": 1234,
+        "y": 10,
+        "width": 190,
+        "height": 32.3,
+        "normX": 0.8569,
+        "normY": 0.01,
+        "normWidth": 0.1319,
+        "normHeight": 0.0323
+      },
+      "target": {
+        "tag": "input",
+        "id": "search",
+        "ariaLabel": "Search notes"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 12,
+      "durationMs": 390
+    },
+    {
+      "kind": "type",
+      "label": "search",
+      "startMs": 5294,
+      "endMs": 5312,
+      "point": {
+        "x": 1329,
+        "y": 26.1,
+        "normX": 0.9229,
+        "normY": 0.0261
+      },
+      "box": {
+        "x": 1234,
+        "y": 10,
+        "width": 190,
+        "height": 32.3,
+        "normX": 0.8569,
+        "normY": 0.01,
+        "normWidth": 0.1319,
+        "normHeight": 0.0323
+      },
+      "target": {
+        "tag": "input",
+        "id": "search",
+        "ariaLabel": "Search notes"
+      },
+      "data": {
+        "text": "security"
+      },
+      "id": 13,
+      "durationMs": 18
+    },
+    {
+      "kind": "screenshot",
+      "label": "live-search",
+      "startMs": 5319,
+      "endMs": 6509,
+      "data": {
+        "slug": "live-search",
+        "narrative": "Live search filtering cells while preserving the Priority × Status grid.",
+        "imageRelPath": "screenshots/04-live-search.png",
+        "index": 4
+      },
+      "id": 14,
+      "durationMs": 1190
+    },
+    {
+      "kind": "type",
+      "label": "palIn",
+      "startMs": 6552,
+      "endMs": 6569,
+      "point": {
+        "x": 720,
+        "y": 171.4,
+        "normX": 0.5,
+        "normY": 0.1714
+      },
+      "box": {
+        "x": 437.7,
+        "y": 146.9,
+        "width": 564.5,
+        "height": 49,
+        "normX": 0.304,
+        "normY": 0.1469,
+        "normWidth": 0.392,
+        "normHeight": 0.049
+      },
+      "target": {
+        "tag": "input",
+        "id": "palIn",
+        "ariaLabel": "Command"
+      },
+      "data": {
+        "text": "unfilter"
+      },
+      "id": 15,
+      "durationMs": 17
+    },
+    {
+      "kind": "type",
+      "label": "palIn",
+      "startMs": 6601,
+      "endMs": 6620,
+      "point": {
+        "x": 720,
+        "y": 171.4,
+        "normX": 0.5,
+        "normY": 0.1714
+      },
+      "box": {
+        "x": 437.7,
+        "y": 146.9,
+        "width": 564.5,
+        "height": 49,
+        "normX": 0.304,
+        "normY": 0.1469,
+        "normWidth": 0.392,
+        "normHeight": 0.049
+      },
+      "target": {
+        "tag": "input",
+        "id": "palIn",
+        "ariaLabel": "Command"
+      },
+      "data": {
+        "text": "view new Priority Board"
+      },
+      "id": 16,
+      "durationMs": 19
+    },
+    {
+      "kind": "screenshot",
+      "label": "saved-priority-board",
+      "startMs": 6640,
+      "endMs": 7588,
+      "data": {
+        "slug": "saved-priority-board",
+        "narrative": "Saved the custom Priority × Status layout as Priority Board.",
+        "imageRelPath": "screenshots/05-saved-priority-board.png",
+        "index": 5
+      },
+      "id": 17,
+      "durationMs": 948
+    }
+  ]
+}

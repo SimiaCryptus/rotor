@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "slug": "02-capture-and-editing",
+  "title": "Episode 2 — Quick Capture & Writable Projections",
+  "projectName": "Rotor",
+  "generatedAt": "2026-12-10T09:12:43.291Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 2: Quick capture, Markdown editing, multi-coordinates, and drag-to-move",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Captured a new note directly into the AI × In progress cell.",
+          "imageRelPath": "screenshots/01-quick-capture.png",
+          "alt": "Captured a new note directly into the AI × In progress cell."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Quick capture created the Design row and placed an echo of the note in both AI and Design.",
+          "imageRelPath": "screenshots/02-auto-created-value.png",
+          "alt": "Quick capture created the Design row and placed an echo of the note in both AI and Design."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Side panel editor in Markdown source mode with live rendered preview.",
+          "imageRelPath": "screenshots/03-side-editor-markdown.png",
+          "alt": "Side panel editor in Markdown source mode with live rendered preview."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Updating Status in the side editor moved the note to the Done column immediately.",
+          "imageRelPath": "screenshots/04-updated-coordinates.png",
+          "alt": "Updating Status in the side editor moved the note to the Done column immediately."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Dragged card across Status columns and restored it cleanly with Undo.",
+          "imageRelPath": "screenshots/05-drag-and-undo.png",
+          "alt": "Dragged card across Status columns and restored it cleanly with Undo."
+        }
+      ],
+      "durationMs": 9823
+    }
+  ]
+}

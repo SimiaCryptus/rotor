@@ -1,0 +1,612 @@
+{
+  "schemaVersion": 1,
+  "slug": "04-encryption-themes-and-export",
+  "title": "Episode 4 — Encryption, Themes & Portable Saving",
+  "projectName": "Rotor",
+  "generatedAt": "2026-12-10T09:13:00.943Z",
+  "clockOriginEpochMs": 1796893971055,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "durationMs": 9888
+  },
+  "segments": {
+    "introSplash": null,
+    "gameplay": {
+      "startMs": 0,
+      "endMs": 9888,
+      "durationMs": 9888,
+      "label": "gameplay"
+    },
+    "outroSplash": null,
+    "sections": [
+      {
+        "title": "Episode 4: AES note encryption, OKLCH themes, snapshots, and single-file export",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 9871,
+        "durationMs": 9905
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "click",
+      "label": "capture",
+      "startMs": 190,
+      "endMs": 529,
+      "point": {
+        "x": 476,
+        "y": 969.5,
+        "normX": 0.3306,
+        "normY": 0.9695
+      },
+      "box": {
+        "x": 16,
+        "y": 949,
+        "width": 920,
+        "height": 41,
+        "normX": 0.0111,
+        "normY": 0.949,
+        "normWidth": 0.6389,
+        "normHeight": 0.041
+      },
+      "target": {
+        "tag": "input",
+        "id": "capture",
+        "ariaLabel": "Quick capture"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 1,
+      "durationMs": 339
+    },
+    {
+      "kind": "type",
+      "label": "capture",
+      "startMs": 529,
+      "endMs": 550,
+      "point": {
+        "x": 476,
+        "y": 969.5,
+        "normX": 0.3306,
+        "normY": 0.9695
+      },
+      "box": {
+        "x": 16,
+        "y": 949,
+        "width": 920,
+        "height": 41,
+        "normX": 0.0111,
+        "normY": 0.949,
+        "normWidth": 0.6389,
+        "normHeight": 0.041
+      },
+      "target": {
+        "tag": "input",
+        "id": "capture",
+        "ariaLabel": "Quick capture"
+      },
+      "data": {
+        "text": "Vault recovery key: rotor-demo-42 topic:AI status:Open"
+      },
+      "id": 2,
+      "durationMs": 21
+    },
+    {
+      "kind": "click",
+      "label": "Vault recovery key: rotor-demo-42 ✎",
+      "startMs": 573,
+      "endMs": 1088,
+      "point": {
+        "x": 356.1,
+        "y": 312.8,
+        "normX": 0.2473,
+        "normY": 0.3127
+      },
+      "box": {
+        "x": 227,
+        "y": 295,
+        "width": 258.3,
+        "height": 35.5,
+        "normX": 0.1576,
+        "normY": 0.295,
+        "normWidth": 0.1794,
+        "normHeight": 0.0355
+      },
+      "target": {
+        "tag": "div",
+        "className": "card",
+        "text": "Vault recovery key: rotor-demo-42 ✎"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 3,
+      "durationMs": 515
+    },
+    {
+      "kind": "click",
+      "label": "🔒 Encrypt",
+      "startMs": 1094,
+      "endMs": 1272,
+      "point": {
+        "x": 1249.3,
+        "y": 191.4,
+        "normX": 0.8676,
+        "normY": 0.1914
+      },
+      "box": {
+        "x": 1203.7,
+        "y": 175.5,
+        "width": 91.1,
+        "height": 31.8,
+        "normX": 0.8359,
+        "normY": 0.1755,
+        "normWidth": 0.0633,
+        "normHeight": 0.0318
+      },
+      "target": {
+        "tag": "button",
+        "text": "🔒 Encrypt"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 4,
+      "durationMs": 178
+    },
+    {
+      "kind": "type",
+      "label": "Password",
+      "startMs": 1277,
+      "endMs": 1301,
+      "point": {
+        "x": 768.5,
+        "y": 255.6,
+        "normX": 0.5337,
+        "normY": 0.2556
+      },
+      "box": {
+        "x": 622,
+        "y": 239.9,
+        "width": 292.9,
+        "height": 31.3,
+        "normX": 0.432,
+        "normY": 0.2399,
+        "normWidth": 0.2034,
+        "normHeight": 0.0313
+      },
+      "target": {
+        "tag": "input",
+        "ariaLabel": "Password"
+      },
+      "data": {
+        "text": "RotorVault#2026!"
+      },
+      "id": 5,
+      "durationMs": 24
+    },
+    {
+      "kind": "type",
+      "label": "Repeat password",
+      "startMs": 1301,
+      "endMs": 1319,
+      "point": {
+        "x": 768.5,
+        "y": 326.4,
+        "normX": 0.5337,
+        "normY": 0.3264
+      },
+      "box": {
+        "x": 622,
+        "y": 310.8,
+        "width": 292.9,
+        "height": 31.3,
+        "normX": 0.432,
+        "normY": 0.3108,
+        "normWidth": 0.2034,
+        "normHeight": 0.0313
+      },
+      "target": {
+        "tag": "input",
+        "ariaLabel": "Repeat password"
+      },
+      "data": {
+        "text": "RotorVault#2026!"
+      },
+      "id": 6,
+      "durationMs": 18
+    },
+    {
+      "kind": "screenshot",
+      "label": "encrypt-entropy-modal",
+      "startMs": 1321,
+      "endMs": 2394,
+      "data": {
+        "slug": "encrypt-entropy-modal",
+        "narrative": "Password dialog showing live entropy meter before encrypting the note.",
+        "imageRelPath": "screenshots/01-encrypt-entropy-modal.png",
+        "index": 1
+      },
+      "id": 7,
+      "durationMs": 1073
+    },
+    {
+      "kind": "click",
+      "label": "Encrypt",
+      "startMs": 2394,
+      "endMs": 3127,
+      "point": {
+        "x": 883.2,
+        "y": 382.4,
+        "normX": 0.6133,
+        "normY": 0.3824
+      },
+      "box": {
+        "x": 845.4,
+        "y": 366.3,
+        "width": 75.6,
+        "height": 32.3,
+        "normX": 0.5871,
+        "normY": 0.3663,
+        "normWidth": 0.0525,
+        "normHeight": 0.0323
+      },
+      "target": {
+        "tag": "button",
+        "className": "primary",
+        "text": "Encrypt"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 8,
+      "durationMs": 733
+    },
+    {
+      "kind": "screenshot",
+      "label": "encrypted-note-locked",
+      "startMs": 3267,
+      "endMs": 4256,
+      "data": {
+        "slug": "encrypted-note-locked",
+        "narrative": "Encrypted note locked in the grid and side editor.",
+        "imageRelPath": "screenshots/02-encrypted-note-locked.png",
+        "index": 2
+      },
+      "id": 9,
+      "durationMs": 989
+    },
+    {
+      "kind": "click",
+      "label": "Unlock…",
+      "startMs": 4257,
+      "endMs": 4674,
+      "point": {
+        "x": 1124.2,
+        "y": 276.9,
+        "normX": 0.7807,
+        "normY": 0.2769
+      },
+      "box": {
+        "x": 1083,
+        "y": 260.8,
+        "width": 82.4,
+        "height": 32.3,
+        "normX": 0.7521,
+        "normY": 0.2608,
+        "normWidth": 0.0572,
+        "normHeight": 0.0323
+      },
+      "target": {
+        "tag": "button",
+        "className": "primary",
+        "text": "Unlock…"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 10,
+      "durationMs": 417
+    },
+    {
+      "kind": "type",
+      "label": "Password",
+      "startMs": 4679,
+      "endMs": 4695,
+      "point": {
+        "x": 768.5,
+        "y": 255.8,
+        "normX": 0.5337,
+        "normY": 0.2558
+      },
+      "box": {
+        "x": 622,
+        "y": 240.2,
+        "width": 292.9,
+        "height": 31.3,
+        "normX": 0.432,
+        "normY": 0.2402,
+        "normWidth": 0.2034,
+        "normHeight": 0.0313
+      },
+      "target": {
+        "tag": "input",
+        "ariaLabel": "Password"
+      },
+      "data": {
+        "text": "RotorVault#2026!"
+      },
+      "id": 11,
+      "durationMs": 16
+    },
+    {
+      "kind": "click",
+      "label": "Unlock",
+      "startMs": 4695,
+      "endMs": 5062,
+      "point": {
+        "x": 880.6,
+        "y": 386.3,
+        "normX": 0.6115,
+        "normY": 0.3863
+      },
+      "box": {
+        "x": 846.2,
+        "y": 370.6,
+        "width": 68.7,
+        "height": 31.3,
+        "normX": 0.5877,
+        "normY": 0.3706,
+        "normWidth": 0.0477,
+        "normHeight": 0.0313
+      },
+      "target": {
+        "tag": "button",
+        "className": "primary",
+        "text": "Unlock"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 12,
+      "durationMs": 367
+    },
+    {
+      "kind": "screenshot",
+      "label": "unlocked-session-view",
+      "startMs": 5272,
+      "endMs": 6292,
+      "data": {
+        "slug": "unlocked-session-view",
+        "narrative": "Note decrypted for the current session with one-click Lock control.",
+        "imageRelPath": "screenshots/03-unlocked-session-view.png",
+        "index": 3
+      },
+      "id": 13,
+      "durationMs": 1020
+    },
+    {
+      "kind": "click",
+      "label": "Lock",
+      "startMs": 6292,
+      "endMs": 6544,
+      "point": {
+        "x": 1369,
+        "y": 276.9,
+        "normX": 0.9507,
+        "normY": 0.2769
+      },
+      "box": {
+        "x": 1342.5,
+        "y": 260.8,
+        "width": 52.9,
+        "height": 32.3,
+        "normX": 0.9323,
+        "normY": 0.2608,
+        "normWidth": 0.0368,
+        "normHeight": 0.0323
+      },
+      "target": {
+        "tag": "button",
+        "text": "Lock"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 14,
+      "durationMs": 252
+    },
+    {
+      "kind": "click",
+      "label": "✕ close",
+      "startMs": 6544,
+      "endMs": 6767,
+      "point": {
+        "x": 1118.9,
+        "y": 186.4,
+        "normX": 0.777,
+        "normY": 0.1864
+      },
+      "box": {
+        "x": 1083,
+        "y": 170.3,
+        "width": 71.7,
+        "height": 32.3,
+        "normX": 0.7521,
+        "normY": 0.1703,
+        "normWidth": 0.0498,
+        "normHeight": 0.0323
+      },
+      "target": {
+        "tag": "button",
+        "text": "✕ close"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 15,
+      "durationMs": 223
+    },
+    {
+      "kind": "type",
+      "label": "palIn",
+      "startMs": 6787,
+      "endMs": 6807,
+      "point": {
+        "x": 720,
+        "y": 171.4,
+        "normX": 0.5,
+        "normY": 0.1714
+      },
+      "box": {
+        "x": 437.7,
+        "y": 146.9,
+        "width": 564.5,
+        "height": 49,
+        "normX": 0.304,
+        "normY": 0.1469,
+        "normWidth": 0.392,
+        "normHeight": 0.049
+      },
+      "target": {
+        "tag": "input",
+        "id": "palIn",
+        "ariaLabel": "Command"
+      },
+      "data": {
+        "text": "theme oceanic"
+      },
+      "id": 16,
+      "durationMs": 20
+    },
+    {
+      "kind": "type",
+      "label": "palIn",
+      "startMs": 6835,
+      "endMs": 6852,
+      "point": {
+        "x": 720,
+        "y": 171.4,
+        "normX": 0.5,
+        "normY": 0.1714
+      },
+      "box": {
+        "x": 437.7,
+        "y": 146.9,
+        "width": 564.5,
+        "height": 49,
+        "normX": 0.304,
+        "normY": 0.1469,
+        "normWidth": 0.392,
+        "normHeight": 0.049
+      },
+      "target": {
+        "tag": "input",
+        "id": "palIn",
+        "ariaLabel": "Command"
+      },
+      "data": {
+        "text": "theme warm"
+      },
+      "id": 17,
+      "durationMs": 17
+    },
+    {
+      "kind": "type",
+      "label": "palIn",
+      "startMs": 6881,
+      "endMs": 6900,
+      "point": {
+        "x": 720,
+        "y": 171.4,
+        "normX": 0.5,
+        "normY": 0.1714
+      },
+      "box": {
+        "x": 437.7,
+        "y": 146.9,
+        "width": 564.5,
+        "height": 49,
+        "normX": 0.304,
+        "normY": 0.1469,
+        "normWidth": 0.392,
+        "normHeight": 0.049
+      },
+      "target": {
+        "tag": "input",
+        "id": "palIn",
+        "ariaLabel": "Command"
+      },
+      "data": {
+        "text": "theme synthwave"
+      },
+      "id": 18,
+      "durationMs": 19
+    },
+    {
+      "kind": "screenshot",
+      "label": "synthwave-theme",
+      "startMs": 6921,
+      "endMs": 8250,
+      "data": {
+        "slug": "synthwave-theme",
+        "narrative": "Rotor workspace styled with the Synthwave OKLCH theme.",
+        "imageRelPath": "screenshots/04-synthwave-theme.png",
+        "index": 4
+      },
+      "id": 19,
+      "durationMs": 1329
+    },
+    {
+      "kind": "click",
+      "label": "File",
+      "startMs": 8251,
+      "endMs": 8659,
+      "point": {
+        "x": 38.8,
+        "y": 26.1,
+        "normX": 0.027,
+        "normY": 0.0261
+      },
+      "box": {
+        "x": 16,
+        "y": 11,
+        "width": 45.6,
+        "height": 30.3,
+        "normX": 0.0111,
+        "normY": 0.011,
+        "normWidth": 0.0317,
+        "normHeight": 0.0303
+      },
+      "target": {
+        "tag": "button",
+        "role": "menuitem",
+        "text": "File"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 20,
+      "durationMs": 408
+    },
+    {
+      "kind": "screenshot",
+      "label": "file-menu-export",
+      "startMs": 8668,
+      "endMs": 9867,
+      "data": {
+        "slug": "file-menu-export",
+        "narrative": "File menu showing single-file HTML export, .rotor export, and snapshots.",
+        "imageRelPath": "screenshots/05-file-menu-export.png",
+        "index": 5
+      },
+      "id": 21,
+      "durationMs": 1199
+    }
+  ]
+}

@@ -1,0 +1,330 @@
+{
+  "schemaVersion": 1,
+  "slug": "01-cube-and-rotation",
+  "title": "Episode 1 — The Note Cube & Rotation",
+  "projectName": "Rotor",
+  "generatedAt": "2026-12-10T09:12:33.393Z",
+  "clockOriginEpochMs": 1796893946495,
+  "viewport": {
+    "width": 1440,
+    "height": 1000
+  },
+  "video": {
+    "durationMs": 6898
+  },
+  "segments": {
+    "introSplash": null,
+    "gameplay": {
+      "startMs": 0,
+      "endMs": 6898,
+      "durationMs": 6898,
+      "label": "gameplay"
+    },
+    "outroSplash": null,
+    "sections": [
+      {
+        "title": "Episode 1: The note cube, rotation, display modes, and saved views",
+        "status": "passed",
+        "startMs": 0,
+        "endMs": 6876,
+        "durationMs": 6918
+      }
+    ]
+  },
+  "events": [
+    {
+      "kind": "screenshot",
+      "label": "starter-cube",
+      "startMs": 388,
+      "endMs": 1192,
+      "data": {
+        "slug": "starter-cube",
+        "narrative": "Starter notebook projected as Topic × Status, showing multi-topic echo badges.",
+        "imageRelPath": "screenshots/01-starter-cube.png",
+        "index": 1
+      },
+      "id": 1,
+      "durationMs": 804
+    },
+    {
+      "kind": "screenshot",
+      "label": "transposed-grid",
+      "startMs": 1221,
+      "endMs": 2365,
+      "data": {
+        "slug": "transposed-grid",
+        "narrative": "Transposed grid with Status on rows and Topic on columns.",
+        "imageRelPath": "screenshots/02-transposed-grid.png",
+        "index": 2
+      },
+      "id": 2,
+      "durationMs": 1144
+    },
+    {
+      "kind": "select",
+      "label": "Cell display mode",
+      "startMs": 2366,
+      "endMs": 2426,
+      "point": {
+        "x": 1221,
+        "y": 78.3,
+        "normX": 0.8479,
+        "normY": 0.0783
+      },
+      "box": {
+        "x": 1181,
+        "y": 62.1,
+        "width": 80,
+        "height": 32.3,
+        "normX": 0.8201,
+        "normY": 0.0621,
+        "normWidth": 0.0556,
+        "normHeight": 0.0323
+      },
+      "target": {
+        "tag": "select",
+        "ariaLabel": "Cell display mode",
+        "text": "Stack List Count"
+      },
+      "data": {
+        "value": "list"
+      },
+      "id": 3,
+      "durationMs": 60
+    },
+    {
+      "kind": "select",
+      "label": "Cell display mode",
+      "startMs": 2426,
+      "endMs": 2459,
+      "point": {
+        "x": 1221,
+        "y": 78.3,
+        "normX": 0.8479,
+        "normY": 0.0783
+      },
+      "box": {
+        "x": 1181,
+        "y": 62.1,
+        "width": 80,
+        "height": 32.3,
+        "normX": 0.8201,
+        "normY": 0.0621,
+        "normWidth": 0.0556,
+        "normHeight": 0.0323
+      },
+      "target": {
+        "tag": "select",
+        "ariaLabel": "Cell display mode",
+        "text": "Stack List Count"
+      },
+      "data": {
+        "value": "count"
+      },
+      "id": 4,
+      "durationMs": 33
+    },
+    {
+      "kind": "screenshot",
+      "label": "count-mode",
+      "startMs": 2463,
+      "endMs": 3557,
+      "data": {
+        "slug": "count-mode",
+        "narrative": "Count matrix cell mode for high-level overview of note distribution.",
+        "imageRelPath": "screenshots/03-count-mode.png",
+        "index": 3
+      },
+      "id": 5,
+      "durationMs": 1094
+    },
+    {
+      "kind": "select",
+      "label": "Cell display mode",
+      "startMs": 3557,
+      "endMs": 3583,
+      "point": {
+        "x": 1221,
+        "y": 78.3,
+        "normX": 0.8479,
+        "normY": 0.0783
+      },
+      "box": {
+        "x": 1181,
+        "y": 62.1,
+        "width": 80,
+        "height": 32.3,
+        "normX": 0.8201,
+        "normY": 0.0621,
+        "normWidth": 0.0556,
+        "normHeight": 0.0323
+      },
+      "target": {
+        "tag": "select",
+        "ariaLabel": "Cell display mode",
+        "text": "Stack List Count"
+      },
+      "data": {
+        "value": "stack"
+      },
+      "id": 6,
+      "durationMs": 26
+    },
+    {
+      "kind": "type",
+      "label": "palIn",
+      "startMs": 3623,
+      "endMs": 3650,
+      "point": {
+        "x": 720,
+        "y": 171.4,
+        "normX": 0.5,
+        "normY": 0.1714
+      },
+      "box": {
+        "x": 437.7,
+        "y": 146.9,
+        "width": 564.5,
+        "height": 49,
+        "normX": 0.304,
+        "normY": 0.1469,
+        "normWidth": 0.392,
+        "normHeight": 0.049
+      },
+      "target": {
+        "tag": "input",
+        "id": "palIn",
+        "ariaLabel": "Command"
+      },
+      "data": {
+        "text": "rows week"
+      },
+      "id": 7,
+      "durationMs": 27
+    },
+    {
+      "kind": "screenshot",
+      "label": "week-on-rows",
+      "startMs": 3673,
+      "endMs": 4662,
+      "data": {
+        "slug": "week-on-rows",
+        "narrative": "Nested rows with Status and Week after pivoting via the command palette.",
+        "imageRelPath": "screenshots/04-week-on-rows.png",
+        "index": 4
+      },
+      "id": 8,
+      "durationMs": 989
+    },
+    {
+      "kind": "click",
+      "label": "View",
+      "startMs": 4662,
+      "endMs": 5017,
+      "point": {
+        "x": 140.8,
+        "y": 26.1,
+        "normX": 0.0978,
+        "normY": 0.0261
+      },
+      "box": {
+        "x": 113.7,
+        "y": 11,
+        "width": 54.2,
+        "height": 30.3,
+        "normX": 0.079,
+        "normY": 0.011,
+        "normWidth": 0.0376,
+        "normHeight": 0.0303
+      },
+      "target": {
+        "tag": "button",
+        "role": "menuitem",
+        "text": "View"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 9,
+      "durationMs": 355
+    },
+    {
+      "kind": "click",
+      "label": "Saved views ▸",
+      "startMs": 5017,
+      "endMs": 5392,
+      "point": {
+        "x": 255.7,
+        "y": 382.7,
+        "normX": 0.1776,
+        "normY": 0.3827
+      },
+      "box": {
+        "x": 124.8,
+        "y": 366.1,
+        "width": 261.9,
+        "height": 33.2,
+        "normX": 0.0866,
+        "normY": 0.3661,
+        "normWidth": 0.1818,
+        "normHeight": 0.0332
+      },
+      "target": {
+        "tag": "button",
+        "role": "menuitem",
+        "text": "Saved views ▸"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 10,
+      "durationMs": 375
+    },
+    {
+      "kind": "click",
+      "label": "Status only 2",
+      "startMs": 5392,
+      "endMs": 5788,
+      "point": {
+        "x": 228.2,
+        "y": 122.2,
+        "normX": 0.1585,
+        "normY": 0.1222
+      },
+      "box": {
+        "x": 123.9,
+        "y": 105.5,
+        "width": 208.5,
+        "height": 33.2,
+        "normX": 0.0861,
+        "normY": 0.1055,
+        "normWidth": 0.1448,
+        "normHeight": 0.0332
+      },
+      "target": {
+        "tag": "button",
+        "role": "menuitemcheckbox",
+        "text": "Status only 2"
+      },
+      "data": {
+        "button": "left"
+      },
+      "id": 11,
+      "durationMs": 396
+    },
+    {
+      "kind": "screenshot",
+      "label": "saved-view-return",
+      "startMs": 5804,
+      "endMs": 6875,
+      "data": {
+        "slug": "saved-view-return",
+        "narrative": "Switched back to the saved Topic × Status view.",
+        "imageRelPath": "screenshots/05-saved-view-return.png",
+        "index": 5
+      },
+      "id": 12,
+      "durationMs": 1071
+    }
+  ]
+}

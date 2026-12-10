@@ -1,0 +1,54 @@
+{
+  "schemaVersion": 1,
+  "slug": "03-filtering-dimensions-and-palette",
+  "title": "Episode 3 — Dimensions, Filtering & Command Palette",
+  "projectName": "Rotor",
+  "generatedAt": "2026-12-10T09:12:50.979Z",
+  "stats": {
+    "sectionsTotal": 1,
+    "sectionsPassed": 1,
+    "sectionsFailed": 0,
+    "screenshots": 5
+  },
+  "video": null,
+  "timelineRelPath": "timeline.json",
+  "sections": [
+    {
+      "title": "Episode 3: Custom dimensions, header filtering, live search, and saved views",
+      "status": "passed",
+      "entries": [
+        {
+          "kind": "screenshot",
+          "text": "Added a new Priority dimension via the command palette.",
+          "imageRelPath": "screenshots/01-added-priority-dimension.png",
+          "alt": "Added a new Priority dimension via the command palette."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Pivoted the cube to Priority × Status.",
+          "imageRelPath": "screenshots/02-priority-by-status.png",
+          "alt": "Pivoted the cube to Priority × Status."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Hid Done notes using the column header context menu.",
+          "imageRelPath": "screenshots/03-header-blacklist-filter.png",
+          "alt": "Hid Done notes using the column header context menu."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Live search filtering cells while preserving the Priority × Status grid.",
+          "imageRelPath": "screenshots/04-live-search.png",
+          "alt": "Live search filtering cells while preserving the Priority × Status grid."
+        },
+        {
+          "kind": "screenshot",
+          "text": "Saved the custom Priority × Status layout as Priority Board.",
+          "imageRelPath": "screenshots/05-saved-priority-board.png",
+          "alt": "Saved the custom Priority × Status layout as Priority Board."
+        }
+      ],
+      "durationMs": 7621
+    }
+  ]
+}
