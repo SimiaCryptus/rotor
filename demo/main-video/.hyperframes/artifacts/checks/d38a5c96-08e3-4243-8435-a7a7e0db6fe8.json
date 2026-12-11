@@ -23,17 +23,17 @@
     "warningCount": 0,
     "infoCount": 0,
     "findings": [],
-    "duration": 71.2,
+    "duration": 69.376,
     "samples": [
-      3.956,
-      11.867,
-      19.778,
-      27.689,
-      35.6,
-      43.511,
-      51.422,
-      59.333,
-      67.244
+      3.854,
+      11.563,
+      19.271,
+      26.98,
+      34.688,
+      42.396,
+      50.105,
+      57.813,
+      65.522
     ],
     "transitionSamples": [],
     "transitionSamplesDropped": 0,
@@ -63,11 +63,11 @@
     "findings": [],
     "enabled": true,
     "samples": [
-      3.956,
-      19.778,
-      35.6,
-      51.422,
-      67.244
+      3.854,
+      19.271,
+      34.688,
+      50.105,
+      65.522
     ],
     "checked": 2,
     "passed": 2
@@ -80,7 +80,7 @@
     "findings": [],
     "enabled": true,
     "step": 0.125,
-    "samples": 570
+    "samples": 556
   },
   "audio": {
     "ok": true,

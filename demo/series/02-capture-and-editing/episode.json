@@ -3,7 +3,7 @@
   "slug": "02-capture-and-editing",
   "title": "Episode 2 — Quick Capture & Writable Projections",
   "projectName": "Rotor",
-  "generatedAt": "2026-12-10T11:57:31.474Z",
+  "generatedAt": "2026-12-10T14:34:45.128Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 85.76,
+    "durationSec": 85.92,
     "cueCount": 7
   },
   "timelineRelPath": "timeline.json",
@@ -57,7 +57,7 @@
           "alt": "Dragged card across Status columns and restored it cleanly with Undo."
         }
       ],
-      "durationMs": 85382
+      "durationMs": 85560
     }
   ]
 }

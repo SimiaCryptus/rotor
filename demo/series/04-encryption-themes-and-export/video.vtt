@@ -1,34 +1,34 @@
 WEBVTT
 
 1
-00:00:02.735 --> 00:00:11.615
+00:00:02.740 --> 00:00:11.620
 Because Rotor is a local-first single-file notebook, it includes built-in AES encryption, thirteen colour themes, and self-contained saving.
 
 2
-00:00:12.071 --> 00:00:16.711
+00:00:12.080 --> 00:00:16.720
 First, let's capture a sensitive note containing vault recovery instructions.
 
 3
-00:00:21.957 --> 00:00:30.117
+00:00:22.766 --> 00:00:30.926
 Open the note and click Encrypt. Rotor's password dialog includes a live entropy meter and encrypts the note right in your browser.
 
 4
-00:00:49.347 --> 00:00:55.667
+00:00:48.650 --> 00:00:54.970
 The card is now locked with AES-GCM encryption, while its coordinates remain visible in the grid.
 
 5
-00:00:57.100 --> 00:01:03.820
+00:00:56.939 --> 00:01:03.659
 Click Unlock and enter the passphrase to view the decrypted note for this session, then lock it back when finished.
 
 6
-00:01:22.248 --> 00:01:31.208
+00:01:20.925 --> 00:01:29.885
 Rotor ships with thirteen perceptual OKLCH themes. Let's switch through Oceanic, Warm, and Synthwave right from the command palette.
 
 7
-00:01:40.838 --> 00:01:51.318
+00:01:39.689 --> 00:01:50.169
 Finally, open the File menu to see snapshots and portable exports—including Save as HTML, which bundles the entire Rotor app and your notes into one file.
 
 8
-00:01:53.182 --> 00:01:58.542
+00:01:51.872 --> 00:01:57.232
 Private, customizable, and completely self-contained. That is Rotor.
 

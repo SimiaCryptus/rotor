@@ -1,30 +1,30 @@
 WEBVTT
 
 1
-00:00:02.846 --> 00:00:10.046
+00:00:02.825 --> 00:00:10.025
 Welcome to Rotor, a single-file notebook where your notes live in a multi-dimensional cube instead of rigid folders.
 
 2
-00:00:11.682 --> 00:00:20.882
+00:00:11.602 --> 00:00:20.802
 Here is the starter notebook projected as Topic on the rows and Status across the columns. A note belonging to two topics displays an echo icon.
 
 3
-00:00:21.339 --> 00:00:29.499
+00:00:21.263 --> 00:00:29.423
 Watch what happens when we rotate the cube. Pressing Control T transposes rows and columns with a smooth layout animation.
 
 4
-00:00:30.984 --> 00:00:39.864
+00:00:30.849 --> 00:00:39.729
 You can switch cell display modes on the fly: from full cards, to a compact list of first lines, to a pure count matrix for high-level overviews.
 
 5
-00:00:44.764 --> 00:00:51.164
+00:00:44.379 --> 00:00:50.779
 Let's rotate again using the command palette to place Week on the rows, grouping every note by when it was created.
 
 6
-00:00:52.535 --> 00:01:00.775
+00:00:52.335 --> 00:01:00.575
 Rotor also lets you jump instantly between saved views. Here is the Status-only layout, and back to Topic by Status.
 
 7
-00:01:06.765 --> 00:01:11.965
+00:01:06.920 --> 00:01:12.120
 One underlying cube of notes, rotated into any projection in an instant.
 

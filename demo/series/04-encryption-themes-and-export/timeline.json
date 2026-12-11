@@ -3,8 +3,8 @@
   "slug": "04-encryption-themes-and-export",
   "title": "Episode 4 — Encryption, Themes & Portable Saving",
   "projectName": "Rotor",
-  "generatedAt": "2026-12-10T12:01:29.557Z",
-  "clockOriginEpochMs": 1796903957471,
+  "generatedAt": "2026-12-10T14:38:40.205Z",
+  "clockOriginEpochMs": 1796913389198,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 123320,
-    "rawVideoDurationMs": 122800
+    "durationMs": 122000,
+    "rawVideoDurationMs": 121480
   },
   "segments": {
     "introSplash": {
-      "startMs": 4,
-      "endMs": 2485,
-      "durationMs": 2481,
+      "startMs": 2,
+      "endMs": 2482,
+      "durationMs": 2480,
       "label": "Encryption, Themes & Portable Saving"
     },
     "gameplay": {
-      "startMs": 2485,
-      "endMs": 119004,
-      "durationMs": 116519,
+      "startMs": 2482,
+      "endMs": 117695,
+      "durationMs": 115213,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 119004,
-      "endMs": 122859,
-      "durationMs": 3855,
+      "startMs": 117695,
+      "endMs": 121545,
+      "durationMs": 3850,
       "label": "Explore Rotor · Cube Notebook"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 4: AES note encryption, OKLCH themes, snapshots, and single-file export",
         "status": "passed",
         "startMs": 0,
-        "endMs": 122860,
-        "durationMs": 122924
+        "endMs": 121546,
+        "durationMs": 121616
       }
     ]
   },
@@ -49,8 +49,8 @@
     {
       "kind": "splash_intro",
       "label": "Encryption, Themes & Portable Saving",
-      "startMs": 4,
-      "endMs": 2485,
+      "startMs": 2,
+      "endMs": 2482,
       "box": {
         "x": 166.1,
         "y": 280,
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2481
+      "durationMs": 2480
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2735,
-      "endMs": 11615,
+      "startMs": 2740,
+      "endMs": 11620,
       "durationMs": 8880,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 12071,
-      "endMs": 16711,
+      "startMs": 12080,
+      "endMs": 16720,
       "durationMs": 4640,
       "data": {
         "cueIndex": 2,
@@ -106,8 +106,8 @@
     {
       "kind": "click",
       "label": "capture",
-      "startMs": 15115,
-      "endMs": 15651,
+      "startMs": 15461,
+      "endMs": 16009,
       "point": {
         "x": 476,
         "y": 969.5,
@@ -131,16 +131,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 12071
+        "glideStartMs": 12081
       },
       "id": 4,
-      "durationMs": 536
+      "durationMs": 548
     },
     {
       "kind": "click",
       "label": "capture",
-      "startMs": 18931,
-      "endMs": 19377,
+      "startMs": 19503,
+      "endMs": 20171,
       "point": {
         "x": 476,
         "y": 969.5,
@@ -164,16 +164,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 15662
+        "glideStartMs": 16023
       },
       "id": 5,
-      "durationMs": 446
+      "durationMs": 668
     },
     {
       "kind": "type",
       "label": "capture",
-      "startMs": 19377,
-      "endMs": 21575,
+      "startMs": 20171,
+      "endMs": 22381,
       "point": {
         "x": 476,
         "y": 969.5,
@@ -199,13 +199,13 @@
         "text": "Vault recovery key: rotor-demo-42 topic:AI status:Open"
       },
       "id": 6,
-      "durationMs": 2198
+      "durationMs": 2210
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 21957,
-      "endMs": 30117,
+      "startMs": 22766,
+      "endMs": 30926,
       "durationMs": 8160,
       "data": {
         "cueIndex": 3,
@@ -218,8 +218,8 @@
     {
       "kind": "click",
       "label": "Vault recovery key: rotor-demo-42 ✎",
-      "startMs": 25265,
-      "endMs": 26049,
+      "startMs": 26019,
+      "endMs": 26780,
       "point": {
         "x": 356.1,
         "y": 312.8,
@@ -243,16 +243,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 21957
+        "glideStartMs": 22766
       },
       "id": 8,
-      "durationMs": 784
+      "durationMs": 761
     },
     {
       "kind": "click",
       "label": "🔒 Encrypt",
-      "startMs": 29778,
-      "endMs": 30439,
+      "startMs": 30517,
+      "endMs": 31226,
       "point": {
         "x": 1230.7,
         "y": 186.4,
@@ -275,16 +275,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 26061
+        "glideStartMs": 26788
       },
       "id": 9,
-      "durationMs": 661
+      "durationMs": 709
     },
     {
       "kind": "click",
       "label": "Password",
-      "startMs": 34086,
-      "endMs": 34661,
+      "startMs": 34827,
+      "endMs": 35428,
       "point": {
         "x": 768.5,
         "y": 255.6,
@@ -307,16 +307,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 30464
+        "glideStartMs": 31252
       },
       "id": 10,
-      "durationMs": 575
+      "durationMs": 601
     },
     {
       "kind": "type",
       "label": "Password",
-      "startMs": 34661,
-      "endMs": 35565,
+      "startMs": 35428,
+      "endMs": 36354,
       "point": {
         "x": 768.5,
         "y": 255.6,
@@ -341,13 +341,13 @@
         "text": "RotorVault#2026!"
       },
       "id": 11,
-      "durationMs": 904
+      "durationMs": 926
     },
     {
       "kind": "click",
       "label": "Repeat password",
-      "startMs": 40332,
-      "endMs": 41049,
+      "startMs": 40413,
+      "endMs": 41068,
       "point": {
         "x": 770,
         "y": 336.2,
@@ -370,16 +370,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 35585
+        "glideStartMs": 36375
       },
       "id": 12,
-      "durationMs": 717
+      "durationMs": 655
     },
     {
       "kind": "type",
       "label": "Repeat password",
-      "startMs": 41049,
-      "endMs": 41951,
+      "startMs": 41068,
+      "endMs": 41985,
       "point": {
         "x": 770,
         "y": 336.2,
@@ -404,13 +404,13 @@
         "text": "RotorVault#2026!"
       },
       "id": 13,
-      "durationMs": 902
+      "durationMs": 917
     },
     {
       "kind": "screenshot",
       "label": "encrypt-entropy-modal",
-      "startMs": 42369,
-      "endMs": 43363,
+      "startMs": 42404,
+      "endMs": 43523,
       "data": {
         "slug": "encrypt-entropy-modal",
         "narrative": "Password dialog showing live entropy meter before encrypting the note.",
@@ -418,13 +418,13 @@
         "index": 1
       },
       "id": 14,
-      "durationMs": 994
+      "durationMs": 1119
     },
     {
       "kind": "click",
       "label": "Encrypt",
-      "startMs": 48261,
-      "endMs": 49341,
+      "startMs": 47763,
+      "endMs": 48638,
       "point": {
         "x": 883.2,
         "y": 382.4,
@@ -448,16 +448,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 43363
+        "glideStartMs": 43523
       },
       "id": 15,
-      "durationMs": 1080
+      "durationMs": 875
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 49347,
-      "endMs": 55667,
+      "startMs": 48650,
+      "endMs": 54970,
       "durationMs": 6320,
       "data": {
         "cueIndex": 4,
@@ -470,8 +470,8 @@
     {
       "kind": "screenshot",
       "label": "encrypted-note-locked",
-      "startMs": 56128,
-      "endMs": 57099,
+      "startMs": 55434,
+      "endMs": 56939,
       "data": {
         "slug": "encrypted-note-locked",
         "narrative": "Encrypted note locked in the grid and side editor.",
@@ -479,13 +479,13 @@
         "index": 2
       },
       "id": 17,
-      "durationMs": 971
+      "durationMs": 1505
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 57100,
-      "endMs": 63820,
+      "startMs": 56939,
+      "endMs": 63659,
       "durationMs": 6720,
       "data": {
         "cueIndex": 5,
@@ -498,8 +498,8 @@
     {
       "kind": "click",
       "label": "Unlock…",
-      "startMs": 60578,
-      "endMs": 61417,
+      "startMs": 60304,
+      "endMs": 61040,
       "point": {
         "x": 1124.2,
         "y": 276.9,
@@ -523,21 +523,21 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 57100
+        "glideStartMs": 56939
       },
       "id": 19,
-      "durationMs": 839
+      "durationMs": 736
     },
     {
       "kind": "click",
       "label": "Password",
-      "startMs": 66731,
-      "endMs": 67420,
+      "startMs": 65095,
+      "endMs": 65782,
       "point": {
-        "x": 770,
-        "y": 263.1,
-        "normX": 0.5347,
-        "normY": 0.2631
+        "x": 768.5,
+        "y": 255.8,
+        "normX": 0.5337,
+        "normY": 0.2558
       },
       "box": {
         "x": 622,
@@ -555,16 +555,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 61437
+        "glideStartMs": 61062
       },
       "id": 20,
-      "durationMs": 689
+      "durationMs": 687
     },
     {
       "kind": "type",
       "label": "Password",
-      "startMs": 67420,
-      "endMs": 68317,
+      "startMs": 65782,
+      "endMs": 66688,
       "point": {
         "x": 768.5,
         "y": 255.8,
@@ -589,13 +589,13 @@
         "text": "RotorVault#2026!"
       },
       "id": 21,
-      "durationMs": 897
+      "durationMs": 906
     },
     {
       "kind": "click",
       "label": "Unlock",
-      "startMs": 72836,
-      "endMs": 73752,
+      "startMs": 70935,
+      "endMs": 71897,
       "point": {
         "x": 885.6,
         "y": 397.6,
@@ -619,16 +619,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 68318
+        "glideStartMs": 66688
       },
       "id": 22,
-      "durationMs": 916
+      "durationMs": 962
     },
     {
       "kind": "screenshot",
       "label": "unlocked-session-view",
-      "startMs": 74269,
-      "endMs": 75575,
+      "startMs": 72419,
+      "endMs": 73772,
       "data": {
         "slug": "unlocked-session-view",
         "narrative": "Note decrypted for the current session with one-click Lock control.",
@@ -636,13 +636,13 @@
         "index": 3
       },
       "id": 23,
-      "durationMs": 1306
+      "durationMs": 1353
     },
     {
       "kind": "click",
       "label": "Lock",
-      "startMs": 78373,
-      "endMs": 79033,
+      "startMs": 76726,
+      "endMs": 77441,
       "point": {
         "x": 1368.8,
         "y": 276.9,
@@ -665,16 +665,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 75575
+        "glideStartMs": 73772
       },
       "id": 24,
-      "durationMs": 660
+      "durationMs": 715
     },
     {
       "kind": "click",
       "label": "✕ close",
-      "startMs": 81589,
-      "endMs": 82248,
+      "startMs": 80266,
+      "endMs": 80925,
       "point": {
         "x": 1118.5,
         "y": 186.4,
@@ -697,7 +697,7 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 79034
+        "glideStartMs": 77441
       },
       "id": 25,
       "durationMs": 659
@@ -705,8 +705,8 @@
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 82248,
-      "endMs": 91208,
+      "startMs": 80925,
+      "endMs": 89885,
       "durationMs": 8960,
       "data": {
         "cueIndex": 6,
@@ -719,8 +719,8 @@
     {
       "kind": "click",
       "label": "palIn",
-      "startMs": 85835,
-      "endMs": 86391,
+      "startMs": 84240,
+      "endMs": 84771,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -744,16 +744,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 82301
+        "glideStartMs": 80981
       },
       "id": 27,
-      "durationMs": 556
+      "durationMs": 531
     },
     {
       "kind": "type",
       "label": "palIn",
-      "startMs": 86391,
-      "endMs": 87178,
+      "startMs": 84771,
+      "endMs": 85567,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -779,13 +779,13 @@
         "text": "theme oceanic"
       },
       "id": 28,
-      "durationMs": 787
+      "durationMs": 796
     },
     {
       "kind": "click",
       "label": "palIn",
-      "startMs": 91581,
-      "endMs": 92178,
+      "startMs": 90029,
+      "endMs": 90611,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -809,16 +809,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 88096
+        "glideStartMs": 86486
       },
       "id": 29,
-      "durationMs": 597
+      "durationMs": 582
     },
     {
       "kind": "type",
       "label": "palIn",
-      "startMs": 92178,
-      "endMs": 92874,
+      "startMs": 90611,
+      "endMs": 91301,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -844,13 +844,13 @@
         "text": "theme warm"
       },
       "id": 30,
-      "durationMs": 696
+      "durationMs": 690
     },
     {
       "kind": "click",
       "label": "palIn",
-      "startMs": 97484,
-      "endMs": 98148,
+      "startMs": 95937,
+      "endMs": 96592,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -874,16 +874,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 93793
+        "glideStartMs": 92213
       },
       "id": 31,
-      "durationMs": 664
+      "durationMs": 655
     },
     {
       "kind": "type",
       "label": "palIn",
-      "startMs": 98148,
-      "endMs": 99008,
+      "startMs": 96592,
+      "endMs": 97462,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -909,13 +909,13 @@
         "text": "theme synthwave"
       },
       "id": 32,
-      "durationMs": 860
+      "durationMs": 870
     },
     {
       "kind": "screenshot",
       "label": "synthwave-theme",
-      "startMs": 99905,
-      "endMs": 100838,
+      "startMs": 98363,
+      "endMs": 99689,
       "data": {
         "slug": "synthwave-theme",
         "narrative": "Rotor workspace styled with the Synthwave OKLCH theme.",
@@ -923,13 +923,13 @@
         "index": 4
       },
       "id": 33,
-      "durationMs": 933
+      "durationMs": 1326
     },
     {
       "kind": "narration",
       "label": "cue-7",
-      "startMs": 100838,
-      "endMs": 111318,
+      "startMs": 99689,
+      "endMs": 110169,
       "durationMs": 10480,
       "data": {
         "cueIndex": 7,
@@ -942,8 +942,8 @@
     {
       "kind": "click",
       "label": "File",
-      "startMs": 103988,
-      "endMs": 104775,
+      "startMs": 103155,
+      "endMs": 103968,
       "point": {
         "x": 38.8,
         "y": 26.1,
@@ -967,16 +967,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 100839
+        "glideStartMs": 99689
       },
       "id": 35,
-      "durationMs": 787
+      "durationMs": 813
     },
     {
       "kind": "screenshot",
       "label": "file-menu-export",
-      "startMs": 111790,
-      "endMs": 113177,
+      "startMs": 110643,
+      "endMs": 111867,
       "data": {
         "slug": "file-menu-export",
         "narrative": "File menu showing single-file HTML export, .rotor export, and snapshots.",
@@ -984,13 +984,13 @@
         "index": 5
       },
       "id": 36,
-      "durationMs": 1387
+      "durationMs": 1224
     },
     {
       "kind": "narration",
       "label": "cue-8",
-      "startMs": 113182,
-      "endMs": 118542,
+      "startMs": 111872,
+      "endMs": 117232,
       "durationMs": 5360,
       "data": {
         "cueIndex": 8,
@@ -1003,8 +1003,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Rotor · Cube Notebook",
-      "startMs": 119004,
-      "endMs": 122859,
+      "startMs": 117695,
+      "endMs": 121545,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -1032,7 +1032,7 @@
         }
       },
       "id": 38,
-      "durationMs": 3855
+      "durationMs": 3850
     }
   ]
 }
