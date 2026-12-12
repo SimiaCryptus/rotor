@@ -60,11 +60,13 @@ aside[data-dock='float'] {
 
 .ed-title {
   flex: 1;
-  font-size: 10.5px;
-  font-weight: 680;
-  text-transform: uppercase;
-  letter-spacing: 0.1em;
-  color: var(--mut);
+  min-width: 0;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  font-size: 12.5px;
+  font-weight: 650;
+  color: var(--fg);
 }
 
 .ed-tools {

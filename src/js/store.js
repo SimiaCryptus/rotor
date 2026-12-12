@@ -6,7 +6,7 @@ import { listSnapshots, persist, requestPersist } from './storage.js';
 import { render } from './ui/render.js';
 import { announce } from './ui/status.js';
 
-export function commit(mutator, { coalesceKey } = {}) {
+export function commit(mutator, { coalesceKey, skipGrid = false } = {}) {
   const before = clone(state.doc);
   const draft = clone(state.doc);
   mutator(draft);
@@ -27,7 +27,7 @@ export function commit(mutator, { coalesceKey } = {}) {
   state.doc = draft;
   requestPersist();
   persist();
-  render();
+  render({ skipGrid });
 }
 
 export function undo() {
@@ -56,6 +56,7 @@ export function replaceDoc(d) {
   state.undoStack = [];
   state.redoStack = [];
   state.selectedId = null;
+  state.detailsId = null;
   persist();
   render();
 }
@@ -85,6 +86,7 @@ export function restoreSnapshot() {
     return alert('Snapshot unreadable: ' + e.message);
   }
   state.selectedId = null;
+  state.detailsId = null;
   commit((D) => {
     const rev = D.rev,
       savedAt = D.savedAt,

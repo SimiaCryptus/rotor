@@ -184,6 +184,22 @@ export function initPanel() {
       icon
     )
   );
+  const closeBtn = h(
+    'button',
+    {
+      type: 'button',
+      class: 'ed-closebtn',
+      title: 'Close details editor (Esc)',
+      'aria-label': 'Close details editor',
+      onclick: () => {
+        const id = state.detailsId;
+        state.detailsId = null;
+        render();
+        if (id) document.querySelector(`.card[data-id="${CSS.escape(id)}"]`)?.focus();
+      },
+    },
+    '✕'
+  );
   const head = h(
     'div',
     {
@@ -191,8 +207,8 @@ export function initPanel() {
       title: 'Drag to move · drop on a screen edge to dock · double-click to dock/float',
     },
     h('span', { class: 'fe-grip', 'aria-hidden': 'true' }, '⠿'),
-    h('span', { class: 'ed-title' }, 'Note'),
-    h('div', { class: 'ed-tools' }, ...btns)
+    h('span', { class: 'ed-title', id: 'editorTitle' }, 'Note Details'),
+    h('div', { class: 'ed-tools' }, ...btns, closeBtn)
   );
   head.addEventListener('pointerdown', startMove);
   head.addEventListener('dblclick', (e) => {
@@ -210,8 +226,8 @@ export function initPanel() {
     if (e.key !== 'Escape' || e.defaultPrevented) return;
     e.preventDefault();
     e.stopPropagation();
-    const id = state.selectedId;
-    state.selectedId = null;
+    const id = state.detailsId;
+    state.detailsId = null;
     render();
     if (id) document.querySelector(`.card[data-id="${CSS.escape(id)}"]`)?.focus();
   });

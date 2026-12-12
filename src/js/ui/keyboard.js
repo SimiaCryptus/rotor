@@ -40,11 +40,18 @@ export function initKeyboard() {
       e.preventDefault();
       openAgents();
     } else if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('dialog[open]')) {
-      // The floating editor handles its own Escape; this closes the side panel.
-      const id = state.selectedId;
-      state.selectedId = null;
-      render();
-      if (id) document.querySelector(`.card[data-id="${CSS.escape(id)}"]`)?.focus();
+      // Inline cell editor handles its own Escape. Otherwise close details editor first, then deselect.
+      if (state.detailsId) {
+        const id = state.detailsId;
+        state.detailsId = null;
+        render();
+        document.querySelector(`.card[data-id="${CSS.escape(id)}"]`)?.focus();
+      } else if (state.selectedId) {
+        const id = state.selectedId;
+        state.selectedId = null;
+        render();
+        document.querySelector(`.card[data-id="${CSS.escape(id)}"]`)?.focus();
+      }
     } else if (!typing && !mod && e.key === '?') {
       e.preventDefault();
       openShortcuts();

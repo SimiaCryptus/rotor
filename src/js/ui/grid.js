@@ -11,8 +11,13 @@ import { setView } from '../nav.js';
 import { render } from './render.js';
 import { announce } from './status.js';
 import { openMenu } from './contextmenu.js';
-import { startCellEdit, getActiveCellEditId } from './milkdown.js';
-import { focusSideEditor } from './editor.js';
+import {
+  startCellEdit,
+  stopCellEdit,
+  abortCellEdit,
+  getActiveCellStartedAt,
+} from './milkdown.js';
+import { openDetails } from './editor.js';
 import { attachNote } from './describe.js';
 import { openAgents } from './agents-panel.js';
 import {
@@ -34,16 +39,102 @@ import {
 } from './actions.js';
 
 const RENDER_CAP = 2000;
-// Open a note in the side panel editor.
-function openInPanel(id) {
-  state.selectedId = id;
-  render();
-  focusSideEditor();
+
+function renderCardContent(card, item) {
+  const doc = state.doc,
+    v = activeView(),
+    mode = v.options.cellMode || 'stack',
+    primary = !card.classList.contains('echo'),
+    locked = isLocked(item),
+    text = item.enc ? (plaintextOf(item) ?? LOCKED) : item.content;
+  card.replaceChildren();
+  if (mode === 'list') {
+    card.textContent =
+      (text || '')
+        .split('\n')
+        .find((l) => l.trim())
+        ?.replace(/^#+\s*/, '') || '(empty)';
+  } else {
+    card.innerHTML = renderMarkdown(text || '*(empty)*');
+  }
+  if (item.enc && !locked) {
+    card.prepend(
+      h(
+        'span',
+        {
+          class: 'lockmk',
+          title: 'Encrypted · decrypted for this session',
+          'aria-label': 'Encrypted, decrypted for this session',
+        },
+        '🔓'
+      )
+    );
+  }
+  if (!locked && mode !== 'count') {
+    card.append(
+      h(
+        'button',
+        {
+          type: 'button',
+          class: 'card-edit-btn',
+          title: 'Open details editor (double-click)',
+          'aria-label': 'Open details editor',
+          onclick: (e) => {
+            e.stopPropagation();
+            openDetails(item.id);
+          },
+        },
+        '⤢'
+      )
+    );
+  }
+  if (!primary) {
+    const where =
+      [...v.rows, ...v.cols]
+        .filter((d) => coordsOf(doc, item, d).length > 1)
+        .map(
+          (d) =>
+            dimOf(doc, d).name +
+            ': ' +
+            coordsOf(doc, item, d)
+              .map((x) => valLabel(doc, d, x))
+              .join(', ')
+        )
+        .join('; ') || 'several places';
+    const txt = 'Echo — also in ' + where;
+    card.append(h('span', { class: 'mk', title: txt, 'aria-label': txt }, '↺'));
+  }
+  if (item.provenance && !item.provenance.edited) {
+    const txt = 'drafted by ' + (AGENTS[item.provenance.agent]?.name || item.provenance.agent);
+    card.append(h('span', { class: 'prov', title: txt, 'aria-label': txt }, '✦'));
+  }
 }
-// Create a note at an address and open it in the side panel.
+
+function startInlineCard(item, card) {
+  if (!item || item.enc || isLocked(item) || !card) return;
+  startCellEdit(item.id, card, {
+    onOpenDetails: (id) => openDetails(id),
+    onRestoreCard: (el, updatedItem) => renderCardContent(el, updatedItem),
+  });
+}
+
+// Edit the currently selected note inline if its card is visible, else open details.
+export function editSelectedInline() {
+  if (!state.selectedId) return;
+  const it = state.doc.items.find((x) => x.id === state.selectedId);
+  if (!it || it.enc) return openDetails(state.selectedId);
+  const card = document.querySelector(`#grid .card[data-id="${CSS.escape(it.id)}"]`);
+  if (card) startInlineCard(it, card);
+  else openDetails(it.id);
+}
+
+// Create a note at an address and start editing it inline in that cell.
 function createAndEdit(addr) {
   const id = createIn(addr); // selects + renders synchronously
-  focusSideEditor();
+  const it = state.doc.items.find((x) => x.id === id);
+  const card = document.querySelector(`#grid .card[data-id="${CSS.escape(id)}"]`);
+  if (it && card) startInlineCard(it, card);
+  else openDetails(id);
 }
 
 export function headerLabel(dims, tuple) {
@@ -250,6 +341,7 @@ function flipPlay(first) {
 }
 
 export function renderGrid() {
+  abortCellEdit({ save: true });
   const doc = state.doc,
     v = activeView(),
     p = project(doc, v, state.searchTerm);
@@ -356,6 +448,7 @@ function cellEl(v, r, c, placements, ri, ci) {
   td.addEventListener('focusin', () => (state.agentCell = { r, c }));
   td.addEventListener('click', () => (state.agentCell = { r, c }));
   td.addEventListener('keydown', (e) => {
+    if (e.target.closest?.('.inline-ed-wrap')) return;
     if (e.ctrlKey || e.metaKey || e.altKey) return;
     if (e.key === 'Enter' && e.target === td) {
       e.preventDefault();
@@ -412,117 +505,87 @@ function cellEl(v, r, c, placements, ri, ci) {
   }
   for (const { item, primary } of placements) {
     const locked = isLocked(item);
-    const text = item.enc ? (plaintextOf(item) ?? LOCKED) : item.content;
-    const isEditingThis = getActiveCellEditId() === item.id;
-    const attrs = {
+    const card = h('div', {
       class:
         'card' +
         (primary ? '' : ' echo') +
         (mode === 'list' ? ' list' : '') +
         (item.id === state.selectedId ? ' sel' : '') +
-        (item.enc ? (locked ? ' locked' : ' unlocked') : '') +
-        (isEditingThis ? ' editing' : ''),
+        (item.enc ? (locked ? ' locked' : ' unlocked') : ''),
       draggable: 'true',
       tabindex: '0',
       'data-id': item.id,
-    };
-    if (mode !== 'list') attrs.html = renderMarkdown(text || '*(empty)*');
-    const card = h('div', attrs);
-    if (mode === 'list')
-      card.textContent =
-        (text || '')
-          .split('\n')
-          .find((l) => l.trim())
-          ?.replace(/^#+\s*/, '') || '(empty)';
-    if (item.enc && !locked)
-      card.prepend(
-        h(
-          'span',
-          {
-            class: 'lockmk',
-            title: 'Encrypted · decrypted for this session',
-            'aria-label': 'Encrypted, decrypted for this session',
-          },
-          '🔓'
-        )
-      );
-    if (locked)
-      card.addEventListener('dblclick', (e) => {
+    });
+    renderCardContent(card, item);
+    card.addEventListener('click', (e) => {
+      if (e.target.closest('button, a')) return;
+      if (card.classList.contains('inline-editing')) {
+        if (e.detail >= 2 && performance.now() - getActiveCellStartedAt() < 500) {
+          e.preventDefault();
+          e.stopPropagation();
+          openDetails(item.id);
+        }
+        return;
+      }
+      if (state.detailsId) {
+        openDetails(item.id, { focus: false });
+        return;
+      }
+      if (item.enc) {
+        state.selectedId = item.id;
+        render();
+        return;
+      }
+      startInlineCard(item, card);
+    });
+    card.addEventListener('dblclick', (e) => {
+      if (e.target.closest('button')) return;
+      if (locked) {
         e.stopPropagation();
         unlock(item.id);
-      });
-    if (!locked && !item.enc)
-      card.addEventListener('dblclick', (e) => {
-        e.stopPropagation();
-        openInPanel(item.id);
-      });
-    if (!item.enc && !locked && mode !== 'count') {
-      const editBtn = h(
-        'button',
-        {
-          type: 'button',
-          class: 'card-edit-btn',
-          title: 'Edit note (Enter)',
-          'aria-label': 'Edit note',
-          onclick: (e) => {
-            e.stopPropagation();
-            openInPanel(item.id);
-          },
-        },
-        '✎'
-      );
-      card.append(editBtn);
-    }
-    if (!primary) {
-      const where =
-        [...v.rows, ...v.cols]
-          .filter((d) => coordsOf(doc, item, d).length > 1)
-          .map(
-            (d) =>
-              dimOf(doc, d).name +
-              ': ' +
-              coordsOf(doc, item, d)
-                .map((x) => valLabel(doc, d, x))
-                .join(', ')
-          )
-          .join('; ') || 'several places';
-      const txt = 'Echo — also in ' + where;
-      card.append(h('span', { class: 'mk', title: txt, 'aria-label': txt }, '↺'));
-    }
-    if (item.provenance && !item.provenance.edited) {
-      const txt = 'drafted by ' + (AGENTS[item.provenance.agent]?.name || item.provenance.agent);
-      card.append(h('span', { class: 'prov', title: txt, 'aria-label': txt }, '✦'));
-    }
-    card.addEventListener('click', () => {
-      state.selectedId = item.id;
-      render();
+        return;
+      }
+      if (card.classList.contains('inline-editing')) {
+        const justStarted = performance.now() - getActiveCellStartedAt() < 500;
+        const inText = !!e.target.closest('.ProseMirror, textarea');
+        if (!justStarted && inText) return; // normal word selection while editing
+      }
+      e.preventDefault();
+      e.stopPropagation();
+      openDetails(item.id);
     });
-    card.addEventListener('dragstart', (e) =>
+    card.addEventListener('dragstart', (e) => {
+      if (card.classList.contains('inline-editing')) {
+        e.preventDefault();
+        return;
+      }
+      stopCellEdit(true);
       e.dataTransfer.setData(
         'text/rotor-item',
         JSON.stringify({
           id: item.id,
           from: cellAddress(v, r, c),
         })
-      )
-    );
+      );
+    });
     card.addEventListener('keydown', (e) => {
+      if (card.classList.contains('inline-editing') || e.target.closest?.('.inline-ed-wrap')) return;
       if (e.key === 'Backspace' && !e.shiftKey) {
         e.preventDefault();
         removeFromCell(item.id, cellAddress(v, r, c));
       }
       if (e.key === 'Delete' && e.shiftKey) deleteItem(item.id);
-      if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey && !e.altKey && !e.shiftKey) {
+      if (e.key === 'Enter' && !e.ctrlKey && !e.metaKey) {
         e.preventDefault();
         e.stopPropagation();
         if (locked) {
           unlock(item.id);
-        } else if (!item.enc) {
-          openInPanel(item.id);
-          return;
+        } else if (item.enc || e.altKey || e.shiftKey) {
+          openDetails(item.id);
+        } else {
+          startInlineCard(item, card);
         }
-        state.selectedId = item.id;
-        render();
+        return;
       }
       const dirs = { ArrowLeft: [0, -1], ArrowRight: [0, 1], ArrowUp: [-1, 0], ArrowDown: [1, 0] };
       if ((e.ctrlKey || e.metaKey) && e.shiftKey && dirs[e.key]) {

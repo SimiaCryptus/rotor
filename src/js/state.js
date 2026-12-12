@@ -4,6 +4,7 @@ export const state = {
   undoStack: [],
   redoStack: [],
   selectedId: null,
+  detailsId: null,
   searchTerm: '',
   lastSaveFile: null,
   lastRotorFile: null,

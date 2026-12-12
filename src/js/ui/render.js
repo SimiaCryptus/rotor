@@ -6,14 +6,14 @@ import { renderEditor } from './editor.js';
 import { updateSaveButton } from './toolbar.js';
 import { status } from './status.js';
 
-export function render() {
+export function render({ skipGrid = false } = {}) {
   const doc = state.doc;
   document.title = doc.title + ' — Rotor';
   $('#docTitle').textContent = doc.title;
   // Views are optional: only mention the current one when there is a choice.
   $('#viewName').textContent = doc.views.length > 1 ? '· view: ' + activeView().name : '';
   renderShelves();
-  renderGrid();
+  if (!skipGrid) renderGrid();
   renderEditor();
   updateSaveButton();
   status();

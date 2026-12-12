@@ -1,89 +1,10 @@
-/* ===================== Milkdown (Crepe) + floating note editor ===================== */
+/* ===================== Milkdown (Crepe) + inline cell WYSIWYG editor ===================== */
 
-/* the card currently open in the floating editor */
-.card.editing {
-  border-color: var(--acc);
-  box-shadow:
-    0 0 0 3px color-mix(in oklab, var(--acc) 30%, transparent),
-    var(--shadow);
-}
-
-/* ---- docking pushes the app instead of covering it ---- */
-body.fe-dock-left {
-  padding-left: var(--fe-dock);
-}
-body.fe-dock-right {
-  padding-right: var(--fe-dock);
-}
-body.fe-dock-bottom {
-  padding-bottom: var(--fe-dock);
-}
+/* shared panel drag helpers (used by ui/panel.js) */
 body.fe-dragging,
 body.fe-dragging * {
   user-select: none !important;
   -webkit-user-select: none !important;
-}
-
-/* ---- window ---- */
-.fe {
-  position: fixed;
-  z-index: 45;
-  display: flex;
-  flex-direction: column;
-  min-width: 0;
-  background: var(--card);
-  -webkit-backdrop-filter: blur(28px) saturate(180%);
-  backdrop-filter: blur(28px) saturate(180%);
-  border: 1px solid var(--line2);
-  border-radius: 16px;
-  box-shadow: var(--shadow-lg), var(--glow, none);
-  overflow: hidden;
-  animation: pop 0.2s var(--ease);
-}
-
-.fe.fe-moving {
-  opacity: 0.93;
-  animation: none;
-}
-.fe[data-dock='left'] {
-  left: 0;
-  top: 0;
-  bottom: 0;
-  width: var(--fe-dock);
-  border-radius: 0 16px 16px 0;
-  border-left: 0;
-}
-.fe[data-dock='right'] {
-  right: 0;
-  top: 0;
-  bottom: 0;
-  width: var(--fe-dock);
-  border-radius: 16px 0 0 16px;
-  border-right: 0;
-}
-.fe[data-dock='bottom'] {
-  left: 0;
-  right: 0;
-  bottom: 0;
-  height: var(--fe-dock);
-  border-radius: 16px 16px 0 0;
-  border-bottom: 0;
-}
-
-.fe-head {
-  display: flex;
-  align-items: center;
-  gap: 6px;
-  padding: 6px 8px 6px 10px;
-  cursor: move;
-  user-select: none;
-  touch-action: none;
-  border-bottom: 1px solid var(--line);
-  background: linear-gradient(
-    180deg,
-    color-mix(in oklab, var(--solid) 92%, transparent),
-    color-mix(in oklab, var(--solid) 70%, transparent)
-  );
 }
 
 .fe-grip {
@@ -92,223 +13,7 @@ body.fe-dragging * {
   line-height: 1;
 }
 
-.fe-title {
-  flex: 1;
-  min-width: 0;
-  overflow: hidden;
-  text-overflow: ellipsis;
-  white-space: nowrap;
-  font-weight: 650;
-  font-size: 12.5px;
-}
-
-.fe-tools {
-  display: flex;
-  align-items: center;
-  gap: 3px;
-  flex: none;
-}
-
-.fe-head button {
-  padding: 2px 8px;
-  font-size: 12px;
-  border-radius: 7px;
-  line-height: 1.5;
-}
-.fe-head .fe-dockbtn {
-  padding: 2px 6px;
-  min-width: 26px;
-}
-
-.fe-head button[aria-pressed='true'] {
-  border-color: var(--acc);
-  color: var(--acc);
-  background: color-mix(in oklab, var(--acc) 12%, var(--solid));
-}
-
-.fe-sep {
-  width: 1px;
-  height: 16px;
-  margin: 0 3px;
-  background: var(--line2);
-}
-
-.fe-body {
-  flex: 1;
-  min-height: 0;
-  display: flex;
-  flex-direction: column;
-}
-.fe.fe-row .fe-body {
-  flex-direction: row;
-}
-
-.fe-pane {
-  position: relative;
-  min-height: 60px;
-  min-width: 0;
-  overflow: auto;
-  background: var(--solid);
-}
-
-.fe-src {
-  display: flex;
-  min-height: 60px;
-  min-width: 0;
-}
-
-.fe-src textarea {
-  flex: 1;
-  width: 100%;
-  resize: none;
-  border: 0;
-  border-radius: 0;
-  box-shadow: none;
-  padding: 10px 14px;
-  font-family: var(--mono);
-  font-size: 12.5px;
-  line-height: 1.6;
-  background: color-mix(in oklab, var(--fg) 3%, var(--solid));
-}
-
-.fe-src textarea:focus {
-  box-shadow: inset 0 0 0 2px color-mix(in oklab, var(--acc) 40%, transparent);
-}
-
-.fe-split {
-  flex: 0 0 7px;
-  position: relative;
-  cursor: row-resize;
-  touch-action: none;
-  background: var(--line);
-  outline: none;
-}
-
-.fe.fe-row .fe-split {
-  cursor: col-resize;
-}
-
-.fe-split::after {
-  content: '';
-  position: absolute;
-  left: 50%;
-  top: 50%;
-  width: 36px;
-  height: 3px;
-  transform: translate(-50%, -50%);
-  border-radius: 3px;
-  background: var(--line2);
-  transition: background-color 0.15s ease;
-}
-
-.fe.fe-row .fe-split::after {
-  width: 3px;
-  height: 36px;
-}
-.fe-split:hover::after,
-.fe-split:focus-visible::after {
-  background: var(--acc);
-}
-
-.fe-foot {
-  display: flex;
-  justify-content: space-between;
-  gap: 10px;
-  padding: 4px 10px;
-  font-size: 11px;
-  color: var(--mut);
-  border-top: 1px solid var(--line);
-  white-space: nowrap;
-  overflow: hidden;
-}
-
-.fe-foot kbd {
-  font-size: 9.5px;
-  padding: 0 4px;
-}
-
-/* resize handles */
-.fe-rz {
-  position: absolute;
-  z-index: 3;
-  touch-action: none;
-}
-.fe-rz[data-edge='n'] {
-  top: 0;
-  left: 12px;
-  right: 12px;
-  height: 5px;
-  cursor: ns-resize;
-}
-.fe-rz[data-edge='s'] {
-  bottom: 0;
-  left: 12px;
-  right: 12px;
-  height: 5px;
-  cursor: ns-resize;
-}
-.fe-rz[data-edge='e'] {
-  right: 0;
-  top: 12px;
-  bottom: 12px;
-  width: 5px;
-  cursor: ew-resize;
-}
-.fe-rz[data-edge='w'] {
-  left: 0;
-  top: 12px;
-  bottom: 12px;
-  width: 5px;
-  cursor: ew-resize;
-}
-.fe-rz[data-edge='ne'] {
-  right: 0;
-  top: 0;
-  width: 12px;
-  height: 12px;
-  cursor: nesw-resize;
-}
-.fe-rz[data-edge='sw'] {
-  left: 0;
-  bottom: 0;
-  width: 12px;
-  height: 12px;
-  cursor: nesw-resize;
-}
-.fe-rz[data-edge='nw'] {
-  left: 0;
-  top: 0;
-  width: 12px;
-  height: 12px;
-  cursor: nwse-resize;
-}
-.fe-rz[data-edge='se'] {
-  right: 0;
-  bottom: 0;
-  width: 12px;
-  height: 12px;
-  cursor: nwse-resize;
-}
-.fe-rz:hover {
-  background: color-mix(in oklab, var(--acc) 35%, transparent);
-}
-
-.fe[data-dock='left'] .fe-rz:not([data-edge='e']),
-.fe[data-dock='right'] .fe-rz:not([data-edge='w']),
-.fe[data-dock='bottom'] .fe-rz:not([data-edge='n']) {
-  display: none;
-}
-.fe[data-dock='left'] .fe-rz,
-.fe[data-dock='right'] .fe-rz {
-  top: 0;
-  bottom: 0;
-}
-.fe[data-dock='bottom'] .fe-rz {
-  left: 0;
-  right: 0;
-}
-
-/* dock drop preview */
+/* dock drop preview (used by ui/panel.js) */
 .fe-dockhint {
   position: fixed;
   z-index: 44;
@@ -337,6 +42,90 @@ body.fe-dragging * {
   height: min(320px, 40vh);
 }
 
+/* ===================== inline lightweight WYSIWYG cell ===================== */
+.card.inline-editing,
+.card.editing {
+  max-height: none;
+  overflow: visible;
+  white-space: normal;
+  cursor: text;
+  z-index: 4;
+  transform: none;
+  border-style: solid;
+  border-color: var(--acc);
+  box-shadow:
+    0 0 0 3px color-mix(in oklab, var(--acc) 26%, transparent),
+    var(--shadow-lg);
+}
+
+.card.inline-editing:hover {
+  transform: none;
+}
+
+.inline-ed-wrap {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.inline-ed-body {
+  min-height: 1.5em;
+}
+
+.inline-ed-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 6px;
+  padding-top: 4px;
+  margin-top: 2px;
+  border-top: 1px solid var(--line);
+  font-size: 10.5px;
+  color: var(--mut);
+  user-select: none;
+  cursor: default;
+}
+
+.inline-ed-state {
+  font-size: 10px;
+  opacity: 0.85;
+}
+
+.inline-ed-actions {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.inline-ed-btn {
+  font-size: 10.5px;
+  padding: 1px 6px;
+  border-radius: 6px;
+  line-height: 1.4;
+  min-width: 0;
+  color: var(--mut);
+  background: transparent;
+  border: 1px solid var(--line2);
+  cursor: pointer;
+}
+
+.inline-ed-btn:hover {
+  color: var(--fg);
+  border-color: var(--acc);
+  background: color-mix(in oklab, var(--acc) 10%, transparent);
+}
+
+.inline-ed-done {
+  color: var(--acc);
+  border-color: color-mix(in oklab, var(--acc) 45%, var(--line2));
+  background: color-mix(in oklab, var(--acc) 10%, transparent);
+  font-weight: 650;
+}
+
+.inline-ed-done:hover {
+  background: color-mix(in oklab, var(--acc) 20%, transparent);
+}
+
 /* textarea fallback when Milkdown can't load (offline, strict CSP) */
 .cell-fallback-editor,
 .side-fallback-editor {
@@ -354,10 +143,15 @@ body.fe-dragging * {
   box-shadow: none;
 }
 
-.fe-pane .cell-fallback-editor {
-  height: 100%;
+.rotor-md-inline .cell-fallback-editor {
+  min-height: 28px;
+  padding: 0;
+  font-family: inherit;
+  font-size: 13px;
+  line-height: 1.45;
   resize: none;
 }
+
 .cell-fallback-editor:focus,
 .side-fallback-editor:focus {
   box-shadow: none;
@@ -442,10 +236,39 @@ body.fe-dragging * {
   margin: 6px 0;
   padding-left: 12px;
 }
+
+/* Inline cell override: match the read card's compact geometry seamlessly */
+.rotor-md.rotor-md-inline .milkdown {
+  min-height: 0;
+  font-size: 13px;
+}
+.rotor-md.rotor-md-inline .milkdown .ProseMirror {
+  padding: 0;
+  min-height: 1.5em;
+}
+.rotor-md.rotor-md-inline .milkdown .ProseMirror p {
+  padding: 0;
+  margin: 0 0 4px;
+  line-height: 1.45;
+}
+.rotor-md.rotor-md-inline .milkdown .ProseMirror p:last-child {
+  margin-bottom: 0;
+}
+.rotor-md.rotor-md-inline .milkdown .ProseMirror h1,
+.rotor-md.rotor-md-inline .milkdown .ProseMirror h2,
+.rotor-md.rotor-md-inline .milkdown .ProseMirror h3,
+.rotor-md.rotor-md-inline .milkdown .ProseMirror h4 {
+  font-size: 1.05em;
+  margin: 2px 0;
+}
+.rotor-md.rotor-md-inline .milkdown .ProseMirror ul,
+.rotor-md.rotor-md-inline .milkdown .ProseMirror ol {
+  margin: 2px 0;
+  padding-left: 18px;
+}
 /* Selected text must be unmistakable: it is what the toolbar's formatting applies to. */
 .rotor-md .milkdown .ProseMirror ::selection,
 .rotor-md .milkdown .ProseMirror::selection,
-.fe-src textarea::selection,
 .cell-fallback-editor::selection,
 .side-fallback-editor::selection,
 aside textarea::selection {
@@ -488,9 +311,6 @@ aside textarea::selection {
 .rotor-md .milkdown .milkdown-toolbar {
   box-shadow: var(--shadow-lg);
   border: 1px solid var(--line2);
-}
-/* Toolbar: opaque surface, icons always visible (they were drawn in a near-transparent outline colour) */
-.rotor-md .milkdown .milkdown-toolbar {
   background: var(--solid);
   color: var(--fg);
   border-radius: 10px;
@@ -518,7 +338,7 @@ aside textarea::selection {
   background: var(--line2);
 }
 
-/* ---- side panel editor ---- */
+/* ---- consolidated details editor panel ---- */
 .milkdown-side-container {
   border: 1px solid var(--line);
   border-radius: 12px;
@@ -563,27 +383,4 @@ aside textarea::selection {
   text-transform: uppercase;
   letter-spacing: 0.08em;
   color: var(--acc);
-}
-
-/* phones: always a bottom sheet */
-@media (max-width: 640px) {
-  .fe,
-  .fe[data-dock] {
-    left: 0 !important;
-    right: 0 !important;
-    top: auto !important;
-    bottom: 0 !important;
-    width: auto !important;
-    height: 72vh !important;
-    border-radius: 16px 16px 0 0;
-  }
-  body.fe-dock-left,
-  body.fe-dock-right,
-  body.fe-dock-bottom {
-    padding: 0;
-  }
-  .fe-rz,
-  .fe-head .fe-dockbtn {
-    display: none;
-  }
 }

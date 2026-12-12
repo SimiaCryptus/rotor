@@ -18,8 +18,9 @@ import { openMenuAt, closeMenu, menuAnchor } from './contextmenu.js';
 import { palOpen } from './palette.js';
 import { openAgents, openAgentSettings, openAgentLog } from './agents-panel.js';
 import { encryptScope, unlockPrompt, lockAll, exportRecoveryScript } from './locks.js';
-import { startCellEdit, flushCellEdit } from './milkdown.js';
-import { focusSideEditor } from './editor.js';
+import { flushCellEdit } from './milkdown.js';
+import { openDetails } from './editor.js';
+import { editSelectedInline } from './grid.js';
 import { render } from './render.js';
 import {
   moveDim,
@@ -93,19 +94,16 @@ function editMenu() {
     '-',
     { label: 'New note (quick capture)', kbd: 'N', action: () => $('#capture').focus() },
     {
-      label: 'Edit selected note',
+      label: 'Edit selected note inline',
       kbd: 'Enter',
       disabled: !sel || !!sel.enc,
-      action: () => {
-        render();
-        focusSideEditor();
-      },
+      action: () => editSelectedInline(),
     },
     {
-      label: 'Edit selected note in pop-out window',
-      disabled: !sel || !!sel.enc,
-      action: () =>
-        startCellEdit(sel.id, document.querySelector(`.card[data-id="${CSS.escape(sel.id)}"]`)),
+      label: 'Open note details…',
+      kbd: 'Alt+Enter',
+      disabled: !sel,
+      action: () => openDetails(sel.id),
     },
     {
       label: 'Delete selected note',

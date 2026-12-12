@@ -65,7 +65,8 @@ const SHORTCUT_GROUPS = [
     title: 'Grid & Cards',
     items: [
       ['Arrow keys', 'Move between cells and notes'],
-      ['Enter', 'Edit selected note or create in empty cell'],
+      ['Enter', 'Edit selected note inline or create in empty cell'],
+      ['Double-click / Alt+Enter', 'Open consolidated note details editor'],
       [MOD + 'Shift+Arrows', 'Move note to neighbouring cell'],
       ['Backspace', 'Remove note from current cell'],
       ['Shift+Del', 'Delete note'],
@@ -302,6 +303,11 @@ export function openHowItWorks(triggerEl) {
           'li',
           {},
           'Drag dimension chips between Rows, Columns, and Filter shelves—or use the Dimensions menu—to view your notes from different angles.'
+        ),
+        h(
+          'li',
+          {},
+          'Click any card to edit it inline with lightweight WYSIWYG, or double-click to open the consolidated details editor (coordinates, source mode, AI agents, and encryption).'
         ),
         h(
           'li',

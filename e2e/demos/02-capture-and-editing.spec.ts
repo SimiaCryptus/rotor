@@ -117,7 +117,7 @@ test("Episode 2: Quick capture, Markdown editing, multi-coordinates, and drag-to
   );
 
   await narrator.speakDuring(page, NARRATION.sideEditor, async () => {
-    await demoClick(page, roadmapCard, paced, 400);
+    await roadmapCard.dblclick();
     await expect(page.locator("#editor.open")).toBeVisible();
     const toggleBtn = page.locator("#editor .editor-mode-toggle", {
       hasText: "Source code",

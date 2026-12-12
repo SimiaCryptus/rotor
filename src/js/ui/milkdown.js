@@ -1,10 +1,7 @@
-// Milkdown (Crepe) WYSIWYG integration, plus the floating / dockable note editor.
+// Milkdown (Crepe) WYSIWYG integration + inline lightweight cell editor.
 import { state } from '../state.js';
 import { commit } from '../store.js';
 import { now, h } from '../util.js';
-import { render } from './render.js';
-import { announce } from './status.js';
-import { firstLine } from '../model/proposals.js';
 
 // One pinned version, so the script and its theme CSS always match.
 const V = '7.5.0';
@@ -127,6 +124,7 @@ export function loadMilkdown() {
 if (typeof window !== 'undefined') loadMilkdown().catch(() => {});
 
 // Generic editor: Crepe if available, plain textarea otherwise.
+// When inCell=true, uses a lightweight Crepe configuration suitable for inline grid cells.
 export async function createMilkdownEditor(
   container,
   {
@@ -136,10 +134,11 @@ export async function createMilkdownEditor(
     autoFocus = true,
     inCell = false,
     fill = false,
-    placeholder = 'Write something…  (type / for blocks)',
+    placeholder = inCell ? 'Write a note…' : 'Write something…  (type / for blocks)',
   } = {}
 ) {
   container.classList.add('rotor-md');
+  if (inCell) container.classList.add('rotor-md-inline');
   let crepe = null,
     ta = null,
     dead = false,
@@ -190,6 +189,12 @@ export async function createMilkdownEditor(
         const features = {};
         if (F.Latex) features[F.Latex] = false; // needs KaTeX CSS; not worth it here
         if (F.ImageBlock) features[F.ImageBlock] = false; // notes never load remote images (§14)
+        if (inCell) {
+          // Keep inline cells lightweight: no heavy block gutter, table widget, or CodeMirror.
+          if (F.BlockEdit) features[F.BlockEdit] = false;
+          if (F.Table) features[F.Table] = false;
+          if (F.CodeMirror) features[F.CodeMirror] = false;
+        }
         const featureConfigs = {};
         if (F.Placeholder) featureConfigs[F.Placeholder] = { text: placeholder, mode: 'block' };
         c = new C({ root: container, defaultValue: value, features, featureConfigs });
@@ -221,12 +226,13 @@ export async function createMilkdownEditor(
     ta = document.createElement('textarea');
     ta.className = inCell ? 'cell-fallback-editor' : 'side-fallback-editor';
     ta.value = value;
+    ta.placeholder = placeholder;
     ta.setAttribute('aria-label', 'Note content (Markdown)');
     container.replaceChildren(ta);
     const resize = () => {
       if (fill) return;
       ta.style.height = 'auto';
-      ta.style.height = Math.max(70, ta.scrollHeight) + 'px';
+      ta.style.height = Math.max(inCell ? 30 : 70, ta.scrollHeight) + 'px';
     };
     ta.addEventListener('input', () => {
       md = ta.value;
@@ -269,7 +275,7 @@ export async function createMilkdownEditor(
       }
       return md;
     },
-    // Replace the content (used by the source pane). Recreates Crepe; no onChange fires.
+    // Replace the content. Recreates Crepe; no onChange fires.
     setMarkdown: async (v) => {
       md = v;
       if (ta) {
@@ -307,72 +313,38 @@ export async function createMilkdownEditor(
   };
 }
 
-// ===================== floating / dockable note editor =====================
-// UI preference, not notebook data: never part of the document.
-const LAYOUT_KEY = 'rotorui:editor';
-const DEF = {
-  dock: 'float',
-  lastDock: 'right',
-  x: null,
-  y: null,
-  w: 560,
-  h: 440,
-  side: 440,
-  bottom: 320,
-  ratio: 0.6,
-  source: false,
-  pinned: false,
-};
-const MIN_W = 320,
-  MIN_H = 220;
-const EDGES = ['n', 's', 'e', 'w', 'ne', 'nw', 'se', 'sw'];
-const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
-let L = null;
-
-function loadLayout() {
-  try {
-    return { ...DEF, ...JSON.parse(localStorage.getItem(LAYOUT_KEY) || '{}') };
-  } catch {
-    return { ...DEF };
-  }
-}
-
-function saveLayout() {
-  try {
-    localStorage.setItem(LAYOUT_KEY, JSON.stringify(L));
-  } catch {}
-}
-
+// ===================== inline lightweight WYSIWYG cell editor =====================
 let active = null;
 
 export const isCellEditing = () => !!active;
 export const getActiveCellEditId = () => active?.itemId || null;
-export const flushCellEdit = () => {
-  if (active && !active.srcDirty) active.editor?.sync?.();
-  pushSource();
-  saveNow();
-};
+export const getActiveCellEl = () => active?.cardEl || null;
+export const getActiveCellStartedAt = () => active?.startedAt || 0;
 
-function setState(s) {
-  if (active) active.stateEl.textContent = s;
+function setInlineState(s) {
+  if (active?.stateEl) active.stateEl.textContent = s;
 }
 
-function updateTitle() {
-  if (active) active.title.textContent = firstLine(active.draft);
+function syncEchoCards(itemId, excludeEl) {
+  const it = state.doc.items.find((x) => x.id === itemId);
+  if (!it || !active?.onRestoreCard) return;
+  document.querySelectorAll(`#grid .card[data-id="${CSS.escape(itemId)}"]`).forEach((c) => {
+    if (c !== excludeEl) active.onRestoreCard(c, it);
+  });
 }
 
-function scheduleSave() {
-  clearTimeout(active.saveT);
-  active.saveT = setTimeout(saveNow, 450);
-}
-
-function saveNow() {
-  const a = active;
+function saveSession(a) {
   if (!a) return;
   clearTimeout(a.saveT);
   const it = state.doc.items.find((x) => x.id === a.itemId);
-  if (!it) return setState('note deleted');
-  if (it.enc || it.content === a.draft) return setState('saved');
+  if (!it) {
+    if (active === a) setInlineState('deleted');
+    return;
+  }
+  if (it.enc || it.content === a.draft) {
+    if (active === a) setInlineState('saved');
+    return;
+  }
   const { itemId, draft } = a;
   commit(
     (D) => {
@@ -382,427 +354,197 @@ function saveNow() {
       x.modified = now();
       if (x.provenance && !x.provenance.edited) x.provenance.edited = true;
     },
-    { coalesceKey: 'edit:' + itemId }
+    { coalesceKey: 'edit:' + itemId, skipGrid: true }
   );
-  setState('saved');
+  if (active === a) {
+    setInlineState('saved');
+    syncEchoCards(itemId, a.cardEl);
+  }
 }
 
-function onDraft(md, from) {
+export const flushCellEdit = () => {
+  if (!active) return;
+  active.editor?.sync?.();
+  saveSession(active);
+};
+
+function scheduleSave() {
+  if (!active) return;
+  clearTimeout(active.saveT);
+  active.saveT = setTimeout(() => saveSession(active), 350);
+}
+
+function onDraft(md) {
   const a = active;
   if (!a) return;
   a.draft = md;
-  if (from !== 'source' && document.activeElement !== a.srcTa) a.srcTa.value = md;
-  updateTitle();
-  setState('editing…');
+  setInlineState('editing…');
   scheduleSave();
 }
 
-function pushSource() {
-  const a = active;
-  if (!a?.srcDirty) return;
-  clearTimeout(a.srcT);
-  a.srcDirty = false;
-  a.editor?.setMarkdown(a.draft);
-}
-
-function applyLayout() {
-  const a = active;
-  if (!a) return;
-  const { win } = a,
-    b = document.body;
-  b.classList.remove('fe-dock-left', 'fe-dock-right', 'fe-dock-bottom');
-  win.dataset.dock = L.dock;
-  win.classList.toggle('fe-row', L.dock === 'bottom');
-  if (L.dock === 'float') {
-    const W = clamp(L.w, MIN_W, Math.max(MIN_W, innerWidth - 16));
-    const H = clamp(L.h, MIN_H, Math.max(MIN_H, innerHeight - 16));
-    const x = clamp(L.x ?? (innerWidth - W) / 2, 80 - W, innerWidth - 80);
-    const y = clamp(L.y ?? (innerHeight - H) / 2, 0, innerHeight - 40);
-    Object.assign(win.style, { left: x + 'px', top: y + 'px', width: W + 'px', height: H + 'px' });
-  } else {
-    Object.assign(win.style, { left: '', top: '', width: '', height: '' });
-    const size =
-      L.dock === 'bottom'
-        ? clamp(L.bottom, 160, innerHeight * 0.8)
-        : clamp(L.side, MIN_W, innerWidth * 0.7);
-    document.documentElement.style.setProperty('--fe-dock', Math.round(size) + 'px');
-    b.classList.add('fe-dock-' + L.dock);
-  }
-  a.src.hidden = a.split.hidden = !L.source;
-  a.pane.style.flex = L.source ? `${L.ratio} 1 0` : '1 1 0';
-  a.src.style.flex = `${1 - L.ratio} 1 0`;
-  a.split.setAttribute('aria-orientation', L.dock === 'bottom' ? 'vertical' : 'horizontal');
-  a.srcBtn.setAttribute('aria-pressed', String(!!L.source));
-  for (const btn of a.dockBtns)
-    btn.setAttribute('aria-pressed', String(btn.dataset.dock === L.dock));
-}
-
-function setDock(d) {
-  if (d !== 'float') L.lastDock = d;
-  L.dock = d;
-  saveLayout();
-  applyLayout();
-}
-
-function toggleSource() {
-  const a = active;
-  if (!a) return;
-  if (L.source) pushSource();
-  L.source = !L.source;
-  if (L.source) a.srcTa.value = a.draft;
-  saveLayout();
-  applyLayout();
-  if (L.source) a.srcTa.focus();
-}
-
-function placeNear(el) {
-  const W = Math.min(L.w, innerWidth - 16),
-    H = Math.min(L.h, innerHeight - 16);
-  let x = (innerWidth - W) / 2,
-    y = (innerHeight - H) / 2;
-  const r = el?.isConnected ? el.getBoundingClientRect() : null;
-  if (r && r.width) {
-    x = r.right + 12 + W <= innerWidth ? r.right + 12 : r.left - 12 - W;
-    y = r.top - 10;
-  }
-  L.x = clamp(x, 8, Math.max(8, innerWidth - W - 8));
-  L.y = clamp(y, 8, Math.max(8, innerHeight - H - 8));
-}
-
-// Pointer drag with capture; layout is saved when the drag ends.
-function drag(el, e, onMove, onEnd) {
-  e.preventDefault();
-  e.stopPropagation();
-  el.setPointerCapture?.(e.pointerId);
-  document.body.classList.add('fe-dragging');
-  const end = () => {
-    el.removeEventListener('pointermove', onMove);
-    el.removeEventListener('pointerup', end);
-    el.removeEventListener('pointercancel', end);
-    document.body.classList.remove('fe-dragging');
-    onEnd?.();
-    saveLayout();
-    applyLayout();
-  };
-  el.addEventListener('pointermove', onMove);
-  el.addEventListener('pointerup', end);
-  el.addEventListener('pointercancel', end);
-}
-
-function startMove(e) {
-  if (e.button !== 0 || e.target.closest('button')) return;
-  const a = active,
-    head = e.currentTarget;
-  if (L.dock !== 'float') {
-    // undock under the pointer
-    L.dock = 'float';
-    const W = clamp(L.w, MIN_W, innerWidth - 16);
-    L.x = e.clientX - W / 2;
-    L.y = Math.max(0, e.clientY - 16);
-    applyLayout();
-  }
-  const r = a.win.getBoundingClientRect(),
-    ox = e.clientX - r.left,
-    oy = e.clientY - r.top;
-  const hint = h('div', { class: 'fe-dockhint', hidden: true });
-  document.body.append(hint);
-  a.win.classList.add('fe-moving');
-  let target = null;
-  drag(
-    head,
-    e,
-    (ev) => {
-      L.x = ev.clientX - ox;
-      L.y = ev.clientY - oy;
-      L.pinned = true;
-      applyLayout();
-      const E = 24;
-      target =
-        ev.clientX <= E
-          ? 'left'
-          : ev.clientX >= innerWidth - E
-            ? 'right'
-            : ev.clientY >= innerHeight - E
-              ? 'bottom'
-              : null;
-      hint.hidden = !target;
-      if (target) hint.dataset.dock = target;
-    },
-    () => {
-      hint.remove();
-      a.win.classList.remove('fe-moving');
-      if (target) {
-        L.lastDock = target;
-        L.dock = target;
-      }
-    }
+function isEditorPopup(target) {
+  return !!target?.closest?.(
+    '.milkdown-toolbar, .milkdown-slash-menu, .milkdown-link-edit, .milkdown-link-preview, .crepe-tooltip'
   );
 }
 
-function startResize(e, el) {
-  if (e.button !== 0) return;
-  const edge = el.dataset.edge,
-    r = active.win.getBoundingClientRect(),
-    sx = e.clientX,
-    sy = e.clientY;
-  drag(el, e, (ev) => {
-    const dx = ev.clientX - sx,
-      dy = ev.clientY - sy;
-    if (L.dock === 'float') {
-      let width = r.width,
-        height = r.height;
-      if (edge.includes('e')) width = r.width + dx;
-      if (edge.includes('w')) width = r.width - dx;
-      if (edge.includes('s')) height = r.height + dy;
-      if (edge.includes('n')) height = r.height - dy;
-      width = clamp(width, MIN_W, innerWidth);
-      height = clamp(height, MIN_H, innerHeight);
-      L.x = edge.includes('w') ? r.right - width : r.left;
-      L.y = Math.max(0, edge.includes('n') ? r.bottom - height : r.top);
-      L.w = width;
-      L.h = height;
-      L.pinned = true;
-    } else if (L.dock === 'left') L.side = r.width + dx;
-    else if (L.dock === 'right') L.side = r.width - dx;
-    else L.bottom = r.height - dy;
-    applyLayout();
-  });
+function onDocPointerDown(e) {
+  const a = active;
+  if (!a) return;
+  if (a.cardEl.contains(e.target) || isEditorPopup(e.target)) return;
+  // If clicking another card, defer closing to that card's click/dragstart handler
+  // so collapsing this card doesn't shift the target card out from under the pointer.
+  if (e.target?.closest?.('#grid .card')) return;
+  stopCellEdit(true);
 }
 
-function startSplit(e) {
-  if (e.button !== 0) return;
-  const a = active,
-    b = a.body.getBoundingClientRect(),
-    row = a.win.classList.contains('fe-row');
-  drag(a.split, e, (ev) => {
-    const f = row ? (ev.clientX - b.left) / b.width : (ev.clientY - b.top) / b.height;
-    L.ratio = clamp(f, 0.15, 0.85);
-    applyLayout();
-  });
-}
+export async function startCellEdit(
+  itemId,
+  cardEl,
+  { onOpenDetails = null, onRestoreCard = null } = {}
+) {
+  const it = state.doc.items.find((x) => x.id === itemId);
+  if (!it || it.enc || !cardEl) return;
+  if (active?.itemId === itemId && active?.cardEl === cardEl) {
+    active.editor?.focus();
+    return;
+  }
+  if (active) {
+    await stopCellEdit(true);
+  }
 
-function onResize() {
-  applyLayout();
-}
+  state.selectedId = itemId;
+  state.editingCellId = itemId;
+  // Update selection highlight in-place so #grid isn't rebuilt.
+  document.querySelectorAll('#grid .card.sel').forEach((c) => c.classList.remove('sel'));
+  document
+    .querySelectorAll(`#grid .card[data-id="${CSS.escape(itemId)}"]`)
+    .forEach((c) => c.classList.add('sel'));
 
-function buildWindow() {
-  const title = h('span', { class: 'fe-title' });
-  const dockBtns = [
-    ['float', '❐', 'Float'],
-    ['left', '◧', 'Dock left'],
-    ['bottom', '⬓', 'Dock bottom'],
-    ['right', '◨', 'Dock right'],
-  ].map(([d, icon, label]) =>
-    h(
-      'button',
-      {
-        type: 'button',
-        class: 'fe-dockbtn',
-        'data-dock': d,
-        title: label,
-        'aria-label': label,
-        onclick: () => setDock(d),
-      },
-      icon
-    )
-  );
-  const srcBtn = h(
+  const body = h('div', { class: 'inline-ed-body' });
+  const stateEl = h('span', { class: 'inline-ed-state' }, 'saved');
+  const detailsBtn = h(
     'button',
     {
       type: 'button',
-      title: 'Show the Markdown source next to the editor',
-      'aria-pressed': 'false',
-      onclick: toggleSource,
+      class: 'inline-ed-btn',
+      title: 'Open details editor (double-click)',
+      'aria-label': 'Open details editor',
+      onclick: (e) => {
+        e.stopPropagation();
+        const fn = onOpenDetails;
+        stopCellEdit(true).then(() => fn?.(itemId));
+      },
     },
-    '</> Source'
+    '⤢ Details'
   );
-  const head = h(
-    'div',
+  const doneBtn = h(
+    'button',
     {
-      class: 'fe-head',
-      title: 'Drag to move · drop on a screen edge to dock · double-click to dock/float',
+      type: 'button',
+      class: 'inline-ed-btn inline-ed-done',
+      title: 'Done editing (Esc · Ctrl/Cmd+Enter)',
+      'aria-label': 'Done editing',
+      onclick: (e) => {
+        e.stopPropagation();
+        stopCellEdit(true, { refocusCard: true });
+      },
     },
-    h('span', { class: 'fe-grip', 'aria-hidden': 'true' }, '⠿'),
-    title,
-    h(
-      'div',
-      { class: 'fe-tools' },
-      srcBtn,
-      h('span', { class: 'fe-sep' }),
-      ...dockBtns,
-      h('span', { class: 'fe-sep' }),
-      h(
-        'button',
-        {
-          type: 'button',
-          title: 'Open in the side panel instead',
-          onclick: () => {
-            if (!active) return;
-            state.selectedId = active.itemId;
-            stopCellEdit(true);
-          },
-        },
-        'Panel'
-      ),
-      h(
-        'button',
-        {
-          type: 'button',
-          class: 'primary',
-          title: 'Save and close (Esc · Ctrl/Cmd+Enter)',
-          onclick: () => stopCellEdit(true),
-        },
-        '✓ Done'
-      )
-    )
+    '✓'
   );
-  const pane = h('div', { class: 'fe-pane' });
-  const srcTa = h('textarea', {
-    class: 'fe-srcta',
-    spellcheck: 'false',
-    'aria-label': 'Markdown source',
-  });
-  const src = h('div', { class: 'fe-src' }, srcTa);
-  const split = h('div', {
-    class: 'fe-split',
-    role: 'separator',
-    tabindex: '0',
-    'aria-label': 'Resize editor panes',
-  });
-  const body = h('div', { class: 'fe-body' }, pane, split, src);
-  const stateEl = h('span', { class: 'fe-state' }, 'saved');
   const foot = h(
     'div',
-    { class: 'fe-foot' },
+    {
+      class: 'inline-ed-foot',
+      ondblclick: (e) => {
+        e.stopPropagation();
+        const fn = onOpenDetails;
+        stopCellEdit(true).then(() => fn?.(itemId));
+      },
+    },
     stateEl,
-    h(
-      'span',
-      {},
-      h('kbd', {}, 'Esc'),
-      ' save & close · drag title to move · drop on an edge to dock'
-    )
+    h('span', { class: 'inline-ed-actions' }, detailsBtn, doneBtn)
   );
-  const handles = EDGES.map((edge) =>
-    h('div', { class: 'fe-rz', 'data-edge': edge, 'aria-hidden': 'true' })
-  );
-  const win = h(
-    'div',
-    { class: 'fe', role: 'dialog', 'aria-label': 'Note editor' },
-    head,
-    body,
-    foot,
-    ...handles
-  );
+  const wrap = h('div', { class: 'inline-ed-wrap' }, body, foot);
 
-  head.addEventListener('pointerdown', startMove);
-  head.addEventListener('dblclick', (e) => {
-    if (e.target.closest('button')) return;
-    setDock(L.dock === 'float' ? L.lastDock || 'right' : 'float');
-  });
-  for (const el of handles) el.addEventListener('pointerdown', (e) => startResize(e, el));
-  split.addEventListener('pointerdown', startSplit);
-  split.addEventListener('dblclick', () => {
-    L.ratio = DEF.ratio;
-    saveLayout();
-    applyLayout();
-  });
-  split.addEventListener('keydown', (e) => {
-    const d = { ArrowUp: -0.05, ArrowLeft: -0.05, ArrowDown: 0.05, ArrowRight: 0.05 }[e.key];
-    if (!d) return;
-    e.preventDefault();
-    L.ratio = clamp(L.ratio + d, 0.15, 0.85);
-    saveLayout();
-    applyLayout();
-  });
-  srcTa.addEventListener('input', () => {
-    const a = active;
-    if (!a) return;
-    a.srcDirty = true;
-    onDraft(srcTa.value, 'source');
-    clearTimeout(a.srcT);
-    a.srcT = setTimeout(pushSource, 700); // live WYSIWYG refresh once typing pauses
-  });
-  srcTa.addEventListener('blur', pushSource);
-  win.addEventListener('keydown', (e) => {
-    if (e.defaultPrevented) return; // e.g. Crepe's slash menu consumed Esc
-    if (e.key === 'Escape' || (e.key === 'Enter' && (e.ctrlKey || e.metaKey))) {
-      e.preventDefault();
-      e.stopPropagation();
-      stopCellEdit(true);
-    }
-  });
-  win.addEventListener('focusout', (e) => {
-    if (!win.contains(e.relatedTarget)) flushCellEdit();
-  });
-  return { win, head, title, pane, src, srcTa, split, body, stateEl, srcBtn, dockBtns };
-}
+  cardEl.classList.add('inline-editing', 'editing');
+  cardEl.setAttribute('draggable', 'false');
+  cardEl.replaceChildren(wrap);
 
-export async function startCellEdit(itemId, anchorEl = null) {
-  const it = state.doc.items.find((x) => x.id === itemId);
-  if (!it || it.enc) return;
-  if (active?.itemId === itemId) return active.editor?.focus();
-  if (active) {
-    flushCellEdit();
-    const old = active.editor;
-    active.editor = null;
-    await old?.destroy();
-    if (!active) return;
-  } else {
-    L = L || loadLayout();
-    if (L.dock === 'float' && !L.pinned) placeNear(anchorEl);
-    active = { ...buildWindow(), prevFocus: document.activeElement };
-    document.body.append(active.win);
-    applyLayout();
-    addEventListener('resize', onResize);
-    addEventListener('pagehide', flushCellEdit);
-  }
-  const a = active,
-    tok = {};
-  a.tok = tok;
-  a.itemId = itemId;
-  a.original = it.content || '';
-  a.draft = a.original;
-  a.srcDirty = false;
-  a.srcTa.value = a.draft;
-  updateTitle();
-  setState('saved');
-  state.editingCellId = itemId;
-  a.pane.replaceChildren();
-  render(); // highlight the card; side panel shows a placeholder for this note
-  const editor = await createMilkdownEditor(a.pane, {
-    defaultValue: a.draft,
+  const tok = {};
+  const session = {
+    itemId,
+    cardEl,
+    stateEl,
+    original: it.content || '',
+    draft: it.content || '',
+    startedAt: performance.now(),
+    saveT: 0,
+    editor: null,
+    tok,
+    onOpenDetails,
+    onRestoreCard,
+  };
+  active = session;
+
+  document.addEventListener('pointerdown', onDocPointerDown);
+  addEventListener('pagehide', flushCellEdit);
+
+  const editor = await createMilkdownEditor(body, {
+    defaultValue: session.draft,
     inCell: true,
-    fill: true,
+    fill: false,
     autoFocus: true,
-    onChange: (md) => onDraft(md, 'wysiwyg'),
+    onChange: (md) => onDraft(md),
+    onFinish: () => stopCellEdit(true, { refocusCard: true }),
   });
-  if (active !== a || a.tok !== tok) return editor.destroy();
-  a.editor = editor;
+
+  if (active !== session || session.tok !== tok) {
+    editor.destroy().catch(() => {});
+    return;
+  }
+  session.editor = editor;
 }
 
-export async function stopCellEdit(save = true) {
+export async function stopCellEdit(save = true, { refocusCard = false, skipRestore = false } = {}) {
   const a = active;
   if (!a) return;
-  if (!save) {
-    a.srcDirty = false;
+  if (save) {
+    a.editor?.sync?.();
+  } else {
     a.draft = a.original;
   }
-  flushCellEdit();
-  active = null;
   clearTimeout(a.saveT);
-  clearTimeout(a.srcT);
-  removeEventListener('resize', onResize);
+  document.removeEventListener('pointerdown', onDocPointerDown);
   removeEventListener('pagehide', flushCellEdit);
-  document.body.classList.remove('fe-dock-left', 'fe-dock-right', 'fe-dock-bottom', 'fe-dragging');
+
+  // Clear active before saving so commit({ skipGrid: true }) cannot recurse.
+  active = null;
   state.editingCellId = null;
+
+  if (save) saveSession(a);
+
   const ed = a.editor;
   a.editor = null;
-  a.win.remove();
-  try {
-    await ed?.destroy();
-  } catch {}
-  render();
-  const card = document.querySelector(`.card[data-id="${CSS.escape(a.itemId)}"]`);
-  (card || a.prevFocus)?.focus?.();
-  if (save && a.draft !== a.original) announce('Note updated.');
+  if (ed) ed.destroy().catch(() => {});
+
+  if (!skipRestore && a.cardEl?.isConnected) {
+    a.cardEl.classList.remove('inline-editing', 'editing');
+    a.cardEl.setAttribute('draggable', 'true');
+    const it = state.doc.items.find((x) => x.id === a.itemId);
+    if (it && a.onRestoreCard) {
+      a.onRestoreCard(a.cardEl, it);
+      // Also refresh any echoes
+      document.querySelectorAll(`#grid .card[data-id="${CSS.escape(a.itemId)}"]`).forEach((c) => {
+        if (c !== a.cardEl) a.onRestoreCard(c, it);
+      });
+    }
+    if (refocusCard) a.cardEl.focus();
+  }
+}
+
+// Called before a full grid re-render or document replacement.
+export function abortCellEdit({ save = true } = {}) {
+  if (!active) return;
+  stopCellEdit(save, { skipRestore: true });
 }

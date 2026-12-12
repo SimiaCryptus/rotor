@@ -299,7 +299,6 @@ export function createIn(addr, content = '') {
   });
   state.selectedId = id;
   render();
-  setTimeout(() => $('#editor textarea')?.focus());
   return id;
 }
 
@@ -343,6 +342,7 @@ export function deleteItem(id) {
   if (echoes && !confirm('This note appears in several places. Delete it everywhere?')) return;
   commit((D) => (D.items = D.items.filter((x) => x.id !== id)));
   if (state.selectedId === id) state.selectedId = null;
+  if (state.detailsId === id) state.detailsId = null;
   render();
   announce('Deleted. Ctrl/Cmd+Z to undo.');
 }

@@ -34,7 +34,7 @@ import {
   createInDrive,
   signOutDrive,
 } from '../drive/index.js';
-import { startCellEdit } from './milkdown.js';
+import { openDetails } from './editor.js';
 import { transpose, renameView, deleteActiveView, addDimPrompt, importPrompt } from './toolbar.js';
 import { exportJSON } from '../io.js';
 import { THEME_OPTIONS, findThemeOption, setTheme } from '../theme.js';
@@ -247,11 +247,10 @@ const COMMANDS = [
   ],
   [
     'edit',
-    'Edit the selected note in the floating, dockable editor',
+    'Open the selected note in the consolidated details editor',
     () => {
       if (!state.selectedId) return announce('Select a note first.');
-      const card = document.querySelector(`.card[data-id="${CSS.escape(state.selectedId)}"]`);
-      startCellEdit(state.selectedId, card);
+      openDetails(state.selectedId);
     },
   ],
   [

@@ -1,21 +1,17 @@
-// Item editor side panel.
+// Consolidated note details editor panel.
 import { $, h, now, uid } from '../util.js';
 import { state, activeView } from '../state.js';
 import { itemBucket } from '../model/dates.js';
 import { renderMarkdown } from '../model/markdown.js';
+import { firstLine } from '../model/proposals.js';
 import { commit } from '../store.js';
 import { render } from './render.js';
 import { headerLabel } from './grid.js';
-import { addValue, deleteItem } from './actions.js';
+import { deleteItem } from './actions.js';
 import { openAgents } from './agents-panel.js';
 import { AGENTS } from '../ai/agents.js';
 import { plaintextOf, unlock, lockItem, encryptItems, removeEncryption } from './locks.js';
-import {
-  createMilkdownEditor,
-  startCellEdit,
-  stopCellEdit,
-  getActiveCellEditId,
-} from './milkdown.js';
+import { createMilkdownEditor, stopCellEdit } from './milkdown.js';
 import { attachNote } from './describe.js';
 
 // The side panel's Crepe instance; destroyed before every rebuild (it used to leak one per render).
@@ -26,11 +22,38 @@ function dropSide() {
   sideEd = null;
   p?.then((e) => e?.destroy()).catch(() => {});
 }
-// Focus the side panel's editor (Crepe or textarea) once it is mounted.
+// Focus the details panel's editor (Crepe or textarea) once it is mounted.
 export function focusSideEditor() {
   const p = sideEd;
   if (p) p.then((e) => e?.focus()).catch(() => {});
   else $('#editorBody textarea')?.focus();
+}
+
+// Open the single consolidated details editor for a note.
+export function openDetails(itemId, { focus = true } = {}) {
+  const it = state.doc.items.find((x) => x.id === itemId);
+  if (!it) return;
+  stopCellEdit(true, { skipRestore: true });
+  state.selectedId = itemId;
+  state.detailsId = itemId;
+  render();
+  if (focus && !it.enc) focusSideEditor();
+}
+
+export function closeDetails({ refocusCard = true } = {}) {
+  const id = state.detailsId;
+  if (!id) return;
+  state.detailsId = null;
+  render();
+  if (refocusCard) document.querySelector(`.card[data-id="${CSS.escape(id)}"]`)?.focus();
+}
+
+function updatePanelTitle(it) {
+  const el = $('#editorTitle');
+  if (!el) return;
+  if (!it) el.textContent = 'Note Details';
+  else if (it.enc) el.textContent = '🔒 Encrypted note';
+  else el.textContent = firstLine(it.content) || 'Note Details';
 }
 
 export function renderEditor() {
@@ -38,8 +61,9 @@ export function renderEditor() {
   // #editor is the dockable frame (ui/panel.js); content goes into #editorBody.
   const ed = $('#editor'),
     pane = $('#editorBody') || ed,
-    it = doc.items.find((x) => x.id === state.selectedId);
+    it = doc.items.find((x) => x.id === state.detailsId);
   ed.classList.toggle('open', !!it);
+  updatePanelTitle(it);
   if (!it) {
     dropSide();
     delete pane.dataset.id;
@@ -92,17 +116,6 @@ export function renderEditor() {
       },
       sideMode === 'wysiwyg' ? 'Source code' : '✦ WYSIWYG'
     );
-    const popOut = h(
-      'button',
-      {
-        type: 'button',
-        class: 'editor-mode-toggle',
-        title: 'Edit in a floating, dockable window',
-        onclick: () =>
-          startCellEdit(it.id, document.querySelector(`.card[data-id="${CSS.escape(it.id)}"]`)),
-      },
-      '⧉ Pop out'
-    );
 
     const modeBar = h(
       'div',
@@ -112,20 +125,11 @@ export function renderEditor() {
         { class: 'cell-editor-badge' },
         sideMode === 'wysiwyg' ? '✦ WYSIWYG' : 'Markdown source'
       ),
-      h('span', { class: 'editor-mode-tools' }, popOut, toggleBtn)
+      h('span', { class: 'editor-mode-tools' }, toggleBtn)
     );
 
     let editorContent;
-    if (getActiveCellEditId() === it.id) {
-      editorContent = [
-        h(
-          'div',
-          { class: 'preview muted' },
-          '⧉ This note is open in the floating editor. ',
-          h('button', { type: 'button', onclick: () => stopCellEdit(true) }, 'Bring it back here')
-        ),
-      ];
-    } else if (sideMode === 'wysiwyg') {
+    if (sideMode === 'wysiwyg') {
       const mount = h('div', { class: 'milkdown-side-container' });
       sideEd = createMilkdownEditor(mount, {
         defaultValue: it.content,
@@ -228,10 +232,7 @@ export function renderEditor() {
       h(
         'button',
         {
-          onclick: () => {
-            state.selectedId = null;
-            render();
-          },
+          onclick: () => closeDetails(),
         },
         '✕ close'
       ),
