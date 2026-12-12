@@ -55,18 +55,26 @@ const CSP_DRIVE = [
     "base-uri 'none'",
 ].join("; ") + ";";
 
+const pkg = JSON.parse(await readFile(r("package.json"), "utf8"));
 const str = v => JSON.stringify(v || "");
 
 const TARGETS = {
     standalone: {
         out: r("dist/rotor.html"),
         csp: CSP_STANDALONE,
-        define: {__DRIVE__: "false", __GOOGLE_CLIENT_ID__: '""', __GOOGLE_API_KEY__: '""', __GOOGLE_APP_ID__: '""'},
+        define: {
+            __APP_VERSION__: str(pkg.version || "1.0.0"),
+            __DRIVE__: "false",
+            __GOOGLE_CLIENT_ID__: '""',
+            __GOOGLE_API_KEY__: '""',
+            __GOOGLE_APP_ID__: '""',
+        },
     },
     drive: {
         out: r("dist/drive/index.html"),
         csp: CSP_DRIVE,
         define: {
+            __APP_VERSION__: str(pkg.version || "1.0.0"),
             __DRIVE__: "true",
             __GOOGLE_CLIENT_ID__: str(env.GOOGLE_CLIENT_ID),
             __GOOGLE_API_KEY__: str(env.GOOGLE_API_KEY),

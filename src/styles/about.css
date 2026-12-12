@@ -1,0 +1,239 @@
+/* ===================== portal link & About/Help dialogs ===================== */
+.portal-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--mut);
+  text-decoration: none;
+  font-size: 12px;
+  font-weight: 500;
+  white-space: nowrap;
+  transition:
+    color 0.15s ease,
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.portal-link:hover,
+.portal-link:focus-visible {
+  color: var(--fg);
+  border-color: var(--acc);
+  background: color-mix(in oklab, var(--acc) 10%, transparent);
+}
+
+.about-trigger {
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  background: transparent;
+  color: var(--mut);
+  font-weight: 700;
+  font-size: 12.5px;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: none;
+}
+
+.about-trigger:hover,
+.about-trigger:focus-visible {
+  color: var(--fg);
+  border-color: var(--acc);
+  background: color-mix(in oklab, var(--acc) 12%, transparent);
+}
+
+dialog.rotor-dialog {
+  width: min(560px, 92vw);
+  max-height: 85vh;
+  padding: 0;
+  border: 1px solid var(--line2);
+  border-radius: 18px;
+  background: var(--solid, var(--card));
+  color: var(--fg);
+  box-shadow: var(--shadow-lg), var(--glow, none);
+  overflow: hidden;
+}
+
+dialog.rotor-dialog::backdrop {
+  background: color-mix(in oklab, var(--bg) 55%, transparent);
+  -webkit-backdrop-filter: blur(8px);
+  backdrop-filter: blur(8px);
+}
+
+.rotor-dialog-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--line);
+}
+
+.rotor-dialog-head h2 {
+  margin: 0;
+  font-size: 16px;
+  font-weight: 700;
+}
+
+.rotor-dialog-close {
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mut);
+  border-radius: 8px;
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 14px;
+}
+
+.rotor-dialog-close:hover,
+.rotor-dialog-close:focus-visible {
+  color: var(--fg);
+  background: color-mix(in oklab, var(--fg) 10%, transparent);
+}
+
+.rotor-dialog-body {
+  padding: 16px 18px 20px;
+  overflow-y: auto;
+  max-height: calc(85vh - 58px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.about-identity {
+  display: flex;
+  gap: 14px;
+  align-items: flex-start;
+}
+
+.about-emblem {
+  flex: none;
+  line-height: 0;
+}
+
+.about-title-row {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 4px;
+}
+
+.about-badge {
+  font-size: 11px;
+  font-family: var(--mono);
+  padding: 2px 7px;
+  border-radius: 999px;
+  border: 1px solid var(--line);
+  color: var(--mut);
+}
+
+.about-summary,
+.about-note {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.about-section {
+  border-top: 1px solid var(--line);
+  padding-top: 12px;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.about-section:first-child {
+  border-top: 0;
+  padding-top: 0;
+}
+
+.about-section h3 {
+  margin: 0;
+  font-size: 12px;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--mut);
+}
+
+.about-links {
+  margin: 0;
+  display: grid;
+  grid-template-columns: minmax(140px, auto) 1fr;
+  gap: 6px 14px;
+  font-size: 13px;
+}
+
+.about-links dt {
+  color: var(--mut);
+}
+
+.about-links dd {
+  margin: 0;
+}
+
+.about-links a {
+  color: var(--acc);
+  text-decoration: none;
+}
+
+.about-links a:hover,
+.about-links a:focus-visible {
+  text-decoration: underline;
+}
+
+.about-diag-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+  font-size: 13px;
+}
+
+.about-copy-status {
+  font-size: 12px;
+  min-height: 16px;
+}
+
+.about-list {
+  margin: 0;
+  padding-left: 18px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.shortcuts-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13px;
+}
+
+.shortcuts-table th,
+.shortcuts-table td {
+  padding: 5px 8px;
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+}
+
+.shortcuts-table th {
+  width: 42%;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+.shortcuts-table tr:last-child th,
+.shortcuts-table tr:last-child td {
+  border-bottom: 0;
+}

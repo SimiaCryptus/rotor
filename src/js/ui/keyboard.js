@@ -9,6 +9,7 @@ import { palOpen } from './palette.js';
 import { openAgents } from './agents-panel.js';
 import { flushCellEdit } from './milkdown.js';
 import { transpose } from './toolbar.js';
+import { openShortcuts } from './about.js';
 
 export function initKeyboard() {
   document.addEventListener('keydown', (e) => {
@@ -38,12 +39,15 @@ export function initKeyboard() {
     } else if (mod && e.key.toLowerCase() === 'j') {
       e.preventDefault();
       openAgents();
-    } else if (e.key === 'Escape' && !e.defaultPrevented) {
+    } else if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('dialog[open]')) {
       // The floating editor handles its own Escape; this closes the side panel.
       const id = state.selectedId;
       state.selectedId = null;
       render();
       if (id) document.querySelector(`.card[data-id="${CSS.escape(id)}"]`)?.focus();
+    } else if (!typing && !mod && e.key === '?') {
+      e.preventDefault();
+      openShortcuts();
     } else if (!typing && !mod && e.key.toLowerCase() === 'n') {
       e.preventDefault();
       $('#capture').focus();

@@ -1,4 +1,4 @@
-// Slice shapes (pure, doc/new-agents.md §2): which combinations of *other* coordinates
+// Slice shapes (pure, docs/new-agents.md §2): which combinations of *other* coordinates
 // the notes at one value of a dimension occupy. No DOM, no storage, no network.
 
 // A note's shape relative to dimension `did`: its coordinates on every other non-date dimension.

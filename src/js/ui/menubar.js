@@ -31,6 +31,7 @@ import {
 } from './actions.js';
 import { AGENTS } from '../ai/agents.js';
 import { THEME_OPTIONS, getTheme, setTheme } from '../theme.js';
+import { openAbout, openShortcuts, openHowItWorks } from './about.js';
 import {
   transpose,
   newViewPrompt,
@@ -258,38 +259,22 @@ function agentMenu() {
   ];
 }
 
-const SHORTCUTS = [
-  [MOD + 'K or /', 'All commands'],
-  ['N', 'Quick capture'],
-  [MOD + 'T', 'Transpose'],
-  [MOD + 'Z / ' + MOD + 'Shift+Z', 'Undo / redo'],
-  ['Alt+← / →', 'View back / forward'],
-  [MOD + 'S', 'Save'],
-  [MOD + 'J', 'Agents'],
-  ['1–9', 'Switch saved view'],
-  ['Arrows', 'Move between cells and notes'],
-  ['Enter', 'Edit note / create in empty cell'],
-  [MOD + 'Shift+Arrows', 'Move note to neighbouring cell'],
-  ['Backspace', 'Remove note from this cell'],
-  ['Shift+Del', 'Delete note'],
-  ['Esc', 'Close / deselect'],
-];
-
 function helpMenu() {
   return [
     { label: 'All commands…', kbd: MOD + 'K', action: () => palOpen() },
     {
       label: 'Keyboard shortcuts',
-      action: () => alert(SHORTCUTS.map(([k, d]) => `${k}  —  ${d}`).join('\n')),
+      kbd: '?',
+      action: () => openShortcuts(),
     },
     {
       label: 'How it works',
-      action: () =>
-        alert(
-          'Each note has values on named dimensions (e.g. Topic, Status).\n\n' +
-            'Put dimensions on Rows, Columns or Filter (drag the chips, or use the Dimensions menu) to see your notes from different angles.\n\n' +
-            "Creating a note in a cell gives it that cell's values. Dragging a note to another cell changes only the dimensions you can see."
-        ),
+      action: () => openHowItWorks(),
+    },
+    '-',
+    {
+      label: 'About Rotor & Diagnostics…',
+      action: () => openAbout(),
     },
   ];
 }
@@ -337,4 +322,6 @@ export function initMenubar() {
     return b;
   });
   $('#menubar').replaceChildren(...buttons);
+  const aboutBtn = $('#aboutBtn');
+  if (aboutBtn) aboutBtn.addEventListener('click', () => openAbout(aboutBtn));
 }

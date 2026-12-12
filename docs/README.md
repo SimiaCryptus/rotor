@@ -7,7 +7,8 @@ It compiles to one self-contained HTML file.
 | Document                           | What it covers                                                                                 |
 | ---------------------------------- | ---------------------------------------------------------------------------------------------- |
 | [features.md](features.md)         | A tour of everything the app does, from a user's point of view                                 |
-| [model.md](model.md)               | The `rotor/1` document format, invariants, IDs, undo and migrations                            |
+| [model.md](model.md)               | The `rotor/1` data model, invariants, IDs, undo and migrations                                 |
+| [format.md](format.md)             | `.rotor`, `.rotor.html`, and AES-256-GCM envelope file format specification                    |
 | [views.md](views.md)               | Views, filters, projection, multi-valued notes, and exactly what each gesture does to the data |
 | [agents.md](agents.md)             | The seven AI agents, the Cognotik connection, proposal validation and the review flow          |
 | [crypto.md](crypto.md)             | Password-based note encryption: algorithms, storage format, lifecycle and limits               |

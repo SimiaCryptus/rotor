@@ -1,4 +1,4 @@
-// Agents panel (§8, doc/new-agents.md): Cognotik account, model choice, scope preview, progress,
+// Agents panel (§8, docs/new-agents.md): Cognotik account, model choice, scope preview, progress,
 // proposal review (with dependencies, addresses, coverage), run log.
 import { $, h, now, clone } from '../util.js';
 import { state, activeView } from '../state.js';

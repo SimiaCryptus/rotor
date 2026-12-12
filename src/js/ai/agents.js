@@ -1,4 +1,4 @@
-// Agent definitions: prompts, schemas, permitted scopes, inputs (§8.1, doc/new-agents.md).
+// Agent definitions: prompts, schemas, permitted scopes, inputs (§8.1, docs/new-agents.md).
 // Allowed ops and limits live in model/proposals.js.
 // Optional fields: group ("notes" | "organize" | "generate" | "ask"), modes [{id, label, allowed(doc)}],
 // needsDim / needsGoal / needsValue / needsSource / needsCount (bool or fn(panelState)),

@@ -8,6 +8,8 @@
     "build": "node build.mjs",
     "build:debug": "node build.mjs --no-minify",
     "dev": "node build.mjs --watch",
+    "test": "node --test test/*.test.mjs",
+    "check": "node scripts/check.mjs",
     "serve:drive": "npx --yes http-server dist/drive -p 8080 -c-1",
     "theme:solve": "node .themecad/themecad.mjs solve theme.themecad.js --strict --json"
   },
@@ -19,6 +21,6 @@
     "esbuild": "^0.24.0"
   },
   "engines": {
-    "node": ">=18"
+    "node": ">=22.0.0"
   }
 }

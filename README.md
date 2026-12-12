@@ -1,47 +1,54 @@
 # Rotor
 
-**A notebook you can turn in your hands.**
+[![CI](https://github.com/SimiaCryptus/Rotor/actions/workflows/ci.yml/badge.svg)](https://github.com/SimiaCryptus/Rotor/actions/workflows/ci.yml)
+[![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](./LICENSE)
+[![Live App](https://img.shields.io/badge/App-rotor.cognotik.com-6a5cff)](https://rotor.cognotik.com/)
 
-Rotor is a note-taking tool built on one simple idea. Your notes have more than one shape, so you should be able to look at them from more than one side.
+A local-first, multi-dimensional pivot-table notebook compiled to a single self-contained HTML file (`dist/rotor.html`) and an optional Google Drive PWA build (`dist/drive/index.html`). Notes live as coordinates in a `rotor/1` JSON cube; every view is a writable projection.
 
-It comes as a single file you open in your web browser. You don't install anything, create an account or need an internet connection. You write your notes once. Then you _rotate_ them to see the same notes arranged by topic, by project, by status, by week, or by any combination. You can keep writing and rearranging in whichever arrangement you happen to be looking at.
+## Architecture
 
-> _Rotor is a working title for an evolving project. This page describes the design as a whole. Some parts described here, especially the optional AI helpers, are planned rather than finished._
+- **Zero-framework browser app** bundled with `esbuild` into a single HTML file with inline CSS/JS and a `<script type="application/json" id="rotor-data">` payload slot (`build.mjs`).
+- **Pure core model** (`src/js/model/`): document schema, invariants, migrations (`doc.js`), date bucketing (`dates.js`), projection engine (`project.js`), quick-capture parser (`capture.js`), slice shapes (`slices.js`), and agent proposal validator (`proposals.js`).
+- **Local storage, crypto & I/O** (`src/js/storage.js`, `src/js/io.js`, `src/js/cipher.js`, `src/js/logger.js`): automatic `localStorage` working copy + 30-day snapshots, File System Access API `.rotor` / `.rotor.html` / `.json` persistence, Web Crypto `AES-256-GCM` per-note encryption, and structured ring-buffer diagnostics logging.
+- **UI & ThemeCAD** (`src/js/ui/`, `src/styles/`, `theme.themecad.js`): accessible menubar, native `<dialog>` About/Shortcuts modals, Milkdown floating/side editor, command palette, and ThemeCAD-generated color tokens.
 
----
+## Quickstart
 
-## The problem with where notes live
+Requires **Node.js >= 22**.
 
-Think about any single note you've taken. "Ask Dana about the budget before Friday" is about money. It belongs to a project and involves a person. It has a deadline, and it's either done or not done.
+```bash
+npm install
+npm run build        # Build dist/rotor.html and dist/drive/index.html (+ PWA assets)
+npm run dev          # Watch mode (unminified)
+npm test             # Run zero-dependency Node unit tests (node --test)
+npm run check        # Run full fail-at-end quality gate (scripts/check.mjs)
+```
 
-That one thought has at least five "addresses." Almost every note-taking tool makes you pick one:
+Optional Google Drive build environment variables (see [docs/drive.md](docs/drive.md)):
 
-- **Folders** make you choose the one folder it goes in.
-- **Outlines and pages** make you choose the one page it lives on.
-- **Linked-note tools** make it a dot in a web of links.
-- **Database-style tools** make it a row in a table whose columns were decided in advance.
+```bash
+GOOGLE_CLIENT_ID=... GOOGLE_API_KEY=... GOOGLE_APP_ID=... npm run build
+npm run serve:drive  # Serve dist/drive on http://localhost:8080
+```
 
-Everything else gets demoted to tags and filters. Tags and filters help you _find_ a note again. They don't let you _see your whole collection differently_. You can search for everything tagged "budget." You can't easily stand back and look at all your notes laid out as _projects down the side, people across the top_. Then, a moment later, you can't swap that for _weeks down the side, status across the top_ without building a separate report that goes stale.
+## Documentation
 
-## The idea: notes as a cube
+| Document | Topic |
+| :--- | :--- |
+| [COGNOTIK.md](COGNOTIK.md) | End-user overview & feature walkthrough |
+| [docs/model.md](docs/model.md) | `rotor/1` data model, invariants, IDs, undo, and migrations |
+| [docs/format.md](docs/format.md) | `.rotor`, `.rotor.html`, and AES-256-GCM envelope format specification |
+| [docs/architecture.md](docs/architecture.md) | Source layout, module layering, state flow, and build pipeline |
+| [docs/views.md](docs/views.md) | Views, filters, projection semantics, and drag/edit gestures |
+| [docs/crypto.md](docs/crypto.md) | Password-based per-note encryption design and limits |
+| [docs/storage.md](docs/storage.md) | Browser storage, snapshots, file save modes, and conflict handling |
+| [docs/security.md](docs/security.md) | Threat model, CSP, sanitization, and key handling |
+| [docs/shortcuts.md](docs/shortcuts.md) | Keyboard shortcuts, mouse gestures, menus, and palette commands |
+| [docs/agents.md](docs/agents.md) | Optional Cognotik AI agents, scopes, and proposal review |
+| [docs/drive.md](docs/drive.md) | Google Drive build, OAuth/Picker setup, and autosave |
+| [docs/pwa.md](docs/pwa.md) | PWA manifest, OS file handlers, and service worker |
 
-Rotor treats your notebook as a **cube** rather than a stack of pages.
+## License
 
-- Each **note** is a piece of writing: a thought, a task, a quote, a fragment.
-- Each **dimension** is a way of sorting notes. _Topic_, _Project_, _Status_, _Person_ and _Week_ are all dimensions.
-- Each dimension has **values**. The _Status_ dimension might have the values _Open_, _In progress_ and _Done_.
-- Every note has a position along each dimension. A note can sit in more than one place on a dimension, because a note can be about two topics at once. It can also sit nowhere on a dimension, because not everything needs a status.
-
-You then choose which dimensions to lay out as **rows** and which as **columns**. You can also choose some to use as **filters** that narrow what you see. The result looks like a grid. Each square holds the notes that sit at that crossing, such as all the _AI_ notes that are _Open_.
-
-That arrangement is called a **view**, and changing it is called **rotation**. Drag _Status_ from the columns onto the rows and drag _Project_ into the columns, and your notes rearrange themselves. They are the same notes, seen from a different side.
-
-The principle at the heart of Rotor is:
-
-> **The cube is the truth; every view is a projection, and every projection is writable.**
-
-Put plainly, there's only one copy of your notes. Views are just ways of standing in front of them. You can edit directly from any view, and your changes are meaningful in every other view.
-
-## What it looks like
-
-The screen is mostly a grid, with a few controls around the edges:
+Licensed under the [Apache License, Version 2.0](./LICENSE).

@@ -223,7 +223,7 @@ del {
   font-weight: 700;
   color: var(--acc);
 }
-/* new agents (doc/new-agents.md) */
+/* new agents (docs/new-agents.md) */
 .ai-row > textarea {
   flex: 1;
   font-family: var(--mono);

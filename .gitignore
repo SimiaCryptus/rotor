@@ -1,5 +1,6 @@
 node_modules/
 dist/
+reports/
 .env
 package-lock.json
 e2e/.tts-cache/

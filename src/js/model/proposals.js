@@ -1,4 +1,4 @@
-// Pure validator: raw agent JSON → reviewable changes (§8.2, doc/new-agents.md). No DOM, no network.
+// Pure validator: raw agent JSON → reviewable changes (§8.2, docs/new-agents.md). No DOM, no network.
 // Enforces per-agent allowlists, limits, locality and scope. Deletion is not expressible.
 import { GRANS } from './dates.js';
 

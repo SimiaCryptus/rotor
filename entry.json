@@ -1,7 +1,7 @@
 {
     "id": "rotor",
     "title": "Rotor",
-    "pitch": "A single-file notebook where notes live in a multi-dimensional cube: rotate which dimensions you see as rows, columns and filters, edit directly inside any view, and optionally let AI agents propose changes for you to review.",
+    "description": "A single-file local-first notebook where notes live in a multi-dimensional cube: rotate dimensions across rows, columns, and filters, edit in any view, encrypt notes locally, and review optional AI agent proposals.",
     "tags": [
         "notebook",
         "notes",
@@ -14,9 +14,13 @@
     ],
     "category": "tool",
     "href": "https://rotor.cognotik.com/",
-    "readme": "README.md",
+    "readme": "COGNOTIK.md",
     "demo": "demo/series/index.html",
     "video": "demo/demo.mp4",
     "thumbnail": "logo.svg",
-    "icon": "RO"
+    "author": "SimiaCryptus",
+    "license": "Apache-2.0",
+    "section": "tools",
+    "icon": "RO",
+    "launchLabel": "Open Rotor"
 }

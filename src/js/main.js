@@ -1,6 +1,7 @@
 // Entry point. pristine.js MUST be the first import: it snapshots the page source
 // before any module touches the DOM (§9.2). No other module has import-time side effects.
 import './pristine.js';
+import { createLogger, installGlobalErrorHandlers } from './logger.js';
 import { initTheme } from './theme.js';
 import { initStorage } from './storage.js';
 import { initToolbar } from './ui/toolbar.js';
@@ -14,6 +15,9 @@ import { boot } from './boot.js';
 import { initDrive } from './drive/index.js';
 import { initPwa } from './pwa.js';
 
+installGlobalErrorHandlers('global');
+const log = createLogger('boot');
+
 initStorage();
 initTheme();
 initToolbar();
@@ -26,3 +30,4 @@ initPanel();
 boot();
 initDrive();
 initPwa();
+log.info('Rotor initialized');
