@@ -66,11 +66,11 @@ const CSP = [
     "default-src 'none'",
     `script-src 'unsafe-inline' 'unsafe-eval' 'self' ${MILKDOWN_HOSTS} https://accounts.google.com/gsi/client https://apis.google.com https://www.gstatic.com`,
     `style-src 'unsafe-inline' ${MILKDOWN_HOSTS} https://accounts.google.com/gsi/style`,
-    "img-src data: blob: 'self' https://*.googleusercontent.com https://*.gstatic.com",
+    "img-src data: blob: 'self' https:",
     `connect-src 'self' ${MILKDOWN_HOSTS} https://www.googleapis.com https://content.googleapis.com https://oauth2.googleapis.com https://accounts.google.com/gsi/ ${AI_HOSTS}`,
     "worker-src 'self'",
     "manifest-src 'self'",
-    "frame-src https://accounts.google.com/gsi/ https://docs.google.com https://drive.google.com https://content.googleapis.com",
+    "frame-src https://md2.cognotik.com https://accounts.google.com/gsi/ https://docs.google.com https://drive.google.com https://content.googleapis.com https:",
     "form-action 'none'",
     "base-uri 'none'",
 ].join("; ") + ";";
@@ -134,15 +134,19 @@ const STATIC_ICONS = [
     "maskable-512.png",
 ];
 const LEGAL_PAGES = ["privacy.html", "terms.html"];
+const EMBED_FILES = ["embed.html", "embed.js", "embed.css"];
 
 async function emitSiteAssets() {
     const d = r("dist");
+    const libDir = r("dist/lib");
     await mkdir(d, {recursive: true});
+    await mkdir(libDir, {recursive: true});
     await Promise.all([
         copyFile(r("src/pwa/manifest.webmanifest"), path.join(d, "manifest.webmanifest")),
         copyFile(r("src/pwa/sw.js"), path.join(d, "sw.js")),
         ...STATIC_ICONS.map(file => copyFile(r(`src/pwa/${file}`), path.join(d, file))),
         ...LEGAL_PAGES.map(file => copyFile(r(`src/${file}`), path.join(d, file))),
+        ...EMBED_FILES.map(file => copyFile(r(`src/embed/${file}`), path.join(libDir, file))),
     ]);
 }
 
@@ -185,7 +189,40 @@ const cssOpts = {
     plugins: [collect("css")],
 };
 
-const allOpts = [jsOpts, cssOpts];
+const logLib = label => ({
+    name: `rotor-log-${label}`,
+    setup(b) {
+        b.onEnd(res => {
+            if (res.errors.length) return;
+            console.log(`✓ dist/lib/${label}${MINIFY ? " (minified)" : ""}`);
+        });
+    },
+});
+
+const libEsmOpts = {
+    ...shared,
+    write: true,
+    entryPoints: [r("src/js/embed/index.js")],
+    outfile: r("dist/lib/rotor.js"),
+    format: "esm",
+    target: "es2022",
+    define: { __APP_VERSION__: DEFINE.__APP_VERSION__ },
+    plugins: [logLib("rotor.js")],
+};
+
+const libUmdOpts = {
+    ...shared,
+    write: true,
+    entryPoints: [r("src/js/embed/index.js")],
+    outfile: r("dist/lib/rotor.umd.js"),
+    format: "iife",
+    globalName: "rotor",
+    target: "es2022",
+    define: { __APP_VERSION__: DEFINE.__APP_VERSION__ },
+    plugins: [logLib("rotor.umd.js")],
+};
+
+const allOpts = [jsOpts, cssOpts, libEsmOpts, libUmdOpts];
 
 if (WATCH) {
     const ctxs = await Promise.all(allOpts.map(o => esbuild.context(o)));

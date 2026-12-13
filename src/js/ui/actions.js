@@ -3,11 +3,14 @@ import { state, activeView } from '../state.js';
 import { $, uid, now, clone } from '../util.js';
 import { dimOf, isDate, valLabel } from '../model/doc.js';
 import { GRANS } from '../model/dates.js';
+import { cellAddress } from '../model/project.js';
+import { createElementFromKind } from '../model/elements.js';
 import { commit } from '../store.js';
 import { setView, switchView, resetNav } from '../nav.js';
 import { render } from './render.js';
 import { announce } from './status.js';
 import { editNoteDialog } from './describe.js';
+import { pickImageFile } from './elements.js';
 // Optional Markdown descriptions on dimensions and values (shown on hover).
 export function editDimNote(did) {
   const d = dimOf(state.doc, did);
@@ -289,17 +292,70 @@ export function assignValue(id, did, vid) {
   });
 }
 
-export function createIn(addr, content = '') {
+export function createIn(addr, content = '', element = null) {
   const id = uid('i');
   commit((D) => {
     const coords = {};
-    for (const [d, val] of Object.entries(addr))
+    for (const [d, val] of Object.entries(addr || {}))
       if (val != null && !isDate(D, d)) coords[d] = [val];
-    D.items.push({ id, content, coords, created: now(), modified: now() });
+    const item = { id, content, coords, created: now(), modified: now() };
+    if (element) item.element = clone(element);
+    D.items.push(item);
   });
   state.selectedId = id;
   render();
   return id;
+}
+
+export function defaultInsertAddr() {
+  const v = activeView();
+  if (state.agentCell?.r && state.agentCell?.c) {
+    return cellAddress(v, state.agentCell.r, state.agentCell.c);
+  }
+  const addr = {};
+  for (const [d, sel] of Object.entries(v.pages || {})) {
+    if (sel.length === 1 && sel[0] != null) addr[d] = sel[0];
+  }
+  return addr;
+}
+
+export async function createElementIn(addr, kindOrElement, { onCreated } = {}) {
+  const targetAddr = addr || defaultInsertAddr();
+  let element;
+  if (typeof kindOrElement === 'string') {
+    if (kindOrElement === 'image') {
+      try {
+        const picked = await pickImageFile();
+        if (!picked) return null;
+        element = picked;
+      } catch (e) {
+        announce(e.message || 'Could not load image.');
+        return null;
+      }
+    } else {
+      element = createElementFromKind(kindOrElement);
+    }
+  } else if (kindOrElement && typeof kindOrElement === 'object') {
+    element = kindOrElement;
+  } else {
+    return null;
+  }
+  const id = createIn(targetAddr, '', element);
+  onCreated?.(id);
+  return id;
+}
+
+export function setItemElement(itemId, element, { coalesceKey } = {}) {
+  commit(
+    (D) => {
+      const it = D.items.find((x) => x.id === itemId);
+      if (!it) return;
+      if (element) it.element = clone(element);
+      else delete it.element;
+      it.modified = now();
+    },
+    coalesceKey ? { coalesceKey } : {}
+  );
 }
 
 // Locality rule (§7): only dimensions in the gesture's addresses change.

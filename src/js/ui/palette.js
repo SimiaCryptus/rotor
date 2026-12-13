@@ -16,7 +16,9 @@ import {
   setKind,
   filterHide,
   clearAllFilters,
+  createElementIn,
 } from './actions.js';
+import { ELEMENT_CATALOG } from '../model/elements.js';
 import { openAgents, openAgentSettings, openAgentLog, signInToCognotik } from './agents-panel.js';
 import { setModel } from '../ai/cognotik.js';
 import {
@@ -69,6 +71,14 @@ function filterCmd(a) {
 }
 
 const COMMANDS = [
+  ...ELEMENT_CATALOG.map((kind) => [
+    `insert ${kind.id}`,
+    `Insert ${kind.label} card (${kind.hint})`,
+    () =>
+      void createElementIn(null, kind.id, {
+        onCreated: (id) => openDetails(id, { focus: false }),
+      }),
+  ]),
   ['rotate', 'Transpose rows and columns', () => transpose()],
   ['rows', 'rows <dim> — put a dimension on rows', (a) => placeDim(a, 'Rows')],
   ['cols', 'cols <dim> — put a dimension on columns', (a) => placeDim(a, 'Columns')],

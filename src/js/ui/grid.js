@@ -4,9 +4,20 @@ import { state, activeView } from '../state.js';
 import { dimOf, isDate, valLabel, coordsOf } from '../model/doc.js';
 import { project, cellAddress } from '../model/project.js';
 import { renderMarkdown } from '../model/markdown.js';
+import {
+  ELEMENT_CATALOG,
+  elementCatalogEntry,
+  elementSummary,
+  renderElementHtml,
+} from '../model/elements.js';
 import { AGENTS } from '../ai/agents.js';
 import { LOCKED } from '../cipher.js';
 import { plaintextOf, isLocked, unlock, encryptItems, decryptItems } from './locks.js';
+import {
+  isElementOriginAllowed,
+  readImageFileAsElement,
+  wireElementConsentButtons,
+} from './elements.js';
 import { setView } from '../nav.js';
 import { render } from './render.js';
 import { announce } from './status.js';
@@ -28,6 +39,7 @@ import {
   assignValue,
   mergeValue,
   createIn,
+  createElementIn,
   moveItem,
   removeFromCell,
   deleteItem,
@@ -48,12 +60,43 @@ function renderCardContent(card, item) {
     locked = isLocked(item),
     text = item.enc ? (plaintextOf(item) ?? LOCKED) : item.content;
   card.replaceChildren();
+  card.classList.toggle('has-element', Boolean(item.element && !locked));
   if (mode === 'list') {
-    card.textContent =
-      (text || '')
-        .split('\n')
-        .find((l) => l.trim())
-        ?.replace(/^#+\s*/, '') || '(empty)';
+    if (item.element && !locked) {
+      const firstCap = (text || '').split('\n').find((l) => l.trim())?.replace(/^#+\s*/, '');
+      card.textContent = firstCap
+        ? `${elementSummary(item.element)} — ${firstCap}`
+        : elementSummary(item.element);
+    } else {
+      card.textContent =
+        (text || '')
+          .split('\n')
+          .find((l) => l.trim())
+          ?.replace(/^#+\s*/, '') || '(empty)';
+    }
+  } else if (item.element && !locked) {
+    const entry = elementCatalogEntry(item.element.type);
+    const header = h(
+      'div',
+      { class: 'card-el-header' },
+      h('span', { class: 'card-el-icon', 'aria-hidden': 'true' }, entry?.icon || '📎'),
+      h('span', { class: 'card-el-title' }, item.element.title || entry?.label || item.element.type),
+      entry?.label && item.element.title && item.element.title !== entry.label
+        ? h('span', { class: 'card-el-type' }, entry.label)
+        : null
+    );
+    const bodyEl = h('div', {
+      class: 'card-el-body',
+      html: renderElementHtml(item.element, {
+        compact: true,
+        remoteAllowed: isElementOriginAllowed,
+      }),
+    });
+    wireElementConsentButtons(bodyEl, () => render());
+    card.append(header, bodyEl);
+    if ((text || '').trim()) {
+      card.append(h('div', { class: 'card-el-caption', html: renderMarkdown(text) }));
+    }
   } else {
     card.innerHTML = renderMarkdown(text || '*(empty)*');
   }
@@ -470,20 +513,62 @@ function cellEl(v, r, c, placements, ri, ci) {
   td.addEventListener('dblclick', (e) => {
     if (e.target === td) createAndEdit(cellAddress(v, r, c));
   });
+  td.addEventListener('contextmenu', (e) => {
+    if (e.target.closest?.('.inline-ed-wrap')) return;
+    e.preventDefault();
+    const addr = cellAddress(v, r, c);
+    openMenu(
+      e,
+      [
+        { label: 'New note here', action: () => createAndEdit(addr) },
+        {
+          label: 'Insert external element…',
+          subtitle: 'Choose element type',
+          submenu: () =>
+            ELEMENT_CATALOG.map((kind) => ({
+              label: `${kind.icon} ${kind.label}`,
+              hint: kind.hint,
+              action: () =>
+                void createElementIn(addr, kind.id, {
+                  onCreated: (id) => openDetails(id, { focus: false }),
+                }),
+            })),
+        },
+      ],
+      [headerLabel(v.rows, r), headerLabel(v.cols, c)].filter(Boolean).join(' × ') || 'Cell'
+    );
+  });
   td.addEventListener('dragover', (e) => {
-    if (e.dataTransfer.types.includes('text/rotor-item')) {
+    if (
+      e.dataTransfer.types.includes('text/rotor-item') ||
+      e.dataTransfer.types.includes('Files')
+    ) {
       e.preventDefault();
       td.classList.add('over');
     }
   });
   td.addEventListener('dragleave', () => td.classList.remove('over'));
-  td.addEventListener('drop', (e) => {
+  td.addEventListener('drop', async (e) => {
     e.preventDefault();
     td.classList.remove('over');
     const data = e.dataTransfer.getData('text/rotor-item');
-    if (!data) return;
-    const { id, from } = JSON.parse(data);
-    moveItem(id, from, cellAddress(v, r, c), e.altKey);
+    if (data) {
+      const { id, from } = JSON.parse(data);
+      moveItem(id, from, cellAddress(v, r, c), e.altKey);
+      return;
+    }
+    const files = [...(e.dataTransfer.files || [])].filter((f) => f.type?.startsWith('image/'));
+    if (files.length) {
+      const addr = cellAddress(v, r, c);
+      for (const file of files) {
+        try {
+          const el = await readImageFileAsElement(file);
+          createIn(addr, '', el);
+        } catch (err) {
+          announce(err.message || 'Could not drop image.');
+        }
+      }
+    }
   });
   const mode = v.options.cellMode || 'stack';
   if (mode === 'count') {
@@ -536,6 +621,10 @@ function cellEl(v, r, c, placements, ri, ci) {
         render();
         return;
       }
+      if (item.element) {
+        openDetails(item.id, { focus: false });
+        return;
+      }
       startInlineCard(item, card);
     });
     card.addEventListener('dblclick', (e) => {
@@ -580,7 +669,7 @@ function cellEl(v, r, c, placements, ri, ci) {
         e.stopPropagation();
         if (locked) {
           unlock(item.id);
-        } else if (item.enc || e.altKey || e.shiftKey) {
+        } else if (item.enc || item.element || e.altKey || e.shiftKey) {
           openDetails(item.id);
         } else {
           startInlineCard(item, card);

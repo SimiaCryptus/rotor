@@ -21,7 +21,12 @@ export function project(doc, view, search) {
       if (sel?.length && !setOf(it, d).some((v) => sel.includes(v))) return false;
     for (const [d, sel] of Object.entries(exc))
       if (sel?.length && setOf(it, d).some((v) => sel.includes(v))) return false;
-    return !q || (it.content || '').toLowerCase().includes(q);
+    return (
+      !q ||
+      (it.content || '').toLowerCase().includes(q) ||
+      (it.element?.title || '').toLowerCase().includes(q) ||
+      (it.element?.type || '').toLowerCase().includes(q)
+    );
   });
   const allowed = (d, v) => !(inc[d]?.length && !inc[d].includes(v)) && !exc[d]?.includes(v);
   // per-view sort within cells (Open Question 3): created ↑, modified ↓, alphabetical

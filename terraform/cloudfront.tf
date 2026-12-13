@@ -30,6 +30,21 @@ resource "aws_cloudfront_function" "rewrite_index" {
   EOT
 }
 
+# Allow cross-origin ES module imports of /lib/rotor.js and opaque-origin sandbox embeds.
+resource "aws_cloudfront_function" "cors" {
+  name    = "${replace(var.domain_name, ".", "-")}-cors"
+  runtime = "cloudfront-js-2.0"
+  comment = "Add Access-Control-Allow-Origin: * for public assets and /lib/ ESM imports"
+  publish = true
+  code    = <<-EOT
+    function handler(event) {
+      var response = event.response;
+      response.headers['access-control-allow-origin'] = { value: '*' };
+      return response;
+    }
+  EOT
+}
+
 resource "aws_cloudfront_distribution" "website" {
   enabled             = true
   is_ipv6_enabled     = true
@@ -54,6 +69,11 @@ resource "aws_cloudfront_distribution" "website" {
     function_association {
       event_type   = "viewer-request"
       function_arn = aws_cloudfront_function.rewrite_index.arn
+    }
+
+    function_association {
+      event_type   = "viewer-response"
+      function_arn = aws_cloudfront_function.cors.arn
     }
 
     forwarded_values {

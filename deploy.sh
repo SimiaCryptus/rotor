@@ -50,6 +50,8 @@ build() {
   npm run build || die "Build failed"
 
   [[ -f dist/index.html ]] || die "Build did not produce dist/index.html"
+  [[ -f dist/lib/rotor.js ]] || die "Build did not produce dist/lib/rotor.js"
+  [[ -f dist/lib/rotor.umd.js ]] || die "Build did not produce dist/lib/rotor.umd.js"
 }
 
 deploy() {
@@ -61,16 +63,23 @@ deploy() {
     --exclude "sw.js" \
     --exclude "manifest.webmanifest" \
     --exclude "error.html" \
+    --exclude "lib/*" \
     --cache-control "public, max-age=86400" \
     || die "Failed to upload static assets"
 
-  # 2. HTML, service worker, and web manifest: always revalidate so new deploys show up immediately.
+  # 2. Embeddable library & demo under /lib/ (unhashed filenames: short cache + revalidate)
+  aws s3 sync --delete dist/lib/ "s3://$BUCKET/lib/" \
+    --cache-control "public, max-age=300, must-revalidate" \
+    || die "Failed to upload dist/lib/"
+
+  # 3. HTML, service worker, and web manifest: always revalidate so new deploys show up immediately.
   aws s3 sync dist/ "s3://$BUCKET/" \
     --exclude "*" \
     --include "*.html" \
     --include "sw.js" \
     --include "manifest.webmanifest" \
     --exclude "error.html" \
+    --exclude "lib/*" \
     --cache-control "no-cache" \
     || die "Failed to upload HTML/PWA files"
 

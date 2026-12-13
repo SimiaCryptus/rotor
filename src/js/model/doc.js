@@ -1,5 +1,6 @@
 import { uid, now } from '../util.js';
 import { dateBucket, itemBucket } from './dates.js';
+import { validateElement } from './elements.js';
 
 export function starterDoc() {
   const T = {
@@ -151,13 +152,15 @@ export function assertInvariants(doc) {
       d.kind === 'date' ? null : new Set((d.values || []).map((v) => v.id)),
     ])
   );
-  for (const it of doc.items)
+  for (const it of doc.items) {
+    if (it.element != null) validateElement(it.element);
     for (const [k, vs] of Object.entries(it.coords)) {
       if (!dims.has(k)) throw new Error('coord on missing dimension ' + k);
       if (dims.get(k) === null)
         throw new Error('coordinates cannot be written on date dimension ' + k);
       for (const v of vs) if (!dims.get(k).has(v)) throw new Error('missing value ' + v);
     }
+  }
   for (const d of doc.dimensions) {
     const seen = new Set();
     for (const v of d.values || []) {
@@ -171,7 +174,7 @@ export function assertInvariants(doc) {
 export function migrate(d) {
   if (!d || typeof d.format !== 'string' || !d.format.startsWith('rotor/'))
     throw new Error('Not a Rotor document');
-  if (parseInt(d.format.split('/')[1]) > 1)
+  if (parseInt(d.format.split('/')[1]) > 1 && typeof alert === 'function')
     alert('This file is from a newer Rotor; some features may be missing.');
   d.views ||= [];
   d.items ||= [];

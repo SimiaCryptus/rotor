@@ -47,6 +47,8 @@ npm run serve        # Serve dist/ on http://localhost:8080
 | [docs/shortcuts.md](docs/shortcuts.md) | Keyboard shortcuts, mouse gestures, menus, and palette commands |
 | [docs/agents.md](docs/agents.md) | Optional Cognotik AI agents, scopes, and proposal review |
 | [docs/drive.md](docs/drive.md) | Google Drive build, OAuth/Picker setup, and autosave |
+| [docs/elements.md](docs/elements.md) | External element cards (images, Tartlet, Plotly, Vega-Lite, Mermaid, maps, etc.) |
+| [docs/embedding.md](docs/embedding.md) | Embeddable library (`rotor.js`), `<rotor-view>` custom element, and `mount()` API |
 | [docs/pwa.md](docs/pwa.md) | PWA manifest, OS file handlers, and service worker |
 
 ## License

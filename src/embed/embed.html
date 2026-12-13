@@ -1,0 +1,180 @@
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta http-equiv="Content-Security-Policy"
+    content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: blob:; font-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'" />
+  <meta name="rotor-permissions" content="log-level warn" />
+  <title>Rotor Embedding Guide &amp; Custom Element Demo · rotor.js</title>
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./embed.css" />
+  <script type="module" src="./embed.js"></script>
+</head>
+
+<body>
+  <header class="top">
+    <div class="wrap">
+      <p class="kicker">
+        <a href="../index.html">← Rotor App</a>
+        <span id="version" class="pill">…</span>
+      </p>
+      <h1>Rotor — Embedding &amp; External Elements</h1>
+      <p class="lede">
+        Drop interactive multi-dimensional notebooks into any HTML page with
+        <code>&lt;rotor-view&gt;</code>, the programmatic <code>mount()</code> API,
+        synchronous <code>renderToHtml()</code>, or the classic UMD bundle.
+      </p>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section id="element" class="card">
+      <h2>1. Declarative Custom Element: <code>&lt;rotor-view&gt;</code></h2>
+      <p>
+        Call <code>defineElement()</code> once, then embed a <code>rotor/1</code> notebook directly
+        inside a <code>&lt;script type="application/json"&gt;</code> tag. Every instance runs in its
+        own Shadow DOM with full rotation, view switching, search, and theme support.
+      </p>
+      <div class="row" aria-label="Theme">
+        <span class="label">theme=</span>
+        <button type="button" class="btn theme-btn" data-theme="auto" aria-pressed="true">auto</button>
+        <button type="button" class="btn theme-btn" data-theme="light" aria-pressed="false">light</button>
+        <button type="button" class="btn theme-btn" data-theme="dark" aria-pressed="false">dark</button>
+        <button type="button" class="btn theme-btn" data-theme="warm" aria-pressed="false">warm</button>
+        <button type="button" class="btn theme-btn" data-theme="oceanic" aria-pressed="false">oceanic</button>
+      </div>
+
+      <rotor-view id="demo-element" theme="auto">
+        <script type="application/json">
+          {
+            "format": "rotor/1",
+            "id": "doc_embed_demo",
+            "title": "Product Roadmap Cube",
+            "rev": 1,
+            "dimensions": [
+              {
+                "id": "d_area",
+                "name": "Area",
+                "kind": "categorical",
+                "values": [
+                  { "id": "v_core", "label": "Core Engine" },
+                  { "id": "v_embed", "label": "Embedding" }
+                ]
+              },
+              {
+                "id": "d_stage",
+                "name": "Stage",
+                "kind": "categorical",
+                "values": [
+                  { "id": "v_now", "label": "Now" },
+                  { "id": "v_next", "label": "Next" },
+                  { "id": "v_done", "label": "Shipped" }
+                ]
+              }
+            ],
+            "items": [
+              {
+                "id": "i_1",
+                "content": "**`<rotor-view>` Web Component** with Shadow DOM isolation.",
+                "coords": { "d_area": ["v_embed"], "d_stage": ["v_done"] },
+                "created": "2026-12-01T10:00:00.000Z",
+                "modified": "2026-12-01T10:00:00.000Z"
+              },
+              {
+                "id": "i_2",
+                "content": "Multi-valued note spanning *both* Core Engine and Embedding — notice the `↺` echo badge.",
+                "coords": { "d_area": ["v_core", "v_embed"], "d_stage": ["v_now"] },
+                "created": "2026-12-02T10:00:00.000Z",
+                "modified": "2026-12-02T10:00:00.000Z"
+              },
+              {
+                "id": "i_3",
+                "content": "Pure projection engine (`project()`) shared across PWA, Node tests, and embeds.",
+                "coords": { "d_area": ["v_core"], "d_stage": ["v_done"] },
+                "created": "2026-12-03T10:00:00.000Z",
+                "modified": "2026-12-03T10:00:00.000Z"
+              },
+              {
+                "id": "i_4",
+                "content": "Try clicking **⇄ Transpose** or switching to **Count** mode above.",
+                "coords": { "d_area": ["v_embed"], "d_stage": ["v_next"] },
+                "created": "2026-12-04T10:00:00.000Z",
+                "modified": "2026-12-04T10:00:00.000Z"
+              }
+            ],
+            "views": [
+              {
+                "id": "w_main",
+                "name": "Area × Stage",
+                "rows": ["d_area"],
+                "cols": ["d_stage"],
+                "pages": {},
+                "options": { "showEmpty": true, "showUnassigned": false }
+              },
+              {
+                "id": "w_stage",
+                "name": "Stage List",
+                "rows": ["d_stage"],
+                "cols": [],
+                "pages": {},
+                "options": { "cellMode": "list", "showEmpty": true, "showUnassigned": false }
+              }
+            ],
+            "activeView": "w_main"
+          }
+        </script>
+      </rotor-view>
+    </section>
+
+    <section id="editable" class="card">
+      <h2>2. Interactive Editable Mode (<code>editable</code>) &amp; Multi-Instance Isolation</h2>
+      <p>
+        Add the <code>editable</code> attribute to enable in-memory drag-and-drop reclassification
+        between cells and quick capture (e.g. <code>Ship docs topic:ai status:done</code>). Changes
+        stay isolated to this element and never touch <code>localStorage</code>.
+      </p>
+      <rotor-view id="demo-editable" starter editable theme="auto"></rotor-view>
+    </section>
+
+    <section id="mount-api" class="card">
+      <h2>3. Programmatic Live View (<code>mount()</code>) &amp; Encrypted Notes</h2>
+      <p>
+        <code>mount(container, doc, options)</code> returns a live controller with
+        <code>transpose()</code>, <code>setCellMode()</code>, <code>unlock(password)</code>,
+        <code>forgetKeys()</code>, and <code>destroy()</code>. The demo below includes an
+        AES-256-GCM encrypted note (passphrase: <code>rotor-demo</code>).
+      </p>
+      <div class="row">
+        <button type="button" class="btn" id="btn-transpose">view.transpose()</button>
+        <button type="button" class="btn" id="btn-count">view.setCellMode('count')</button>
+        <button type="button" class="btn" id="btn-stack">view.setCellMode('stack')</button>
+        <button type="button" class="btn" id="btn-unlock">view.unlock('rotor-demo')</button>
+        <button type="button" class="btn" id="btn-lock">view.forgetKeys()</button>
+      </div>
+      <div id="mount-target"></div>
+      <p class="note">Last event: <code id="event-log">waiting…</code></p>
+    </section>
+
+    <section id="static-html" class="card">
+      <h2>4. Synchronous Static Rendering (<code>renderToHtml()</code>)</h2>
+      <p>
+        For static site generators, SSR, or simple read-only snapshots, <code>renderToHtml(doc)</code>
+        synchronously emits escaped HTML with zero DOM dependency.
+      </p>
+      <div id="static-target"></div>
+    </section>
+
+    <section id="umd" class="card">
+      <h2>5. Classic UMD Script (No Bundler / No ESM)</h2>
+      <pre><code>&lt;script src="https://rotor.cognotik.com/lib/rotor.umd.js"&gt;&lt;/script&gt;
+&lt;script&gt;
+  window.rotor.defineElement();
+  document.getElementById('out').innerHTML = window.rotor.renderToHtml(window.rotor.starterDoc());
+&lt;/script&gt;</code></pre>
+    </section>
+  </main>
+</body>
+
+</html>

@@ -29,7 +29,9 @@ import {
   deleteItem,
   clearAllFilters,
   editDimNote,
+  createElementIn,
 } from './actions.js';
+import { ELEMENT_CATALOG } from '../model/elements.js';
 import { AGENTS } from '../ai/agents.js';
 import { THEME_OPTIONS, getTheme, setTheme } from '../theme.js';
 import { openAbout, openShortcuts, openHowItWorks } from './about.js';
@@ -93,6 +95,19 @@ function editMenu() {
     { label: 'Redo', kbd: MOD + 'Shift+Z', disabled: !state.redoStack.length, action: redo },
     '-',
     { label: 'New note (quick capture)', kbd: 'N', action: () => $('#capture').focus() },
+    {
+      label: 'Insert external element…',
+      subtitle: 'Add dimension-tagged element card',
+      submenu: () =>
+        ELEMENT_CATALOG.map((kind) => ({
+          label: `${kind.icon} ${kind.label}`,
+          hint: kind.hint,
+          action: () =>
+            void createElementIn(null, kind.id, {
+              onCreated: (id) => openDetails(id, { focus: false }),
+            }),
+        })),
+    },
     {
       label: 'Edit selected note inline',
       kbd: 'Enter',

@@ -3,11 +3,25 @@ import { $, h, now, uid } from '../util.js';
 import { state, activeView } from '../state.js';
 import { itemBucket } from '../model/dates.js';
 import { renderMarkdown } from '../model/markdown.js';
+import {
+  ELEMENT_CATALOG,
+  createElementFromKind,
+  elementCatalogEntry,
+  elementSummary,
+  isImageType,
+  renderElementHtml,
+} from '../model/elements.js';
 import { firstLine } from '../model/proposals.js';
 import { commit } from '../store.js';
 import { render } from './render.js';
 import { headerLabel } from './grid.js';
-import { deleteItem } from './actions.js';
+import { deleteItem, setItemElement } from './actions.js';
+import {
+  isElementOriginAllowed,
+  pickImageFile,
+  wireElementConsentButtons,
+} from './elements.js';
+import { announce } from './status.js';
 import { openAgents } from './agents-panel.js';
 import { AGENTS } from '../ai/agents.js';
 import { plaintextOf, unlock, lockItem, encryptItems, removeEncryption } from './locks.js';
@@ -53,7 +67,138 @@ function updatePanelTitle(it) {
   if (!el) return;
   if (!it) el.textContent = 'Note Details';
   else if (it.enc) el.textContent = '🔒 Encrypted note';
+  else if (it.element) el.textContent = elementSummary(it.element);
   else el.textContent = firstLine(it.content) || 'Note Details';
+}
+
+function buildElementInspector(it) {
+  const el = it.element;
+  const entry = elementCatalogEntry(el.type);
+  const previewBox = h('div', {
+    class: 'el-preview-box',
+    html: renderElementHtml(el, { compact: false, remoteAllowed: isElementOriginAllowed }),
+  });
+  wireElementConsentButtons(previewBox, () => {
+    delete $('#editorBody').dataset.id;
+    render();
+  });
+
+  const typeSel = h(
+    'select',
+    {
+      'aria-label': 'Element type',
+      onchange: async (e) => {
+        const nextKind = e.target.value;
+        if (!nextKind) return;
+        if (nextKind === 'image') {
+          try {
+            const picked = await pickImageFile();
+            if (picked) setItemElement(it.id, picked);
+          } catch (err) {
+            announce(err.message || 'Could not load image.');
+          }
+          delete $('#editorBody').dataset.id;
+          renderEditor();
+          return;
+        }
+        const nextEl = createElementFromKind(nextKind, { title: el.title });
+        setItemElement(it.id, nextEl);
+        delete $('#editorBody').dataset.id;
+        renderEditor();
+      },
+    },
+    ...ELEMENT_CATALOG.map((k) =>
+      h(
+        'option',
+        { value: k.id, selected: entry?.id === k.id },
+        `${k.icon} ${k.label}`
+      )
+    )
+  );
+
+  const titleInput = h('input', {
+    type: 'text',
+    value: el.title || '',
+    placeholder: entry?.defaultTitle || 'Element title',
+    'aria-label': 'Element title',
+    oninput: (e) => {
+      const cur = state.doc.items.find((y) => y.id === it.id)?.element;
+      if (!cur) return;
+      setItemElement(it.id, { ...cur, title: e.target.value }, { coalesceKey: 'el-title:' + it.id });
+    },
+  });
+
+  const removeBtn = h(
+    'button',
+    {
+      type: 'button',
+      onclick: () => {
+        setItemElement(it.id, null);
+        delete $('#editorBody').dataset.id;
+        renderEditor();
+      },
+    },
+    'Remove element'
+  );
+
+  const rows = [
+    h('div', { class: 'el-inspector-row' }, h('label', {}, 'Element'), typeSel, removeBtn),
+    h('div', { class: 'el-inspector-row' }, h('label', {}, 'Title'), titleInput),
+  ];
+
+  if (isImageType(el.type)) {
+    const uploadBtn = h(
+      'button',
+      {
+        type: 'button',
+        onclick: async () => {
+          try {
+            const picked = await pickImageFile();
+            if (!picked) return;
+            setItemElement(it.id, { ...picked, title: el.title || picked.title });
+            delete $('#editorBody').dataset.id;
+            renderEditor();
+          } catch (err) {
+            announce(err.message || 'Could not load image.');
+          }
+        },
+      },
+      'Upload image…'
+    );
+    const urlInput = h('input', {
+      type: 'url',
+      value: el.encoding === 'uri' ? el.source : '',
+      placeholder: 'or paste https:// image URL…',
+      'aria-label': 'HTTPS image URL',
+      onchange: (e) => {
+        const u = e.target.value.trim();
+        if (!u) return;
+        const cur = state.doc.items.find((y) => y.id === it.id)?.element;
+        if (!cur) return;
+        setItemElement(it.id, { ...cur, encoding: 'uri', source: u });
+        delete $('#editorBody').dataset.id;
+        renderEditor();
+      },
+    });
+    rows.push(h('div', { class: 'el-inspector-row' }, uploadBtn, urlInput));
+  } else {
+    const srcTa = h('textarea', {
+      class: 'el-source-ta',
+      'aria-label': 'Element source',
+      placeholder: 'Enter element source…',
+    });
+    srcTa.value = el.source || '';
+    srcTa.addEventListener('input', () => {
+      const cur = state.doc.items.find((y) => y.id === it.id)?.element;
+      if (!cur) return;
+      const updated = { ...cur, source: srcTa.value };
+      setItemElement(it.id, updated, { coalesceKey: 'el-src:' + it.id });
+    });
+    rows.push(srcTa);
+  }
+
+  rows.push(previewBox);
+  return h('div', { class: 'el-inspector' }, ...rows);
 }
 
 export function renderEditor() {
@@ -70,6 +215,20 @@ export function renderEditor() {
     return pane.replaceChildren();
   }
   if (!it.enc && pane.dataset.id === it.id && pane.contains(document.activeElement)) {
+    if (document.activeElement.classList.contains('el-source-ta') && it.element) {
+      const box = pane.querySelector('.el-preview-box');
+      if (box) {
+        box.innerHTML = renderElementHtml(it.element, {
+          compact: false,
+          remoteAllowed: isElementOriginAllowed,
+        });
+        wireElementConsentButtons(box, () => {
+          delete pane.dataset.id;
+          render();
+        });
+      }
+      return;
+    }
     if (document.activeElement.tagName === 'TEXTAREA') {
       const prev = pane.querySelector('.preview');
       if (prev) prev.innerHTML = renderMarkdown(it.content);
@@ -117,15 +276,48 @@ export function renderEditor() {
       sideMode === 'wysiwyg' ? 'Source code' : '✦ WYSIWYG'
     );
 
+    const attachSel = !it.element
+      ? h(
+          'select',
+          {
+            class: 'editor-mode-toggle',
+            'aria-label': 'Attach external element',
+            onchange: async (e) => {
+              const kind = e.target.value;
+              e.target.value = '';
+              if (!kind) return;
+              if (kind === 'image') {
+                try {
+                  const picked = await pickImageFile();
+                  if (picked) setItemElement(it.id, picked);
+                } catch (err) {
+                  announce(err.message || 'Could not load image.');
+                }
+              } else {
+                setItemElement(it.id, createElementFromKind(kind));
+              }
+              delete pane.dataset.id;
+              renderEditor();
+            },
+          },
+          h('option', { value: '' }, '+ Attach element…'),
+          ...ELEMENT_CATALOG.map((k) => h('option', { value: k.id }, `${k.icon} ${k.label}`))
+        )
+      : null;
+
     const modeBar = h(
       'div',
       { class: 'editor-mode-bar' },
       h(
         'span',
         { class: 'cell-editor-badge' },
-        sideMode === 'wysiwyg' ? '✦ WYSIWYG' : 'Markdown source'
+        it.element
+          ? 'Caption / Notes'
+          : sideMode === 'wysiwyg'
+            ? '✦ WYSIWYG'
+            : 'Markdown source'
       ),
-      h('span', { class: 'editor-mode-tools' }, toggleBtn)
+      h('span', { class: 'editor-mode-tools' }, attachSel, toggleBtn)
     );
 
     let editorContent;
@@ -174,6 +366,7 @@ export function renderEditor() {
     }
 
     body = [
+      it.element ? buildElementInspector(it) : null,
       ...editorContent,
       h(
         'div',
