@@ -28,10 +28,10 @@ export const harness = createDemoHarness({
   brandLabel: "Rotor · Cube Notebook",
   repoRoot: REPO_ROOT,
   repoUrl: "https://github.com/SimiaCryptus/Rotor",
-  installCmd: "npm install && npm run build && open dist/rotor.html",
+  installCmd: "npm install && npm run build && npm run serve",
   tokensCssPath: TOKENS_CSS_PATH,
   startServer: async () => {
-    const rotorHtml = path.join(DIST_DIR, "rotor.html");
+    const rotorHtml = path.join(DIST_DIR, "index.html");
     if (!existsSync(rotorHtml)) {
       throw new Error(
         `Built Rotor bundle not found at ${rotorHtml}. Run "npm run build" in tools/Rotor first.`,
@@ -39,7 +39,7 @@ export const harness = createDemoHarness({
     }
     return startStaticServer({
       rootDir: DIST_DIR,
-      defaultFile: "rotor.html",
+      defaultFile: "index.html",
       mimeTypes: {
         ".webmanifest": "application/manifest+json; charset=utf-8",
       },

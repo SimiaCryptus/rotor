@@ -6,7 +6,6 @@ import { undo, redo, restoreSnapshot } from '../store.js';
 import { snapshot } from '../storage.js';
 import { setView, navGo } from '../nav.js';
 import { saveHTML, saveRotor } from '../io.js';
-import { isInstalled } from '../pwa.js';
 import { renderGrid } from './grid.js';
 import { announce, status } from './status.js';
 import {
@@ -33,6 +32,7 @@ import {
   saveToDrive,
   createInDrive,
   signOutDrive,
+  saveAny,
 } from '../drive/index.js';
 import { openDetails } from './editor.js';
 import { transpose, renameView, deleteActiveView, addDimPrompt, importPrompt } from './toolbar.js';
@@ -41,7 +41,7 @@ import { THEME_OPTIONS, findThemeOption, setTheme } from '../theme.js';
 const driveCmd = (fn) =>
   driveAvailable()
     ? fn()
-    : announce('Google Drive is available in the Drive build (dist/drive) served over HTTPS.');
+    : announce('Google Drive is only available when Rotor is served over HTTPS or localhost.');
 const unq = (s) => (s || '').trim().replace(/^"|"$/g, '');
 
 const findDim = (s) => {
@@ -163,7 +163,7 @@ const COMMANDS = [
   ['forward', 'Next view state (Alt+→)', () => navGo(1)],
   ['undo', 'Undo', () => undo()],
   ['redo', 'Redo', () => redo()],
-  ['save', 'Save notebook', () => (isInstalled() ? saveRotor() : saveHTML())],
+  ['save', 'Save notebook', () => saveAny()],
   ['save rotor', 'Save as .rotor notebook', () => saveRotor()],
   ['save html', 'Save as self-contained HTML', () => saveHTML()],
   ['drive open', 'Open a notebook from Google Drive', () => driveCmd(openFromDrive)],

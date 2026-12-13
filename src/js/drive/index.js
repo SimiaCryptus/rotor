@@ -35,6 +35,7 @@ function setStatus(s, err = '') {
 // ---- banner (Drive needs a click before the Google popup may open) ----
 function banner(msg, label, action) {
   const b = $('#driveBanner');
+  if (!b) return;
   if (!msg) return void (b.hidden = true);
   $('#driveMsg').textContent = msg;
   const btn = $('#driveConnect');
@@ -42,6 +43,11 @@ function banner(msg, label, action) {
   if (action) {
     btn.textContent = label;
     btn.onclick = action;
+  }
+  const dismiss = $('#driveDismiss');
+  if (dismiss) {
+    dismiss.hidden = !action;
+    dismiss.onclick = () => (b.hidden = true);
   }
   b.hidden = false;
   if (action) btn.focus();
@@ -89,6 +95,14 @@ function attach(meta, html, at) {
 function detach() {
   clearTimeout(timer);
   state.drive = null;
+  if (typeof location !== 'undefined' && typeof history !== 'undefined') {
+    const params = new URLSearchParams(location.search);
+    if (params.has('state')) {
+      params.delete('state');
+      const qs = params.toString();
+      history.replaceState(null, '', location.pathname + (qs ? '?' + qs : '') + location.hash);
+    }
+  }
   status();
 }
 
@@ -98,7 +112,7 @@ function schedule() {
 }
 
 // ---- reading ----
-function parseDoc(text) {
+export function parseDoc(text) {
   const t = (text || '').trim();
   if (!t) return { doc: emptyDoc(), html: false, fresh: true }; // empty file created elsewhere
   try {
@@ -179,8 +193,10 @@ export async function createInDrive(folderId, { fresh = false } = {}) {
   const at = seq;
   banner('Creating the notebook in Google Drive…');
   try {
+    const base = (state.doc.title || '').trim() || 'Untitled notebook';
+    const name = base.toLowerCase().endsWith(EXT) ? base : base + EXT;
     const meta = await createFile({
-      name: (state.doc.title || 'Untitled notebook') + EXT,
+      name,
       parents: folderId ? [folderId] : undefined,
       mimeType: MIME,
       text: JSON.stringify(state.doc),
@@ -221,10 +237,16 @@ export async function saveToDrive({ manual = false } = {}) {
 }
 
 async function doSave(D, manual) {
-  const at = seq;
   setStatus('saving');
   try {
     const meta = await getMeta(D.fileId);
+    if (state.drive !== D) return;
+    if (meta.capabilities?.canEdit === false) {
+      D.canEdit = false;
+      setStatus('readonly');
+      if (manual) announce(`“${meta.name}” is now read-only in Google Drive.`);
+      return;
+    }
     if (D.rev && meta.headRevisionId && meta.headRevisionId !== D.rev) {
       if (
         !confirm(
@@ -236,6 +258,7 @@ async function doSave(D, manual) {
         return openFile(D.fileId, { discardLocal: true });
       }
     }
+    const at = seq;
     const text = D.html ? buildHTML(state.doc) : JSON.stringify(state.doc);
     const res = await updateFile(D.fileId, text, D.html ? 'text/html' : MIME);
     if (state.drive !== D) return;
@@ -260,17 +283,21 @@ export function saveAny() {
 }
 
 export function signOutDrive() {
+  clearTimeout(timer);
   signOut();
   if (state.drive) setStatus('signin');
   announce('Signed out of Google Drive.');
 }
 
 // ---- Drive "Open with" / "New" ----
-function parseState() {
-  const raw = new URLSearchParams(location.search).get('state');
+export function parseState(search = location.search) {
+  const raw = new URLSearchParams(search).get('state');
   if (!raw) return null;
   try {
-    return JSON.parse(raw);
+    const st = JSON.parse(raw);
+    if (!st || typeof st !== 'object') return null;
+    if (st.action === 'create' || st.ids?.[0] || st.exportIds?.[0]) return st;
+    return null;
   } catch {
     return null;
   }

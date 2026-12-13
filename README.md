@@ -4,7 +4,7 @@
 [![License: Apache-2.0](https://img.shields.io/badge/License-Apache--2.0-blue.svg)](./LICENSE)
 [![Live App](https://img.shields.io/badge/App-rotor.cognotik.com-6a5cff)](https://rotor.cognotik.com/)
 
-A local-first, multi-dimensional pivot-table notebook compiled to a single self-contained HTML file (`dist/rotor.html`) and an optional Google Drive PWA build (`dist/drive/index.html`). Notes live as coordinates in a `rotor/1` JSON cube; every view is a writable projection.
+A local-first, multi-dimensional pivot-table notebook compiled to a self-contained HTML PWA (`dist/index.html`) with optional Google Drive integration. Notes live as coordinates in a `rotor/1` JSON cube; every view is a writable projection.
 
 ## Architecture
 
@@ -19,17 +19,17 @@ Requires **Node.js >= 22**.
 
 ```bash
 npm install
-npm run build        # Build dist/rotor.html and dist/drive/index.html (+ PWA assets)
+npm run build        # Build dist/index.html (+ PWA assets, icons, legal pages)
 npm run dev          # Watch mode (unminified)
 npm test             # Run zero-dependency Node unit tests (node --test)
 npm run check        # Run full fail-at-end quality gate (scripts/check.mjs)
 ```
 
-Optional Google Drive build environment variables (see [docs/drive.md](docs/drive.md)):
+Public Google Drive defaults for `rotor.cognotik.com` are committed in [`.env.defaults`](.env.defaults) and loaded automatically by `npm run build`. Override them with a local `.env` file or environment variables (see [docs/drive.md](docs/drive.md)):
 
 ```bash
-GOOGLE_CLIENT_ID=... GOOGLE_API_KEY=... GOOGLE_APP_ID=... npm run build
-npm run serve:drive  # Serve dist/drive on http://localhost:8080
+npm run build        # Uses .env.defaults (overridable via .env or env vars)
+npm run serve        # Serve dist/ on http://localhost:8080
 ```
 
 ## Documentation

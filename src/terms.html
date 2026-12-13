@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#6a5cff" />
+    <title>Terms of Service — Rotor</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="icon" type="image/png" sizes="32x32" href="./favicon-32.png" />
+    <style>
+      :root {
+        color-scheme: light dark;
+        --bg: #f4f5fb;
+        --fg: #141726;
+        --muted: #545b75;
+        --card: #ffffff;
+        --line: #dde1f0;
+        --acc: #6a5cff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #06070e;
+          --fg: #eef0fa;
+          --muted: #9aa2c2;
+          --card: #0e1222;
+          --line: #232a45;
+          --acc: #8f83ff;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      body {
+        margin: 0;
+        font: 16px/1.65 system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+        background: var(--bg);
+        color: var(--fg);
+      }
+      main {
+        max-width: 760px;
+        margin: 0 auto;
+        padding: 40px 20px 64px;
+      }
+      header {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        margin-bottom: 24px;
+      }
+      header img {
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+      }
+      header a {
+        color: var(--fg);
+        text-decoration: none;
+        font-weight: 700;
+        font-size: 18px;
+      }
+      article {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 14px;
+        padding: 28px 32px;
+      }
+      h1 {
+        margin: 0 0 6px;
+        font-size: 28px;
+        line-height: 1.2;
+      }
+      .meta {
+        color: var(--muted);
+        font-size: 14px;
+        margin: 0 0 24px;
+      }
+      h2 {
+        margin: 28px 0 10px;
+        font-size: 18px;
+      }
+      p,
+      li {
+        margin: 0 0 12px;
+      }
+      ul {
+        padding-left: 20px;
+      }
+      a {
+        color: var(--acc);
+      }
+      footer {
+        margin-top: 24px;
+        font-size: 14px;
+        color: var(--muted);
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <header>
+        <img src="./favicon.svg" alt="Rotor logo" />
+        <a href="./">Rotor</a>
+      </header>
+      <article>
+        <h1>Terms of Service</h1>
+        <p class="meta">Effective date: December 13, 2026</p>
+
+        <p>
+          Rotor is a free, open-source, static client-side web application. By using the hosted copy
+          of Rotor, you agree to these simple terms.
+        </p>
+
+        <h2>1. Open-Source License</h2>
+        <p>
+          Rotor is licensed under the
+          <a href="https://www.apache.org/licenses/LICENSE-2.0" rel="noopener noreferrer"
+            >Apache License, Version 2.0</a
+          >. You may use, copy, modify, self-host, and distribute the software in accordance with
+          that license. Source code is available at
+          <a href="https://github.com/SimiaCryptus/Rotor" rel="noopener noreferrer"
+            >github.com/SimiaCryptus/Rotor</a
+          >.
+        </p>
+
+        <h2>2. Your Content &amp; Responsibilities</h2>
+        <ul>
+          <li>
+            <strong>Ownership:</strong> You retain full ownership of all notes and files you create
+            or edit with Rotor. We do not host, view, or claim any rights over your content.
+          </li>
+          <li>
+            <strong>Backups &amp; passwords:</strong> Because Rotor runs entirely in your browser,
+            you are responsible for saving and backing up your files and remembering any encryption
+            passwords. Forgotten encryption passwords cannot be recovered by us.
+          </li>
+          <li>
+            <strong>Third-party services:</strong> Optional integrations (such as Google Drive or
+            Cognotik AI agents) are governed by those providers' respective terms and privacy
+            policies.
+          </li>
+        </ul>
+
+        <h2>3. Availability</h2>
+        <p>
+          The hosted static site is provided as a convenience with no uptime or availability
+          guarantee and may be updated or discontinued at any time. Because Rotor compiles to a
+          self-contained HTML file, you can save a local copy or self-host it at any time.
+        </p>
+
+        <h2>4. Disclaimer of Warranty &amp; Limitation of Liability</h2>
+        <p>
+          Unless required by applicable law or agreed to in writing, Rotor is provided on an
+          <strong>"AS IS" BASIS, WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND</strong>, either
+          express or implied, including, without limitation, any warranties or conditions of title,
+          non-infringement, merchantability, or fitness for a particular purpose.
+        </p>
+        <p>
+          In no event and under no legal theory shall the authors or contributors be liable for any
+          direct, indirect, special, incidental, or consequential damages (including loss of data)
+          arising out of the use or inability to use Rotor.
+        </p>
+
+        <h2>5. Privacy</h2>
+        <p>
+          Please review our <a href="./privacy.html">Privacy Policy</a> (short version: static site,
+          we don't collect or want your data).
+        </p>
+      </article>
+      <footer>
+        <a href="./">Back to Rotor</a>
+        <a href="./privacy.html">Privacy Policy</a>
+        <a href="https://github.com/SimiaCryptus/Rotor" rel="noopener noreferrer">Source Code</a>
+      </footer>
+    </main>
+  </body>
+</html>

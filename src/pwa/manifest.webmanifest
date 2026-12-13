@@ -2,8 +2,8 @@
   "name": "Rotor",
   "short_name": "Rotor",
   "description": "A rotatable notebook where notes live in a multidimensional cube",
-   "id": "./rotor.html",
-   "start_url": "./rotor.html",
+  "id": "./index.html",
+  "start_url": "./index.html",
    "scope": "./",
   "display": "standalone",
   "background_color": "#06070e",
@@ -34,7 +34,7 @@
   ],
   "file_handlers": [
     {
-       "action": "./rotor.html",
+      "action": "./index.html",
       "name": "Rotor notebook",
       "accept": {
         "application/vnd.rotor+json": [".rotor"]

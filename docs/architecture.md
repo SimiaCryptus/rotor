@@ -63,22 +63,15 @@ Rotations (`setView`, `switchView`) take the same route minus the undo stack: th
 
 ## Build
 
-`build.mjs` bundles `src/js/main.js` as an IIFE for each target, bundles the CSS, then fills the template slots:
+`build.mjs` bundles `src/js/main.js` as an IIFE, bundles the CSS, then fills the template slots to emit `dist/index.html`:
 
 | Slot             | Replaced with                           |
 | ---------------- | --------------------------------------- |
-| `@rotor:csp`     | The target's Content Security Policy    |
+| `@rotor:csp`     | The Content Security Policy             |
 | `/*@rotor:css*/` | Bundled CSS                             |
 | `/*@rotor:js*/`  | Bundled JavaScript (`</script` escaped) |
 
-Targets:
-
-| Target     | Output                  | Notes                                                        |
-| ---------- | ----------------------- | ------------------------------------------------------------ |
-| standalone | `dist/rotor.html`       | `__DRIVE__ = false`; no Google code paths active             |
-| drive      | `dist/drive/index.html` | `__DRIVE__ = true`; Google IDs injected from the environment |
-
-Build-time `define`s: `__DRIVE__`, `__GOOGLE_CLIENT_ID__`, `__GOOGLE_API_KEY__`, `__GOOGLE_APP_ID__`.
+Build-time `define`s (loaded from `.env.defaults`, `.env`, and `process.env`): `__APP_VERSION__`, `__GOOGLE_CLIENT_ID__`, `__GOOGLE_API_KEY__`, `__GOOGLE_APP_ID__`.
 
 The assembler enforces constraints Save-as-HTML depends on:
 
@@ -89,13 +82,13 @@ The assembler enforces constraints Save-as-HTML depends on:
 
 Function replacers are used so that `$1`-like sequences in the bundle are not expanded.
 
-The build also emits the PWA files for both site folders (see [pwa.md](pwa.md)). Commands: `npm run build`, `npm run build:debug`, `npm run dev` (watch mode), `npm run serve:drive`.
+The build also emits the PWA files, icons, and legal pages into `dist/` (see [pwa.md](pwa.md)). Commands: `npm run build`, `npm run build:debug`, `npm run dev` (watch mode), `npm run serve`.
 
 External runtime dependencies:
 
-- `cognotik-example/cognotik-client.mjs`: bundled in at build time;
+- `src/cognotik-client.mjs`: bundled in at build time;
 - Milkdown (Crepe): loaded from CDNs at runtime, optional;
-- Google scripts (Drive build only): loaded on demand after boot.
+- Google scripts: loaded on demand after boot when served over HTTPS / localhost.
 
 Scripts appended after boot are not part of the captured page source, so they never leak into saved HTML copies.
 

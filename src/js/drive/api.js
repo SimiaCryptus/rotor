@@ -42,7 +42,10 @@ export const download = (id) =>
   call(`${API}/${fid(id)}?alt=media&supportsAllDrives=true`).then((r) => r.text());
 
 function multipart(meta, text, type) {
-  const b = 'rotor-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+  let b;
+  do {
+    b = 'rotor-' + Math.random().toString(36).slice(2) + Date.now().toString(36);
+  } while (text.includes(b));
   const body = [
     `--${b}`,
     'Content-Type: application/json; charset=UTF-8',

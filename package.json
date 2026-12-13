@@ -10,7 +10,7 @@
     "dev": "node build.mjs --watch",
     "test": "node --test test/*.test.mjs",
     "check": "node scripts/check.mjs",
-    "serve:drive": "npx --yes http-server dist/drive -p 8080 -c-1",
+    "serve": "npx --yes http-server dist -p 8080 -c-1",
     "theme:solve": "node .themecad/themecad.mjs solve theme.themecad.js --strict --json"
   },
   "dependencies": {

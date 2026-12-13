@@ -19,3 +19,13 @@
 .drive-banner > span {
   flex: 1;
 }
+
+.drive-dismiss {
+  padding: 2px 8px;
+  font-size: 16px;
+  line-height: 1;
+  background: transparent;
+  border: 0;
+  color: inherit;
+  cursor: pointer;
+}

@@ -1,22 +1,24 @@
 #!/usr/bin/env bash
-# Build Rotor (themes + standalone & Google Drive bundles) and deploy to S3 + CloudFront.
+# Build Rotor (themes + web app bundle) and deploy to S3 + CloudFront.
 #
-# Overridable via environment (or .env):
+# Overridable via environment (or .env; public Drive defaults live in .env.defaults):
 #   BUCKET            (default: rotor.cognotik.com)
 #   DISTRIBUTION_ID   (default: E1YYW2PT14G4PS)
-#   GOOGLE_CLIENT_ID  (optional: enables Google Drive sign-in in dist/drive/)
-#   GOOGLE_API_KEY    (optional: enables Google Picker in dist/drive/)
-#   GOOGLE_APP_ID     (optional: enables Google Picker in dist/drive/)
+#   GOOGLE_CLIENT_ID  (default from .env.defaults: enables Google Drive sign-in)
+#   GOOGLE_API_KEY    (default from .env.defaults: enables Google Picker)
+#   GOOGLE_APP_ID     (default from .env.defaults: enables Google Picker)
 set -euo pipefail
 
 cd "$(dirname "${BASH_SOURCE[0]}")"
 
-if [[ -f .env ]]; then
-  set -a
-  # shellcheck disable=SC1091
-  source .env
-  set +a
-fi
+for env_file in .env.defaults .env; do
+  if [[ -f "$env_file" ]]; then
+    set -a
+    # shellcheck disable=SC1090
+    source "$env_file"
+    set +a
+  fi
+done
 
 BUCKET="${BUCKET:-rotor.cognotik.com}"
 DISTRIBUTION_ID="${DISTRIBUTION_ID:-E1YYW2PT14G4PS}"
@@ -44,17 +46,16 @@ build() {
   log "Solving ThemeCAD color themes"
   npm run theme:solve >/dev/null || die "ThemeCAD solve failed"
 
-  log "Building Rotor (standalone + Drive)"
+  log "Building Rotor"
   npm run build || die "Build failed"
 
-  [[ -f dist/rotor.html ]] || die "Build did not produce dist/rotor.html"
-  [[ -f dist/drive/index.html ]] || die "Build did not produce dist/drive/index.html"
+  [[ -f dist/index.html ]] || die "Build did not produce dist/index.html"
 }
 
 deploy() {
   log "Uploading dist/ -> s3://$BUCKET/"
 
-  # 1. Static icons (both root and drive/)
+  # 1. Static icons
   aws s3 sync dist/ "s3://$BUCKET/" \
     --exclude "*.html" \
     --exclude "sw.js" \
@@ -73,12 +74,6 @@ deploy() {
     --cache-control "no-cache" \
     || die "Failed to upload HTML/PWA files"
 
-  # 3. Serve the standalone build at the bucket root (index.html) as well as rotor.html.
-  aws s3 cp dist/rotor.html "s3://$BUCKET/index.html" \
-    --content-type "text/html; charset=utf-8" \
-    --cache-control "no-cache" \
-    || die "Failed to upload index.html"
-
   log "Invalidating CloudFront distribution $DISTRIBUTION_ID"
   aws cloudfront create-invalidation \
     --distribution-id "$DISTRIBUTION_ID" \
@@ -93,8 +88,6 @@ main() {
   build
   deploy
   log "Deployed to https://$BUCKET/"
-  echo "  standalone: https://$BUCKET/"
-  echo "  drive:      https://$BUCKET/drive/"
 }
 
 main

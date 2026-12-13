@@ -1,8 +1,13 @@
-// Compiles src/ into self-contained HTML files:
-//   dist/rotor.html        — standalone single-file utility (no Google code paths active)
-//   dist/drive/index.html  — Google Drive app (Open with / New / Picker / autosave to Drive)
+// Compiles src/ into a self-contained HTML app + PWA assets under dist/:
+//   dist/index.html  — Rotor app (Drive activates automatically over HTTPS / localhost;
+//                      inert under file:// for downloaded .rotor.html copies)
 //
-// Drive build configuration comes from the environment:
+// Drive build configuration comes from (highest to lowest priority):
+//   1. process.env (CLI / CI environment variables)
+//   2. .env (optional gitignored local override)
+//   3. .env.defaults (committed public defaults for rotor.cognotik.com)
+//
+// Variables:
 //   GOOGLE_CLIENT_ID  OAuth 2.0 Web client ID (required to sign in)
 //   GOOGLE_API_KEY    API key, used by the Google Picker ("Open from Drive")
 //   GOOGLE_APP_ID     Cloud project *number*, used by the Picker to grant drive.file access
@@ -17,9 +22,36 @@ const r = p => path.join(root, p);
 const argv = new Set(process.argv.slice(2));
 const WATCH = argv.has("--watch");
 const MINIFY = !argv.has("--no-minify") && !WATCH;
-const env = process.env;
+
+async function loadEnvFile(filePath) {
+    try {
+        const text = await readFile(filePath, "utf8");
+        const parsed = {};
+        for (const rawLine of text.split(/\r?\n/)) {
+            const line = rawLine.trim();
+            if (!line || line.startsWith("#")) continue;
+            const eq = line.indexOf("=");
+            if (eq <= 0) continue;
+            const key = line.slice(0, eq).trim();
+            let val = line.slice(eq + 1).trim();
+            if ((val.startsWith('"') && val.endsWith('"')) || (val.startsWith("'") && val.endsWith("'")))
+                val = val.slice(1, -1);
+            parsed[key] = val;
+        }
+        return parsed;
+    } catch {
+        return {};
+    }
+}
+
+const env = {
+    ...(await loadEnvFile(r(".env.defaults"))),
+    ...(await loadEnvFile(r(".env"))),
+    ...process.env,
+};
 
 const TEMPLATE = r("src/index.html");
+const OUT_HTML = r("dist/index.html");
 const CSS_SLOT = "/*@rotor:css*/";
 const JS_SLOT = "/*@rotor:js*/";
 const CSP_SLOT = "@rotor:csp";
@@ -29,25 +61,13 @@ const DATA_TAG = '<script type="application/json" id="rotor-data"></script>';
 const AI_HOSTS = "https://cognotik.com https://*.cognotik.com http://localhost:* http://127.0.0.1:*";
 const MILKDOWN_HOSTS = "https://esm.sh https://cdn.jsdelivr.net https://unpkg.com";
 
-const CSP_STANDALONE = [
+// Content Security Policy: Milkdown CDNs + optional Cognotik agents + Google Identity Services / Picker / Drive v3.
+const CSP = [
     "default-src 'none'",
-     `script-src 'unsafe-inline' 'unsafe-eval' 'self' ${MILKDOWN_HOSTS}`,
-    `style-src 'unsafe-inline' ${MILKDOWN_HOSTS}`,
-    "img-src data: blob: 'self'",
-    `connect-src 'self' ${MILKDOWN_HOSTS} ${AI_HOSTS}`,
-    "worker-src 'self'",
-    "manifest-src 'self'",
-    "form-action 'none'",
-    "base-uri 'none'",
-].join("; ") + ";";
-
-// Google Identity Services (token popup) + Google Picker + Drive REST API, nothing else.
-const CSP_DRIVE = [
-    "default-src 'none'",
-     `script-src 'unsafe-inline' 'unsafe-eval' 'self' ${MILKDOWN_HOSTS} https://accounts.google.com/gsi/client https://apis.google.com https://www.gstatic.com`,
+    `script-src 'unsafe-inline' 'unsafe-eval' 'self' ${MILKDOWN_HOSTS} https://accounts.google.com/gsi/client https://apis.google.com https://www.gstatic.com`,
     `style-src 'unsafe-inline' ${MILKDOWN_HOSTS} https://accounts.google.com/gsi/style`,
     "img-src data: blob: 'self' https://*.googleusercontent.com https://*.gstatic.com",
-    `connect-src 'self' ${MILKDOWN_HOSTS} https://www.googleapis.com https://content.googleapis.com https://accounts.google.com/gsi/ ${AI_HOSTS}`,
+    `connect-src 'self' ${MILKDOWN_HOSTS} https://www.googleapis.com https://content.googleapis.com https://oauth2.googleapis.com https://accounts.google.com/gsi/ ${AI_HOSTS}`,
     "worker-src 'self'",
     "manifest-src 'self'",
     "frame-src https://accounts.google.com/gsi/ https://docs.google.com https://drive.google.com https://content.googleapis.com",
@@ -58,32 +78,14 @@ const CSP_DRIVE = [
 const pkg = JSON.parse(await readFile(r("package.json"), "utf8"));
 const str = v => JSON.stringify(v || "");
 
-const TARGETS = {
-    standalone: {
-        out: r("dist/rotor.html"),
-        csp: CSP_STANDALONE,
-        define: {
-            __APP_VERSION__: str(pkg.version || "1.0.0"),
-            __DRIVE__: "false",
-            __GOOGLE_CLIENT_ID__: '""',
-            __GOOGLE_API_KEY__: '""',
-            __GOOGLE_APP_ID__: '""',
-        },
-    },
-    drive: {
-        out: r("dist/drive/index.html"),
-        csp: CSP_DRIVE,
-        define: {
-            __APP_VERSION__: str(pkg.version || "1.0.0"),
-            __DRIVE__: "true",
-            __GOOGLE_CLIENT_ID__: str(env.GOOGLE_CLIENT_ID),
-            __GOOGLE_API_KEY__: str(env.GOOGLE_API_KEY),
-            __GOOGLE_APP_ID__: str(env.GOOGLE_APP_ID),
-        },
-    },
+const DEFINE = {
+    __APP_VERSION__: str(pkg.version || "1.0.0"),
+    __GOOGLE_CLIENT_ID__: str(env.GOOGLE_CLIENT_ID),
+    __GOOGLE_API_KEY__: str(env.GOOGLE_API_KEY),
+    __GOOGLE_APP_ID__: str(env.GOOGLE_APP_ID),
 };
 
-if (!env.GOOGLE_CLIENT_ID) console.warn("⚠ GOOGLE_CLIENT_ID is not set: the Drive build will load but cannot sign in.");
+if (!env.GOOGLE_CLIENT_ID) console.warn("⚠ GOOGLE_CLIENT_ID is not set: Google Drive sign-in will not work.");
 if (!env.GOOGLE_API_KEY || !env.GOOGLE_APP_ID) console.warn("⚠ GOOGLE_API_KEY / GOOGLE_APP_ID not set: \"Open from Drive\" (Picker) is disabled; Drive's \"Open with\" still works.");
 
 function assemble(tpl, css, js, csp) {
@@ -103,64 +105,54 @@ function assemble(tpl, css, js, csp) {
         .replace(JS_SLOT, () => safeJs.trim());
 }
 
-const out = {css: null, js: {}};
+const out = {css: null, js: null};
 let tpl = await readFile(TEMPLATE, "utf8");
 
-async function emit(name) {
-    const t = TARGETS[name];
-    if (out.css == null || out.js[name] == null) return;
+async function emit() {
+    if (out.css == null || out.js == null) return;
     try {
-        const html = assemble(tpl, out.css, out.js[name], t.csp);
-        await mkdir(path.dirname(t.out), {recursive: true});
-        await writeFile(t.out, html);
-        console.log(`✓ ${path.relative(root, t.out)}  ${(Buffer.byteLength(html) / 1024).toFixed(1)} kB${MINIFY ? " (minified)" : ""}`);
+        const html = assemble(tpl, out.css, out.js, CSP);
+        await mkdir(path.dirname(OUT_HTML), {recursive: true});
+        await writeFile(OUT_HTML, html);
+        console.log(`✓ ${path.relative(root, OUT_HTML)}  ${(Buffer.byteLength(html) / 1024).toFixed(1)} kB${MINIFY ? " (minified)" : ""}`);
     } catch (e) {
-        console.error(`✗ ${name}: ${e.message}`);
+        console.error(`✗ build: ${e.message}`);
         if (!WATCH) process.exitCode = 1;
     }
 }
 
-const emitAll = () => Promise.all(Object.keys(TARGETS).map(emit));
-// ---- Static-site assets (SVG/PNG icons, manifest, service worker), emitted next to each target ----
-// dist/         → rotor.html (+ PWA assets)
-// dist/drive/   → index.html (+ PWA assets): upload this folder as-is to the Drive "Open URL"
-const SITES = [["dist", "rotor.html"], ["dist/drive", "index.html"]];
+// ---- Static-site assets (SVG/PNG icons, manifest, service worker, legal pages) ----
 const STATIC_ICONS = [
     "favicon.svg",
+    "icon-16.png",
     "favicon-32.png",
+    "icon-64.png",
+    "icon-128.png",
     "apple-touch-icon.png",
     "icon-192.png",
     "icon-512.png",
     "maskable-512.png",
 ];
-async function emitSiteAssets(dir, entry) {
-     const d = r(dir);
-     await mkdir(d, {recursive: true});
-     const sub = s => s.replaceAll("./rotor.html", "./" + entry);
-     const manifest = sub(await readFile(r("src/pwa/manifest.webmanifest"), "utf8"));
-     const sw = sub(await readFile(r("src/pwa/sw.js"), "utf8"));
-     await Promise.all([
-         writeFile(path.join(d, "manifest.webmanifest"), manifest),
-         writeFile(path.join(d, "sw.js"), sw),
-         ...STATIC_ICONS.map(file => copyFile(r(`src/pwa/${file}`), path.join(d, file))),
-     ]);
+const LEGAL_PAGES = ["privacy.html", "terms.html"];
+
+async function emitSiteAssets() {
+    const d = r("dist");
+    await mkdir(d, {recursive: true});
+    await Promise.all([
+        copyFile(r("src/pwa/manifest.webmanifest"), path.join(d, "manifest.webmanifest")),
+        copyFile(r("src/pwa/sw.js"), path.join(d, "sw.js")),
+        ...STATIC_ICONS.map(file => copyFile(r(`src/pwa/${file}`), path.join(d, file))),
+        ...LEGAL_PAGES.map(file => copyFile(r(`src/${file}`), path.join(d, file))),
+    ]);
 }
-const emitPwaAssets = () => Promise.all(SITES.map(([dir, entry]) => emitSiteAssets(dir, entry)));
 
-
-const collect = (kind, name) => ({
-    name: `rotor-collect-${kind}-${name || "all"}`,
+const collect = kind => ({
+    name: `rotor-collect-${kind}`,
     setup(b) {
         b.onEnd(async res => {
             if (res.errors.length || !res.outputFiles?.length) return;
-            const text = res.outputFiles[0].text;
-            if (kind === "css") {
-                out.css = text;
-                await emitAll();
-            } else {
-                out.js[name] = text;
-                await emit(name);
-            }
+            out[kind] = res.outputFiles[0].text;
+            await emit();
         });
     }
 });
@@ -175,16 +167,16 @@ const shared = {
     external: ["https://*", "http://*"],
 };
 
-const jsOpts = name => ({
+const jsOpts = {
     ...shared,
     entryPoints: [r("src/js/main.js")],
-    outfile: r(`dist/${name}.js`),
+    outfile: r("dist/rotor.js"),
     format: "iife",
     target: "es2022",
     banner: {js: '"use strict";'},
-    define: TARGETS[name].define,
-    plugins: [collect("js", name)],
-});
+    define: DEFINE,
+    plugins: [collect("js")],
+};
 
 const cssOpts = {
     ...shared,
@@ -193,17 +185,17 @@ const cssOpts = {
     plugins: [collect("css")],
 };
 
-const allOpts = [...Object.keys(TARGETS).map(jsOpts), cssOpts];
+const allOpts = [jsOpts, cssOpts];
 
 if (WATCH) {
     const ctxs = await Promise.all(allOpts.map(o => esbuild.context(o)));
     await Promise.all(ctxs.map(c => c.watch()));
-    await emitPwaAssets();
+    await emitSiteAssets();
     fsWatch(TEMPLATE, async () => {
         try {
             tpl = await readFile(TEMPLATE, "utf8");
-            await emitAll();
-            await emitPwaAssets();
+            await emit();
+            await emitSiteAssets();
         } catch (e) {
             console.error("✗ " + e.message);
         }
@@ -212,7 +204,7 @@ if (WATCH) {
 } else {
     try {
         await Promise.all(allOpts.map(o => esbuild.build(o)));
-        await emitPwaAssets();
+        await emitSiteAssets();
     } catch {
         process.exitCode = 1;
     }

@@ -43,23 +43,22 @@ export async function connect(hint) {
     throw new Error('This build has no Google client ID (rebuild with GOOGLE_CLIENT_ID).');
   await loadGis();
   if (pending) return pending;
-  const oauth = window.google.accounts.oauth2;
+  const oauth = window.google?.accounts?.oauth2;
+  if (!oauth) throw new Error('Google Identity Services did not initialize.');
   pending = new Promise((resolve, reject) => {
     const client = oauth.initTokenClient({
       client_id: CLIENT_ID,
       scope: SCOPES,
       ...(hint ? { login_hint: hint } : {}),
       callback: (res) => {
-        pending = null;
         if (res.error) return reject(new Error('Google sign-in: ' + res.error));
-        if (!oauth.hasGrantedAllScopes(res, SCOPES))
+        if (!res.access_token || !oauth.hasGrantedAllScopes(res, SCOPES))
           return reject(new Error('Google Drive access was not granted.'));
         token = res.access_token;
         expiry = Date.now() + (+res.expires_in || 3600) * 1000;
         resolve(token);
       },
       error_callback: (e) => {
-        pending = null;
         reject(
           new Error(
             e?.type === 'popup_closed'
@@ -72,6 +71,8 @@ export async function connect(hint) {
       },
     });
     client.requestAccessToken();
+  }).finally(() => {
+    pending = null;
   });
   return pending;
 }

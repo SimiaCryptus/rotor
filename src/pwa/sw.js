@@ -1,6 +1,6 @@
 const CACHE_NAME = 'rotor-pwa-v1';
 const ASSETS = [
-  './rotor.html',
+  './index.html',
   './manifest.webmanifest',
   './favicon.svg',
   './favicon-32.png',
@@ -70,7 +70,7 @@ self.addEventListener('fetch', (event) => {
           .catch(() => {
             if (event.request.mode === 'navigate') {
               // Drive opens the editor as "<Open URL>?state=…": serve the app shell whatever the query.
-              return caches.match('./rotor.html', { ignoreSearch: true });
+              return caches.match('./index.html', { ignoreSearch: true });
             }
             return cached;
           });
