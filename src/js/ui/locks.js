@@ -1,5 +1,6 @@
 // Encrypted notes: password dialog, in-memory password cache, unlock / encrypt flows.
 // Nothing here is ever persisted: passwords, derived keys and plaintext live only in these variables.
+import { defineHonestPasswordInput } from '../../../../password-entropy/src/embed/index.ts';
 import { h, now } from '../util.js';
 import { state } from '../state.js';
 import { commit } from '../store.js';
@@ -80,32 +81,6 @@ export function exportRecoveryScript(items) {
   );
 }
 
-function calcEntropy(p) {
-  if (!p) return { bits: 0, pool: 0, label: 'None', color: 'var(--mut)' };
-  let pool = 0;
-  if (/[a-z]/.test(p)) pool += 26;
-  if (/[A-Z]/.test(p)) pool += 26;
-  if (/[0-9]/.test(p)) pool += 10;
-  if (/[^a-zA-Z0-9]/.test(p)) pool += 33;
-  const bits = pool > 0 ? Math.round(p.length * Math.log2(pool)) : 0;
-  let label = 'Very weak',
-    color = 'var(--danger)';
-  if (bits >= 80) {
-    label = 'Very strong';
-    color = 'var(--color-accent-mint)';
-  } else if (bits >= 60) {
-    label = 'Strong';
-    color = 'var(--acc2)';
-  } else if (bits >= 36) {
-    label = 'Fair';
-    color = 'var(--acc)';
-  } else if (bits >= 28) {
-    label = 'Weak';
-    color = 'var(--color-accent-gold)';
-  }
-  return { bits, pool, label, color };
-}
-
 const passwords = []; // [{pw, keys: Map("salt:iter" → Promise<CryptoKey>)}], in insertion order
 const plain = new Map(); // itemId → {ct, text}: decrypted text for this session
 
@@ -163,7 +138,18 @@ export function askPassword({
 }) {
   return new Promise((resolve) => {
     const prev = document.activeElement;
-    const pw = h('input', { type: 'password', autocomplete: 'off', 'aria-label': 'Password' });
+    let hpiEl = null;
+    if (twice) {
+      defineHonestPasswordInput();
+      hpiEl = h('honest-password-input', {
+        label: 'Password',
+        placeholder: 'Enter a strong password…',
+        'min-bits': '50',
+      });
+    }
+    const pw = twice
+      ? null
+      : h('input', { type: 'password', autocomplete: 'off', 'aria-label': 'Password' });
     const pw2 = twice
       ? h('input', { type: 'password', autocomplete: 'off', 'aria-label': 'Repeat password' })
       : null;
@@ -176,32 +162,6 @@ export function askPassword({
     const bruteStatus = h('div', { class: 'brute-status muted', style: 'display:none' });
     let bruteBtn = null,
       bruteWrap = null;
-    let entropyBox = null;
-    if (twice) {
-      const bar = h('div', { class: 'entropy-bar' });
-      const track = h('div', { class: 'entropy-track' }, bar);
-      const lbl = h('span', { class: 'entropy-label' }, 'Entropy: 0 bits');
-      const qual = h('span', { class: 'entropy-quality muted' }, 'Enter a password');
-      const text = h('div', { class: 'entropy-text' }, lbl, qual);
-      entropyBox = h('div', { class: 'entropy-meter' }, track, text);
-      const updateEntropy = () => {
-        const val = pw.value;
-        const { bits, label, color, pool } = calcEntropy(val);
-        const pct = Math.min(100, Math.round((bits / 80) * 100));
-        bar.style.width = pct + '%';
-        bar.style.backgroundColor = color;
-        if (!val) {
-          lbl.textContent = 'Entropy: 0 bits';
-          qual.textContent = 'Enter a password';
-          qual.style.color = 'var(--mut)';
-        } else {
-          lbl.textContent = `Entropy: ~${bits} bits`;
-          qual.textContent = `${label} (${pool} char pool)`;
-          qual.style.color = color;
-        }
-      };
-      pw.addEventListener('input', updateEntropy);
-    }
     async function runBruteForce() {
       bruteRunning = true;
       bruteStop = false;
@@ -304,6 +264,7 @@ export function askPassword({
 
     const done = (v) => {
       bruteStop = true;
+      if (hpiEl) hpiEl.value = '';
       wrap.remove();
       prev?.focus?.();
       resolve(v);
@@ -313,20 +274,25 @@ export function askPassword({
         err.hidden = false;
         err.textContent = m;
       };
-      if (!pw.value) return fail('Enter a password.');
-      if (twice && pw.value !== pw2.value) return fail("Passwords don't match.");
-      done(pw.value);
+      const value = twice ? hpiEl.value : pw.value;
+      if (!value) return fail('Enter a password.');
+      if (twice && value !== pw2.value) return fail("Passwords don't match.");
+      done(value);
     };
     wrap = h(
       'div',
-      { class: 'pwd', role: 'dialog', 'aria-modal': 'true', 'aria-label': title },
+      {
+        class: twice ? 'pwd pwd-encrypt' : 'pwd',
+        role: 'dialog',
+        'aria-modal': 'true',
+        'aria-label': title,
+      },
       h(
         'div',
         { class: 'box' },
         h('h3', {}, title),
         hint ? h('p', { class: 'muted' }, hint) : null,
-        row('Password', pw),
-        twice ? entropyBox : null,
+        twice ? hpiEl : row('Password', pw),
         twice ? row('Repeat', pw2) : null,
         !twice && onTest ? bruteWrap : null,
         err,
@@ -348,6 +314,8 @@ export function askPassword({
           done(null);
         }
       } else if (e.key === 'Enter' && !bruteRunning) {
+        const origin = e.composedPath?.()[0];
+        if (origin && origin.tagName === 'BUTTON') return;
         e.preventDefault();
         ok();
       }
@@ -356,7 +324,13 @@ export function askPassword({
       if (e.target === wrap) done(null);
     });
     document.body.append(wrap);
-    pw.focus();
+    if (twice) {
+      const inner = hpiEl.shadowRoot?.getElementById('pwdInput');
+      if (inner) inner.focus();
+      else hpiEl.focus();
+    } else {
+      pw.focus();
+    }
   });
 }
 

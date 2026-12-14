@@ -6,6 +6,7 @@ globalThis.__GOOGLE_CLIENT_ID__ = 'test-client-id.apps.googleusercontent.com';
 globalThis.__GOOGLE_API_KEY__ = 'test-api-key';
 globalThis.__GOOGLE_APP_ID__ = '123456789012';
 globalThis.addEventListener ||= () => {};
+globalThis.HTMLElement ||= class {};
 globalThis.document ||= {
   documentElement: { outerHTML: '<html></html>' },
   querySelector: () => null,
