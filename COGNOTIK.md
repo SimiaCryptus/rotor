@@ -33,6 +33,7 @@ Rotor separates **content**, **coordinates**, and **views**:
 - **Command Palette & Keyboard-First Navigation**: Press `/` or `Ctrl/Cmd+K` for fuzzy-searchable commands to rotate shelves, filter values, switch saved views (`1`–`9`), manage dimensions, and export files.
 - **Per-Note Encryption**: Lock sensitive notes individually, by cell, by row/column header, or across an entire view with password-based **AES-256-GCM** encryption. Locked notes remain positioned in the grid while hiding their text.
 - **Optional AI Agents**: Connect a Cognotik account to run structured reviewable proposals (synthesize, classify, plan, critique, tidy, fill) where every change is previewed and applied as a single undoable commit. Encrypted notes are always excluded.
+- **Standalone Node.js CLI (`rotor.mjs`)**: Create notebooks, add/list/manage dimensions and records, search by coordinates, project 2D pivot tables, and validate `rotor/1` invariants directly from the terminal or AI agent workflows (`curl -fsSL https://rotor.cognotik.com/rotor.mjs -o rotor.mjs`).
 - **Custom Themes**: Switch across curated dark and light themes via **View ▸ Theme**.
 
 ---

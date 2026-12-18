@@ -35,6 +35,7 @@ import { ELEMENT_CATALOG } from '../model/elements.js';
 import { AGENTS } from '../ai/agents.js';
 import { THEME_OPTIONS, getTheme, setTheme } from '../theme.js';
 import { openAbout, openShortcuts, openHowItWorks } from './about.js';
+import { openCliDocs } from './cli-docs.js';
 import {
   transpose,
   newViewPrompt,
@@ -269,6 +270,12 @@ function agentMenu() {
     '-',
     { label: 'Cognotik account & model…', action: openAgentSettings },
     { label: 'Run log', action: openAgentLog },
+    '-',
+    {
+      label: 'Node.js CLI & Agent Onboarding…',
+      hint: 'rotor.mjs commands & agent prompt',
+      action: () => openCliDocs(null, 'agent'),
+    },
   ];
 }
 
@@ -283,6 +290,11 @@ function helpMenu() {
     {
       label: 'How it works',
       action: () => openHowItWorks(),
+    },
+    {
+      label: 'Node.js CLI & Agent Docs…',
+      hint: 'rotor.mjs terminal & agent guide',
+      action: () => openCliDocs(null, 'human'),
     },
     '-',
     {
@@ -337,4 +349,6 @@ export function initMenubar() {
   $('#menubar').replaceChildren(...buttons);
   const aboutBtn = $('#aboutBtn');
   if (aboutBtn) aboutBtn.addEventListener('click', () => openAbout(aboutBtn));
+  const cliBtn = $('#cliDocsBtn');
+  if (cliBtn) cliBtn.addEventListener('click', () => openCliDocs(cliBtn, 'human'));
 }

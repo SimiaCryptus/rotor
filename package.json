@@ -4,10 +4,14 @@
   "private": true,
   "description": "Rotor — a pivot-table notebook compiled to a single self-contained HTML file",
   "type": "module",
+  "bin": {
+    "rotor": "./dist/rotor.mjs"
+  },
   "scripts": {
     "build": "node build.mjs",
     "build:debug": "node build.mjs --no-minify",
     "dev": "node build.mjs --watch",
+    "cli": "node dist/rotor.mjs",
     "test": "node --test test/*.test.mjs",
     "check": "node scripts/check.mjs",
     "serve": "npx --yes http-server dist -p 8080 -c-1",

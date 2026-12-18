@@ -3,8 +3,8 @@
   "slug": "01-cube-and-rotation",
   "title": "Episode 1 — The Note Cube & Rotation",
   "projectName": "Rotor",
-  "generatedAt": "2026-12-10T14:33:12.242Z",
-  "clockOriginEpochMs": 1796913109030,
+  "generatedAt": "2026-12-18T17:57:15.093Z",
+  "clockOriginEpochMs": 1797616554905,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 76880,
-    "rawVideoDurationMs": 76360
+    "durationMs": 74520,
+    "rawVideoDurationMs": 74000
   },
   "segments": {
     "introSplash": {
       "startMs": 9,
-      "endMs": 2525,
-      "durationMs": 2516,
+      "endMs": 2526,
+      "durationMs": 2517,
       "label": "The Note Cube & Rotation"
     },
     "gameplay": {
-      "startMs": 2525,
-      "endMs": 72591,
-      "durationMs": 70066,
+      "startMs": 2526,
+      "endMs": 70166,
+      "durationMs": 67640,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 72591,
-      "endMs": 76456,
-      "durationMs": 3865,
+      "startMs": 70166,
+      "endMs": 74037,
+      "durationMs": 3871,
       "label": "Explore Rotor · Cube Notebook"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 1: The note cube, rotation, display modes, and saved views",
         "status": "passed",
         "startMs": 0,
-        "endMs": 76459,
-        "durationMs": 76567
+        "endMs": 74040,
+        "durationMs": 74150
       }
     ]
   },
@@ -50,7 +50,7 @@
       "kind": "splash_intro",
       "label": "The Note Cube & Rotation",
       "startMs": 9,
-      "endMs": 2525,
+      "endMs": 2526,
       "box": {
         "x": 165.1,
         "y": 308.5,
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2516
+      "durationMs": 2517
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2825,
-      "endMs": 10025,
+      "startMs": 2914,
+      "endMs": 10114,
       "durationMs": 7200,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "screenshot",
       "label": "starter-cube",
-      "startMs": 10498,
-      "endMs": 11602,
+      "startMs": 10586,
+      "endMs": 11320,
       "data": {
         "slug": "starter-cube",
         "narrative": "Starter notebook projected as Topic × Status, showing multi-topic echo badges.",
@@ -101,13 +101,13 @@
         "index": 1
       },
       "id": 3,
-      "durationMs": 1104
+      "durationMs": 734
     },
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 11602,
-      "endMs": 20802,
+      "startMs": 11320,
+      "endMs": 20520,
       "durationMs": 9200,
       "data": {
         "cueIndex": 2,
@@ -120,8 +120,8 @@
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 21263,
-      "endMs": 29423,
+      "startMs": 20977,
+      "endMs": 29137,
       "durationMs": 8160,
       "data": {
         "cueIndex": 3,
@@ -134,8 +134,8 @@
     {
       "kind": "screenshot",
       "label": "transposed-grid",
-      "startMs": 29898,
-      "endMs": 30849,
+      "startMs": 29612,
+      "endMs": 30135,
       "data": {
         "slug": "transposed-grid",
         "narrative": "Transposed grid with Status on rows and Topic on columns.",
@@ -143,13 +143,13 @@
         "index": 2
       },
       "id": 6,
-      "durationMs": 951
+      "durationMs": 523
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 30849,
-      "endMs": 39729,
+      "startMs": 30135,
+      "endMs": 39015,
       "durationMs": 8880,
       "data": {
         "cueIndex": 4,
@@ -162,8 +162,8 @@
     {
       "kind": "select",
       "label": "Cell display mode",
-      "startMs": 30849,
-      "endMs": 34467,
+      "startMs": 30135,
+      "endMs": 33697,
       "point": {
         "x": 1221,
         "y": 78.3,
@@ -189,13 +189,13 @@
         "value": "list"
       },
       "id": 8,
-      "durationMs": 3618
+      "durationMs": 3562
     },
     {
       "kind": "select",
       "label": "Cell display mode",
-      "startMs": 34976,
-      "endMs": 38516,
+      "startMs": 34206,
+      "endMs": 37363,
       "point": {
         "x": 1221,
         "y": 78.3,
@@ -221,13 +221,13 @@
         "value": "count"
       },
       "id": 9,
-      "durationMs": 3540
+      "durationMs": 3157
     },
     {
       "kind": "screenshot",
       "label": "count-mode",
-      "startMs": 40190,
-      "endMs": 41208,
+      "startMs": 39479,
+      "endMs": 40192,
       "data": {
         "slug": "count-mode",
         "narrative": "Count matrix cell mode for high-level overview of note distribution.",
@@ -235,13 +235,13 @@
         "index": 3
       },
       "id": 10,
-      "durationMs": 1018
+      "durationMs": 713
     },
     {
       "kind": "select",
       "label": "Cell display mode",
-      "startMs": 41208,
-      "endMs": 44379,
+      "startMs": 40192,
+      "endMs": 43137,
       "point": {
         "x": 1221,
         "y": 78.3,
@@ -267,13 +267,13 @@
         "value": "stack"
       },
       "id": 11,
-      "durationMs": 3171
+      "durationMs": 2945
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 44379,
-      "endMs": 50779,
+      "startMs": 43137,
+      "endMs": 49537,
       "durationMs": 6400,
       "data": {
         "cueIndex": 5,
@@ -286,8 +286,8 @@
     {
       "kind": "click",
       "label": "palIn",
-      "startMs": 48334,
-      "endMs": 48974,
+      "startMs": 47039,
+      "endMs": 47645,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -311,16 +311,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 44445
+        "glideStartMs": 43214
       },
       "id": 13,
-      "durationMs": 640
+      "durationMs": 606
     },
     {
       "kind": "type",
       "label": "palIn",
-      "startMs": 48974,
-      "endMs": 49636,
+      "startMs": 47645,
+      "endMs": 48307,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -351,8 +351,8 @@
     {
       "kind": "screenshot",
       "label": "week-on-rows",
-      "startMs": 51248,
-      "endMs": 52335,
+      "startMs": 50006,
+      "endMs": 50905,
       "data": {
         "slug": "week-on-rows",
         "narrative": "Nested rows with Status and Week after pivoting via the command palette.",
@@ -360,13 +360,13 @@
         "index": 4
       },
       "id": 15,
-      "durationMs": 1087
+      "durationMs": 899
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 52335,
-      "endMs": 60575,
+      "startMs": 50905,
+      "endMs": 59145,
       "durationMs": 8240,
       "data": {
         "cueIndex": 6,
@@ -379,8 +379,8 @@
     {
       "kind": "click",
       "label": "View",
-      "startMs": 55009,
-      "endMs": 55841,
+      "startMs": 53367,
+      "endMs": 54084,
       "point": {
         "x": 140.8,
         "y": 26.1,
@@ -404,16 +404,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 52335
+        "glideStartMs": 50905
       },
       "id": 17,
-      "durationMs": 832
+      "durationMs": 717
     },
     {
       "kind": "click",
       "label": "Saved views ▸",
-      "startMs": 59243,
-      "endMs": 59948,
+      "startMs": 57090,
+      "endMs": 57723,
       "point": {
         "x": 255.7,
         "y": 395.6,
@@ -437,16 +437,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 55841
+        "glideStartMs": 54085
       },
       "id": 18,
-      "durationMs": 705
+      "durationMs": 633
     },
     {
       "kind": "click",
       "label": "Status only 2",
-      "startMs": 63662,
-      "endMs": 64701,
+      "startMs": 61472,
+      "endMs": 62221,
       "point": {
         "x": 228.2,
         "y": 129.4,
@@ -470,16 +470,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 59948
+        "glideStartMs": 57723
       },
       "id": 19,
-      "durationMs": 1039
+      "durationMs": 749
     },
     {
       "kind": "screenshot",
       "label": "saved-view-return",
-      "startMs": 65795,
-      "endMs": 66920,
+      "startMs": 63313,
+      "endMs": 64492,
       "data": {
         "slug": "saved-view-return",
         "narrative": "Switched back to the saved Topic × Status view.",
@@ -487,13 +487,13 @@
         "index": 5
       },
       "id": 20,
-      "durationMs": 1125
+      "durationMs": 1179
     },
     {
       "kind": "narration",
       "label": "cue-7",
-      "startMs": 66920,
-      "endMs": 72120,
+      "startMs": 64492,
+      "endMs": 69692,
       "durationMs": 5200,
       "data": {
         "cueIndex": 7,
@@ -506,8 +506,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Rotor · Cube Notebook",
-      "startMs": 72591,
-      "endMs": 76456,
+      "startMs": 70166,
+      "endMs": 74037,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -521,7 +521,7 @@
       "data": {
         "heading": "Explore Rotor · Cube Notebook",
         "repoUrl": "https://github.com/SimiaCryptus/Rotor",
-        "installCmd": "npm install && npm run build && open dist/rotor.html",
+        "installCmd": "npm install && npm run build && npm run serve",
         "theme": "system",
         "qrBox": {
           "x": 948.5,
@@ -535,7 +535,7 @@
         }
       },
       "id": 22,
-      "durationMs": 3865
+      "durationMs": 3871
     }
   ]
 }

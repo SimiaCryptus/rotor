@@ -19,8 +19,9 @@ Requires **Node.js >= 22**.
 
 ```bash
 npm install
-npm run build        # Build dist/index.html (+ PWA assets, icons, legal pages)
+npm run build        # Build dist/index.html, dist/rotor.mjs (CLI), dist/lib/, and PWA assets
 npm run dev          # Watch mode (unminified)
+npm run cli -- --help # Run the standalone Node.js CLI (dist/rotor.mjs)
 npm test             # Run zero-dependency Node unit tests (node --test)
 npm run check        # Run full fail-at-end quality gate (scripts/check.mjs)
 ```
@@ -45,6 +46,7 @@ npm run serve        # Serve dist/ on http://localhost:8080
 | [docs/storage.md](docs/storage.md) | Browser storage, snapshots, file save modes, and conflict handling |
 | [docs/security.md](docs/security.md) | Threat model, CSP, sanitization, and key handling |
 | [docs/shortcuts.md](docs/shortcuts.md) | Keyboard shortcuts, mouse gestures, menus, and palette commands |
+| [docs/cli.md](docs/cli.md) | Standalone Node.js CLI (`rotor.mjs`) & programmatic scripting reference |
 | [docs/agents.md](docs/agents.md) | Optional Cognotik AI agents, scopes, and proposal review |
 | [docs/drive.md](docs/drive.md) | Google Drive build, OAuth/Picker setup, and autosave |
 | [docs/elements.md](docs/elements.md) | External element cards (images, Tartlet, Plotly, Vega-Lite, Mermaid, maps, etc.) |

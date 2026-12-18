@@ -41,6 +41,8 @@ const STANDARD_LINKS = [
   ['Portal Companion Page', 'https://tools.cognotik.com/companion/rotor/', 'companion/rotor'],
   ['Source Code (GitHub)', 'https://github.com/SimiaCryptus/Rotor', 'SimiaCryptus/Rotor'],
   ['Report an Issue', 'https://github.com/SimiaCryptus/Rotor/issues', 'GitHub Issues'],
+  ['Node.js CLI (rotor.mjs)', './rotor.mjs', 'Download rotor.mjs'],
+  ['CLI & Agent Reference', './docs/cli.md', 'docs/cli.md'],
   ['Documentation', 'https://github.com/SimiaCryptus/Rotor/tree/main/docs', 'docs/ on GitHub'],
   ['Demo Series', 'https://tools.cognotik.com/tools/Rotor/demo/series/', 'Narrated walkthroughs'],
 ];

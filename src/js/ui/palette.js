@@ -40,6 +40,7 @@ import { openDetails } from './editor.js';
 import { transpose, renameView, deleteActiveView, addDimPrompt, importPrompt } from './toolbar.js';
 import { exportJSON } from '../io.js';
 import { THEME_OPTIONS, findThemeOption, setTheme } from '../theme.js';
+import { openCliDocs } from './cli-docs.js';
 const driveCmd = (fn) =>
   driveAvailable()
     ? fn()
@@ -79,6 +80,8 @@ const COMMANDS = [
         onCreated: (id) => openDetails(id, { focus: false }),
       }),
   ]),
+  ['cli', 'Open Node.js CLI & Agent Onboarding docs (rotor.mjs)', () => openCliDocs(null, 'human')],
+  ['cli agent', 'Open Agent Onboarding cheatsheet for rotor.mjs CLI', () => openCliDocs(null, 'agent')],
   ['rotate', 'Transpose rows and columns', () => transpose()],
   ['rows', 'rows <dim> — put a dimension on rows', (a) => placeDim(a, 'Rows')],
   ['cols', 'cols <dim> — put a dimension on columns', (a) => placeDim(a, 'Columns')],

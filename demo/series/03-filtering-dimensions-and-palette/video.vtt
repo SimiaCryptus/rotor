@@ -1,34 +1,34 @@
 WEBVTT
 
 1
-00:00:02.739 --> 00:00:10.179
+00:00:02.951 --> 00:00:10.391
 As your notebook grows, you can add new dimensions, slice the grid with filters, and drive every operation from the keyboard.
 
 2
-00:00:10.640 --> 00:00:18.720
+00:00:10.852 --> 00:00:18.932
 Press slash to open the command palette and run dim add Priority. Rotor adds Priority to the Unused shelf immediately.
 
 3
-00:00:20.386 --> 00:00:27.266
+00:00:20.341 --> 00:00:27.221
 Let's capture two prioritized tasks with inline tags so we have High and Low priority notes ready to pivot.
 
 4
-00:00:40.257 --> 00:00:47.057
+00:00:39.821 --> 00:00:46.621
 Now run rows priority in the command palette to place Priority on the rows and see our notebook organized by urgency.
 
 5
-00:00:52.804 --> 00:01:01.684
+00:00:52.216 --> 00:01:01.096
 Right-click any column header to focus or hide a value. Here we hide Done notes, placing a removable blacklist token on the Filter shelf.
 
 6
-00:01:03.257 --> 00:01:09.257
+00:01:02.887 --> 00:01:08.887
 Live search in the header narrows every cell instantaneously while keeping the cube structure intact.
 
 7
-00:01:13.649 --> 00:01:19.489
+00:01:13.183 --> 00:01:19.023
 Finally, clear the filters and save this layout as a reusable view called Priority Board.
 
 8
-00:01:25.603 --> 00:01:31.603
+00:01:24.810 --> 00:01:30.810
 Dimensions, filters, and the command palette turn one notebook into as many workspaces as you need.
 

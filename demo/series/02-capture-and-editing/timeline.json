@@ -3,8 +3,8 @@
   "slug": "02-capture-and-editing",
   "title": "Episode 2 — Quick Capture & Writable Projections",
   "projectName": "Rotor",
-  "generatedAt": "2026-12-10T14:34:45.126Z",
-  "clockOriginEpochMs": 1796913192362,
+  "generatedAt": "2026-12-18T17:58:42.013Z",
+  "clockOriginEpochMs": 1797616635218,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 85920,
-    "rawVideoDurationMs": 85400
+    "durationMs": 80720,
+    "rawVideoDurationMs": 80200
   },
   "segments": {
     "introSplash": {
       "startMs": 2,
-      "endMs": 2489,
-      "durationMs": 2487,
+      "endMs": 2483,
+      "durationMs": 2481,
       "label": "Quick Capture & Writable Projections"
     },
     "gameplay": {
-      "startMs": 2489,
-      "endMs": 81634,
-      "durationMs": 79145,
+      "startMs": 2483,
+      "endMs": 76381,
+      "durationMs": 73898,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 81634,
-      "endMs": 85488,
-      "durationMs": 3854,
+      "startMs": 76381,
+      "endMs": 80237,
+      "durationMs": 3856,
       "label": "Explore Rotor · Cube Notebook"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 2: Quick capture, Markdown editing, multi-coordinates, and drag-to-move",
         "status": "passed",
         "startMs": 0,
-        "endMs": 85489,
-        "durationMs": 85560
+        "endMs": 80239,
+        "durationMs": 80311
       }
     ]
   },
@@ -50,11 +50,11 @@
       "kind": "splash_intro",
       "label": "Quick Capture & Writable Projections",
       "startMs": 2,
-      "endMs": 2489,
+      "endMs": 2483,
       "box": {
         "x": 166.1,
         "y": 311,
-        "width": 1107.7,
+        "width": 1107.8,
         "height": 404.3,
         "normX": 0.1154,
         "normY": 0.311,
@@ -73,13 +73,13 @@
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2487
+      "durationMs": 2481
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2750,
-      "endMs": 10670,
+      "startMs": 2851,
+      "endMs": 10771,
       "durationMs": 7920,
       "data": {
         "cueIndex": 1,
@@ -92,8 +92,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 11129,
-      "endMs": 22009,
+      "startMs": 11231,
+      "endMs": 22111,
       "durationMs": 10880,
       "data": {
         "cueIndex": 2,
@@ -106,8 +106,8 @@
     {
       "kind": "click",
       "label": "capture",
-      "startMs": 14308,
-      "endMs": 14865,
+      "startMs": 14215,
+      "endMs": 14725,
       "point": {
         "x": 476,
         "y": 969.5,
@@ -131,16 +131,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 11129
+        "glideStartMs": 11232
       },
       "id": 4,
-      "durationMs": 557
+      "durationMs": 510
     },
     {
       "kind": "click",
       "label": "capture",
-      "startMs": 17852,
-      "endMs": 18298,
+      "startMs": 17804,
+      "endMs": 18214,
       "point": {
         "x": 476,
         "y": 969.5,
@@ -164,16 +164,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 14884
+        "glideStartMs": 14741
       },
       "id": 5,
-      "durationMs": 446
+      "durationMs": 410
     },
     {
       "kind": "type",
       "label": "capture",
-      "startMs": 18298,
-      "endMs": 20211,
+      "startMs": 18214,
+      "endMs": 20149,
       "point": {
         "x": 476,
         "y": 969.5,
@@ -199,13 +199,13 @@
         "text": "Draft Q4 roadmap topic:AI status:\"In progress\""
       },
       "id": 6,
-      "durationMs": 1913
+      "durationMs": 1935
     },
     {
       "kind": "screenshot",
       "label": "quick-capture",
-      "startMs": 22480,
-      "endMs": 23827,
+      "startMs": 22586,
+      "endMs": 23484,
       "data": {
         "slug": "quick-capture",
         "narrative": "Captured a new note directly into the AI × In progress cell.",
@@ -213,13 +213,13 @@
         "index": 1
       },
       "id": 7,
-      "durationMs": 1347
+      "durationMs": 898
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 23827,
-      "endMs": 35667,
+      "startMs": 23484,
+      "endMs": 35324,
       "durationMs": 11840,
       "data": {
         "cueIndex": 3,
@@ -232,8 +232,8 @@
     {
       "kind": "click",
       "label": "capture",
-      "startMs": 27266,
-      "endMs": 27832,
+      "startMs": 26285,
+      "endMs": 27040,
       "point": {
         "x": 476,
         "y": 969.5,
@@ -257,16 +257,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 23827
+        "glideStartMs": 23484
       },
       "id": 9,
-      "durationMs": 566
+      "durationMs": 755
     },
     {
       "kind": "click",
       "label": "capture",
-      "startMs": 31241,
-      "endMs": 31799,
+      "startMs": 29868,
+      "endMs": 30239,
       "point": {
         "x": 476,
         "y": 969.5,
@@ -290,16 +290,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 27848
+        "glideStartMs": 27055
       },
       "id": 10,
-      "durationMs": 558
+      "durationMs": 371
     },
     {
       "kind": "type",
       "label": "capture",
-      "startMs": 31799,
-      "endMs": 33962,
+      "startMs": 30239,
+      "endMs": 32429,
       "point": {
         "x": 476,
         "y": 969.5,
@@ -325,13 +325,13 @@
         "text": "Refresh icon system topic:Design topic:AI status:Open"
       },
       "id": 11,
-      "durationMs": 2163
+      "durationMs": 2190
     },
     {
       "kind": "screenshot",
       "label": "auto-created-value",
-      "startMs": 36141,
-      "endMs": 37176,
+      "startMs": 35805,
+      "endMs": 36957,
       "data": {
         "slug": "auto-created-value",
         "narrative": "Quick capture created the Design row and placed an echo of the note in both AI and Design.",
@@ -339,13 +339,13 @@
         "index": 2
       },
       "id": 12,
-      "durationMs": 1035
+      "durationMs": 1152
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 37176,
-      "endMs": 45336,
+      "startMs": 36958,
+      "endMs": 45118,
       "durationMs": 8160,
       "data": {
         "cueIndex": 4,
@@ -357,55 +357,22 @@
     },
     {
       "kind": "click",
-      "label": "Draft Q4 roadmap ✎",
-      "startMs": 40303,
-      "endMs": 41153,
-      "point": {
-        "x": 638,
-        "y": 251.8,
-        "normX": 0.443,
-        "normY": 0.2517
-      },
-      "box": {
-        "x": 502.3,
-        "y": 234,
-        "width": 271.4,
-        "height": 35.5,
-        "normX": 0.3488,
-        "normY": 0.234,
-        "normWidth": 0.1885,
-        "normHeight": 0.0355
-      },
-      "target": {
-        "tag": "div",
-        "className": "card",
-        "text": "Draft Q4 roadmap ✎"
-      },
-      "data": {
-        "button": "left",
-        "glideStartMs": 37176
-      },
-      "id": 14,
-      "durationMs": 850
-    },
-    {
-      "kind": "click",
       "label": "Source code",
-      "startMs": 44967,
-      "endMs": 45421,
+      "startMs": 40675,
+      "endMs": 41313,
       "point": {
-        "x": 1364.5,
-        "y": 217.8,
-        "normX": 0.9475,
-        "normY": 0.2178
+        "x": 1380.7,
+        "y": 242.2,
+        "normX": 0.9588,
+        "normY": 0.2422
       },
       "box": {
         "x": 1340.7,
-        "y": 211.2,
+        "y": 231.2,
         "width": 79.9,
         "height": 22.2,
         "normX": 0.9311,
-        "normY": 0.2112,
+        "normY": 0.2312,
         "normWidth": 0.0555,
         "normHeight": 0.0222
       },
@@ -416,29 +383,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 41164
+        "glideStartMs": 37446
       },
-      "id": 15,
-      "durationMs": 454
+      "id": 14,
+      "durationMs": 638
     },
     {
       "kind": "click",
       "label": "Note content (Markdown)",
-      "startMs": 49112,
-      "endMs": 49550,
+      "startMs": 44581,
+      "endMs": 44983,
       "point": {
         "x": 1244,
-        "y": 342.5,
+        "y": 379.3,
         "normX": 0.8639,
-        "normY": 0.3425
+        "normY": 0.3792
       },
       "box": {
         "x": 1083,
-        "y": 242.5,
+        "y": 279.3,
         "width": 322,
         "height": 200,
         "normX": 0.7521,
-        "normY": 0.2425,
+        "normY": 0.2793,
         "normWidth": 0.2236,
         "normHeight": 0.2
       },
@@ -448,29 +415,29 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 45449
+        "glideStartMs": 41340
       },
-      "id": 16,
-      "durationMs": 438
+      "id": 15,
+      "durationMs": 402
     },
     {
       "kind": "type",
       "label": "Note content (Markdown)",
-      "startMs": 49550,
-      "endMs": 52619,
+      "startMs": 44983,
+      "endMs": 48058,
       "point": {
         "x": 1244,
-        "y": 342.5,
+        "y": 379.3,
         "normX": 0.8639,
-        "normY": 0.3425
+        "normY": 0.3792
       },
       "box": {
         "x": 1083,
-        "y": 242.5,
+        "y": 279.3,
         "width": 322,
         "height": 200,
         "normX": 0.7521,
-        "normY": 0.2425,
+        "normY": 0.2793,
         "normWidth": 0.2236,
         "normHeight": 0.2
       },
@@ -481,28 +448,28 @@
       "data": {
         "text": "**Draft Q4 roadmap** — align AI agents, offline sync, and theme polish."
       },
-      "id": 17,
-      "durationMs": 3069
+      "id": 16,
+      "durationMs": 3075
     },
     {
       "kind": "screenshot",
       "label": "side-editor-markdown",
-      "startMs": 52626,
-      "endMs": 53681,
+      "startMs": 48064,
+      "endMs": 49231,
       "data": {
         "slug": "side-editor-markdown",
         "narrative": "Side panel editor in Markdown source mode with live rendered preview.",
         "imageRelPath": "screenshots/03-side-editor-markdown.png",
         "index": 3
       },
-      "id": 18,
-      "durationMs": 1055
+      "id": 17,
+      "durationMs": 1167
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 53681,
-      "endMs": 60401,
+      "startMs": 49231,
+      "endMs": 55951,
       "durationMs": 6720,
       "data": {
         "cueIndex": 5,
@@ -510,26 +477,26 @@
         "mode": "speakDuring",
         "provider": "elevenlabs"
       },
-      "id": 19
+      "id": 18
     },
     {
       "kind": "select",
       "label": "Status",
-      "startMs": 53681,
-      "endMs": 56976,
+      "startMs": 49232,
+      "endMs": 52465,
       "point": {
         "x": 1223.5,
-        "y": 664.1,
+        "y": 700.9,
         "normX": 0.8497,
-        "normY": 0.6641
+        "normY": 0.7009
       },
       "box": {
         "x": 1159,
-        "y": 648,
+        "y": 684.8,
         "width": 129,
         "height": 32.3,
         "normX": 0.8049,
-        "normY": 0.648,
+        "normY": 0.6848,
         "normWidth": 0.0896,
         "normHeight": 0.0323
       },
@@ -541,28 +508,28 @@
       "data": {
         "value": "v_done"
       },
-      "id": 20,
-      "durationMs": 3295
+      "id": 19,
+      "durationMs": 3233
     },
     {
       "kind": "screenshot",
       "label": "updated-coordinates",
-      "startMs": 60876,
-      "endMs": 62069,
+      "startMs": 56436,
+      "endMs": 57408,
       "data": {
         "slug": "updated-coordinates",
         "narrative": "Updating Status in the side editor moved the note to the Done column immediately.",
         "imageRelPath": "screenshots/04-updated-coordinates.png",
         "index": 4
       },
-      "id": 21,
-      "durationMs": 1193
+      "id": 20,
+      "durationMs": 972
     },
     {
       "kind": "click",
       "label": "✕ close",
-      "startMs": 65974,
-      "endMs": 66606,
+      "startMs": 60632,
+      "endMs": 61234,
       "point": {
         "x": 1118.5,
         "y": 186.4,
@@ -585,16 +552,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 62069
+        "glideStartMs": 57408
       },
-      "id": 22,
-      "durationMs": 632
+      "id": 21,
+      "durationMs": 602
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 66607,
-      "endMs": 75487,
+      "startMs": 61234,
+      "endMs": 70114,
       "durationMs": 8880,
       "data": {
         "cueIndex": 6,
@@ -602,27 +569,27 @@
         "mode": "speakDuring",
         "provider": "elevenlabs"
       },
-      "id": 23
+      "id": 22
     },
     {
       "kind": "screenshot",
       "label": "drag-and-undo",
-      "startMs": 75950,
-      "endMs": 76771,
+      "startMs": 70580,
+      "endMs": 71516,
       "data": {
         "slug": "drag-and-undo",
         "narrative": "Dragged card across Status columns and restored it cleanly with Undo.",
         "imageRelPath": "screenshots/05-drag-and-undo.png",
         "index": 5
       },
-      "id": 24,
-      "durationMs": 821
+      "id": 23,
+      "durationMs": 936
     },
     {
       "kind": "narration",
       "label": "cue-7",
-      "startMs": 76771,
-      "endMs": 81171,
+      "startMs": 71516,
+      "endMs": 75916,
       "durationMs": 4400,
       "data": {
         "cueIndex": 7,
@@ -630,13 +597,13 @@
         "mode": "say",
         "provider": "elevenlabs"
       },
-      "id": 25
+      "id": 24
     },
     {
       "kind": "splash_outro",
       "label": "Explore Rotor · Cube Notebook",
-      "startMs": 81634,
-      "endMs": 85488,
+      "startMs": 76381,
+      "endMs": 80237,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -650,7 +617,7 @@
       "data": {
         "heading": "Explore Rotor · Cube Notebook",
         "repoUrl": "https://github.com/SimiaCryptus/Rotor",
-        "installCmd": "npm install && npm run build && open dist/rotor.html",
+        "installCmd": "npm install && npm run build && npm run serve",
         "theme": "system",
         "qrBox": {
           "x": 948.5,
@@ -663,8 +630,8 @@
           "normHeight": 0.2788
         }
       },
-      "id": 26,
-      "durationMs": 3854
+      "id": 25,
+      "durationMs": 3856
     }
   ]
 }

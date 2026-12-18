@@ -50,6 +50,7 @@ build() {
   npm run build || die "Build failed"
 
   [[ -f dist/index.html ]] || die "Build did not produce dist/index.html"
+  [[ -f dist/rotor.mjs ]] || die "Build did not produce dist/rotor.mjs"
   [[ -f dist/lib/rotor.js ]] || die "Build did not produce dist/lib/rotor.js"
   [[ -f dist/lib/rotor.umd.js ]] || die "Build did not produce dist/lib/rotor.umd.js"
 }
@@ -63,6 +64,8 @@ deploy() {
     --exclude "sw.js" \
     --exclude "manifest.webmanifest" \
     --exclude "error.html" \
+    --exclude "rotor.mjs" \
+    --exclude "docs/*" \
     --exclude "lib/*" \
     --cache-control "public, max-age=86400" \
     || die "Failed to upload static assets"
@@ -72,7 +75,18 @@ deploy() {
     --cache-control "public, max-age=300, must-revalidate" \
     || die "Failed to upload dist/lib/"
 
-  # 3. HTML, service worker, and web manifest: always revalidate so new deploys show up immediately.
+  # 3. Standalone CLI bundle & raw Markdown docs (short cache + revalidate)
+  aws s3 cp dist/rotor.mjs "s3://$BUCKET/rotor.mjs" \
+    --content-type "text/javascript; charset=utf-8" \
+    --cache-control "public, max-age=300, must-revalidate" \
+    || die "Failed to upload dist/rotor.mjs"
+  if [[ -d dist/docs ]]; then
+    aws s3 sync --delete dist/docs/ "s3://$BUCKET/docs/" \
+      --cache-control "public, max-age=300, must-revalidate" \
+      || die "Failed to upload dist/docs/"
+  fi
+
+  # 4. HTML, service worker, and web manifest: always revalidate so new deploys show up immediately.
   aws s3 sync dist/ "s3://$BUCKET/" \
     --exclude "*" \
     --include "*.html" \
@@ -80,11 +94,13 @@ deploy() {
     --include "manifest.webmanifest" \
     --exclude "error.html" \
     --exclude "lib/*" \
+    --exclude "docs/*" \
     --cache-control "no-cache" \
     || die "Failed to upload HTML/PWA files"
 
   log "Invalidating CloudFront distribution $DISTRIBUTION_ID"
   aws cloudfront create-invalidation \
+    --no-cli-pager \
     --distribution-id "$DISTRIBUTION_ID" \
     --paths "/*" \
     --query 'Invalidation.Id' --output text \

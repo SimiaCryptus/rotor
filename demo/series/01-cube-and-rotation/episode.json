@@ -3,7 +3,7 @@
   "slug": "01-cube-and-rotation",
   "title": "Episode 1 — The Note Cube & Rotation",
   "projectName": "Rotor",
-  "generatedAt": "2026-12-10T14:33:12.244Z",
+  "generatedAt": "2026-12-18T17:57:15.095Z",
   "stats": {
     "sectionsTotal": 1,
     "sectionsPassed": 1,
@@ -17,7 +17,7 @@
     "ttsProvider": "elevenlabs",
     "ttsVoice": "eVbXsk380msCd98VvvmQ",
     "ttsModel": "eleven_v4",
-    "durationSec": 76.88,
+    "durationSec": 74.52,
     "cueCount": 7
   },
   "timelineRelPath": "timeline.json",
@@ -57,7 +57,7 @@
           "alt": "Switched back to the saved Topic × Status view."
         }
       ],
-      "durationMs": 76567
+      "durationMs": 74150
     }
   ]
 }

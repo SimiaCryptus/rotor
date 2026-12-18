@@ -237,3 +237,146 @@ dialog.rotor-dialog::backdrop {
 .shortcuts-table tr:last-child td {
   border-bottom: 0;
 }
+
+/* ===================== CLI & Agent Onboarding dialog ===================== */
+.cli-trigger {
+  background: transparent;
+  font-family: var(--mono);
+  cursor: pointer;
+}
+
+dialog.rotor-dialog.rotor-dialog-wide {
+  width: min(740px, 94vw);
+}
+
+.cli-action-bar {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+
+.cli-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid var(--line2, var(--line));
+  background: transparent;
+  color: var(--fg);
+  font-size: 12.5px;
+  font-weight: 500;
+  text-decoration: none;
+  cursor: pointer;
+  transition:
+    border-color 0.15s ease,
+    background-color 0.15s ease;
+}
+
+.cli-btn:hover,
+.cli-btn:focus-visible {
+  border-color: var(--acc);
+  background: color-mix(in oklab, var(--acc) 12%, transparent);
+}
+
+.cli-btn.primary {
+  background: var(--acc);
+  border-color: var(--acc);
+  color: #fff;
+}
+
+.cli-btn.primary:hover,
+.cli-btn.primary:focus-visible {
+  filter: brightness(1.08);
+}
+
+.cli-tabs {
+  display: flex;
+  gap: 4px;
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 6px;
+}
+
+.cli-tab {
+  padding: 6px 12px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--mut);
+  font-size: 12.5px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cli-tab:hover,
+.cli-tab:focus-visible {
+  color: var(--fg);
+  background: color-mix(in oklab, var(--fg) 7%, transparent);
+}
+
+.cli-tab.active {
+  color: var(--fg);
+  border-color: var(--acc);
+  background: color-mix(in oklab, var(--acc) 14%, transparent);
+}
+
+.cli-panel {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.cli-panel[hidden] {
+  display: none;
+}
+
+.cli-snippet h4 {
+  margin: 0 0 6px;
+  font-size: 12px;
+  font-weight: 600;
+  color: var(--mut);
+}
+
+.cli-code-wrap {
+  position: relative;
+}
+
+.cli-code {
+  margin: 0;
+  padding: 10px 64px 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: color-mix(in oklab, var(--bg) 70%, var(--card));
+  font-family: var(--mono);
+  font-size: 12px;
+  line-height: 1.5;
+  overflow-x: auto;
+  white-space: pre;
+}
+
+.cli-copy-mini {
+  position: absolute;
+  top: 7px;
+  right: 8px;
+  padding: 3px 8px;
+  border-radius: 6px;
+  border: 1px solid var(--line);
+  background: var(--solid, var(--card));
+  color: var(--mut);
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cli-copy-mini:hover,
+.cli-copy-mini:focus-visible {
+  color: var(--fg);
+  border-color: var(--acc);
+}
+
+.cli-ref-table th {
+  width: 38%;
+  font-family: var(--mono);
+  font-size: 12px;
+}

@@ -12,7 +12,7 @@
 //   GOOGLE_API_KEY    API key, used by the Google Picker ("Open from Drive")
 //   GOOGLE_APP_ID     Cloud project *number*, used by the Picker to grant drive.file access
 import * as esbuild from "esbuild";
-import {readFile, writeFile, mkdir, copyFile} from "node:fs/promises";
+import {readFile, writeFile, mkdir, copyFile, chmod} from "node:fs/promises";
 import {watch as fsWatch} from "node:fs";
 import path from "node:path";
 import {fileURLToPath} from "node:url";
@@ -139,14 +139,17 @@ const EMBED_FILES = ["embed.html", "embed.js", "embed.css"];
 async function emitSiteAssets() {
     const d = r("dist");
     const libDir = r("dist/lib");
+    const docsDir = r("dist/docs");
     await mkdir(d, {recursive: true});
     await mkdir(libDir, {recursive: true});
+    await mkdir(docsDir, {recursive: true});
     await Promise.all([
         copyFile(r("src/pwa/manifest.webmanifest"), path.join(d, "manifest.webmanifest")),
         copyFile(r("src/pwa/sw.js"), path.join(d, "sw.js")),
         ...STATIC_ICONS.map(file => copyFile(r(`src/pwa/${file}`), path.join(d, file))),
         ...LEGAL_PAGES.map(file => copyFile(r(`src/${file}`), path.join(d, file))),
         ...EMBED_FILES.map(file => copyFile(r(`src/embed/${file}`), path.join(libDir, file))),
+        copyFile(r("docs/cli.md"), path.join(docsDir, "cli.md")).catch(() => {}),
     ]);
 }
 
@@ -222,7 +225,41 @@ const libUmdOpts = {
     plugins: [logLib("rotor.umd.js")],
 };
 
-const allOpts = [jsOpts, cssOpts, libEsmOpts, libUmdOpts];
+const cliOpts = {
+    bundle: true,
+    write: true,
+    minify: false,
+    legalComments: "none",
+    charset: "utf8",
+    logLevel: "warning",
+    platform: "node",
+    format: "esm",
+    target: "node22",
+    entryPoints: [r("src/js/cli/bin.js")],
+    outfile: r("dist/rotor.mjs"),
+    banner: {
+        js: [
+            "#!/usr/bin/env node",
+            "// Rotor Standalone Node.js CLI & Library — single-file zero-dependency bundle.",
+            "// Download: https://rotor.cognotik.com/rotor.mjs",
+            "// Usage:    node rotor.mjs --help",
+            "// Library:  import { loadNotebook, addRecord, queryRecords } from './rotor.mjs';",
+        ].join("\n"),
+    },
+    define: { __APP_VERSION__: DEFINE.__APP_VERSION__ },
+    plugins: [{
+        name: "rotor-log-cli",
+        setup(b) {
+            b.onEnd(async res => {
+                if (res.errors.length) return;
+                await chmod(r("dist/rotor.mjs"), 0o755);
+                console.log("✓ dist/rotor.mjs (Node.js CLI)");
+            });
+        },
+    }],
+};
+
+const allOpts = [jsOpts, cssOpts, libEsmOpts, libUmdOpts, cliOpts];
 
 if (WATCH) {
     const ctxs = await Promise.all(allOpts.map(o => esbuild.context(o)));
