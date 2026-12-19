@@ -1,6 +1,6 @@
 // Encrypted notes: password dialog, in-memory password cache, unlock / encrypt flows.
 // Nothing here is ever persisted: passwords, derived keys and plaintext live only in these variables.
-import { defineHonestPasswordInput } from '../../../../password-entropy/src/embed/index.ts';
+import { defineHonestPasswordInput } from '../vendor/honest-password-input.js';
 import { h, now } from '../util.js';
 import { state } from '../state.js';
 import { commit } from '../store.js';
