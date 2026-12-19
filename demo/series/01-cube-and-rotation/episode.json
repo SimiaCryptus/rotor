@@ -29,31 +29,31 @@
         {
           "kind": "screenshot",
           "text": "Starter notebook projected as Topic × Status, showing multi-topic echo badges.",
-          "imageRelPath": "screenshots/01-starter-cube.png",
+          "imageRelPath": "screenshots/01-starter-cube.webp",
           "alt": "Starter notebook projected as Topic × Status, showing multi-topic echo badges."
         },
         {
           "kind": "screenshot",
           "text": "Transposed grid with Status on rows and Topic on columns.",
-          "imageRelPath": "screenshots/02-transposed-grid.png",
+          "imageRelPath": "screenshots/02-transposed-grid.webp",
           "alt": "Transposed grid with Status on rows and Topic on columns."
         },
         {
           "kind": "screenshot",
           "text": "Count matrix cell mode for high-level overview of note distribution.",
-          "imageRelPath": "screenshots/03-count-mode.png",
+          "imageRelPath": "screenshots/03-count-mode.webp",
           "alt": "Count matrix cell mode for high-level overview of note distribution."
         },
         {
           "kind": "screenshot",
           "text": "Nested rows with Status and Week after pivoting via the command palette.",
-          "imageRelPath": "screenshots/04-week-on-rows.png",
+          "imageRelPath": "screenshots/04-week-on-rows.webp",
           "alt": "Nested rows with Status and Week after pivoting via the command palette."
         },
         {
           "kind": "screenshot",
           "text": "Switched back to the saved Topic × Status view.",
-          "imageRelPath": "screenshots/05-saved-view-return.png",
+          "imageRelPath": "screenshots/05-saved-view-return.webp",
           "alt": "Switched back to the saved Topic × Status view."
         }
       ],

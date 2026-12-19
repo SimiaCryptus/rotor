@@ -176,7 +176,7 @@
       "data": {
         "slug": "added-priority-dimension",
         "narrative": "Added a new Priority dimension via the command palette.",
-        "imageRelPath": "screenshots/01-added-priority-dimension.png",
+        "imageRelPath": "screenshots/01-added-priority-dimension.webp",
         "index": 1
       },
       "id": 6,
@@ -544,7 +544,7 @@
       "data": {
         "slug": "priority-by-status",
         "narrative": "Pivoted the cube to Priority × Status.",
-        "imageRelPath": "screenshots/02-priority-by-status.png",
+        "imageRelPath": "screenshots/02-priority-by-status.webp",
         "index": 2
       },
       "id": 19,
@@ -605,7 +605,7 @@
       "data": {
         "slug": "header-blacklist-filter",
         "narrative": "Hid Done notes using the column header context menu.",
-        "imageRelPath": "screenshots/03-header-blacklist-filter.png",
+        "imageRelPath": "screenshots/03-header-blacklist-filter.webp",
         "index": 3
       },
       "id": 22,
@@ -731,7 +731,7 @@
       "data": {
         "slug": "live-search",
         "narrative": "Live search filtering cells while preserving the Priority × Status grid.",
-        "imageRelPath": "screenshots/04-live-search.png",
+        "imageRelPath": "screenshots/04-live-search.webp",
         "index": 4
       },
       "id": 27,
@@ -889,7 +889,7 @@
       "data": {
         "slug": "saved-priority-board",
         "narrative": "Saved the custom Priority × Status layout as Priority Board.",
-        "imageRelPath": "screenshots/05-saved-priority-board.png",
+        "imageRelPath": "screenshots/05-saved-priority-board.webp",
         "index": 5
       },
       "id": 33,

@@ -29,31 +29,31 @@
         {
           "kind": "screenshot",
           "text": "Added a new Priority dimension via the command palette.",
-          "imageRelPath": "screenshots/01-added-priority-dimension.png",
+          "imageRelPath": "screenshots/01-added-priority-dimension.webp",
           "alt": "Added a new Priority dimension via the command palette."
         },
         {
           "kind": "screenshot",
           "text": "Pivoted the cube to Priority × Status.",
-          "imageRelPath": "screenshots/02-priority-by-status.png",
+          "imageRelPath": "screenshots/02-priority-by-status.webp",
           "alt": "Pivoted the cube to Priority × Status."
         },
         {
           "kind": "screenshot",
           "text": "Hid Done notes using the column header context menu.",
-          "imageRelPath": "screenshots/03-header-blacklist-filter.png",
+          "imageRelPath": "screenshots/03-header-blacklist-filter.webp",
           "alt": "Hid Done notes using the column header context menu."
         },
         {
           "kind": "screenshot",
           "text": "Live search filtering cells while preserving the Priority × Status grid.",
-          "imageRelPath": "screenshots/04-live-search.png",
+          "imageRelPath": "screenshots/04-live-search.webp",
           "alt": "Live search filtering cells while preserving the Priority × Status grid."
         },
         {
           "kind": "screenshot",
           "text": "Saved the custom Priority × Status layout as Priority Board.",
-          "imageRelPath": "screenshots/05-saved-priority-board.png",
+          "imageRelPath": "screenshots/05-saved-priority-board.webp",
           "alt": "Saved the custom Priority × Status layout as Priority Board."
         }
       ],

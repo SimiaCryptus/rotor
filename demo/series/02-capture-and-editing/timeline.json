@@ -209,7 +209,7 @@
       "data": {
         "slug": "quick-capture",
         "narrative": "Captured a new note directly into the AI × In progress cell.",
-        "imageRelPath": "screenshots/01-quick-capture.png",
+        "imageRelPath": "screenshots/01-quick-capture.webp",
         "index": 1
       },
       "id": 7,
@@ -335,7 +335,7 @@
       "data": {
         "slug": "auto-created-value",
         "narrative": "Quick capture created the Design row and placed an echo of the note in both AI and Design.",
-        "imageRelPath": "screenshots/02-auto-created-value.png",
+        "imageRelPath": "screenshots/02-auto-created-value.webp",
         "index": 2
       },
       "id": 12,
@@ -459,7 +459,7 @@
       "data": {
         "slug": "side-editor-markdown",
         "narrative": "Side panel editor in Markdown source mode with live rendered preview.",
-        "imageRelPath": "screenshots/03-side-editor-markdown.png",
+        "imageRelPath": "screenshots/03-side-editor-markdown.webp",
         "index": 3
       },
       "id": 17,
@@ -519,7 +519,7 @@
       "data": {
         "slug": "updated-coordinates",
         "narrative": "Updating Status in the side editor moved the note to the Done column immediately.",
-        "imageRelPath": "screenshots/04-updated-coordinates.png",
+        "imageRelPath": "screenshots/04-updated-coordinates.webp",
         "index": 4
       },
       "id": 20,
@@ -579,7 +579,7 @@
       "data": {
         "slug": "drag-and-undo",
         "narrative": "Dragged card across Status columns and restored it cleanly with Undo.",
-        "imageRelPath": "screenshots/05-drag-and-undo.png",
+        "imageRelPath": "screenshots/05-drag-and-undo.webp",
         "index": 5
       },
       "id": 23,
