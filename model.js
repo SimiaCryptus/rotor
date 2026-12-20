@@ -111,11 +111,7 @@ export default function createModel(THREE, opts = {}) {
         Math.floor(cycle / 3) * stepAngle + (phase < 1 ? easeStep(phase) * stepAngle : stepAngle);
       sliceMiddle.rotation.y =
         -Math.floor(cycle / 3) * stepAngle -
-        (phase >= 1 && phase < 2
-          ? easeStep(phase - 1) * stepAngle
-          : phase >= 2
-            ? stepAngle
-            : 0);
+        (phase >= 1 && phase < 2 ? easeStep(phase - 1) * stepAngle : phase >= 2 ? stepAngle : 0);
     },
   };
 }

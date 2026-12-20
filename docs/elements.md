@@ -37,13 +37,13 @@ External elements are stored as an optional `element` property on any `rotor/1` 
 }
 ```
 
-| Field | Type | Description |
-| :--- | :--- | :--- |
-| `type` | `string` | Exact declared media type (no content sniffing), matching Markdown2's handler types |
-| `title` | `string?` | Display title shown in the card header and list mode |
-| `source` | `string` | Element source text, base64 bytes (for uploaded images), or HTTPS URL (for `encoding: "uri"`) |
-| `encoding` | `'utf-8' \| 'base64' \| 'uri'` | Payload encoding (defaults to `'utf-8'`) |
-| `params` | `object?` | Optional handler parameters (e.g. `{ seed }` for Tartlet, `{ layout }` for Graphviz, `{ basemap }` for GeoJSON) |
+| Field      | Type                           | Description                                                                                                     |
+| :--------- | :----------------------------- | :-------------------------------------------------------------------------------------------------------------- |
+| `type`     | `string`                       | Exact declared media type (no content sniffing), matching Markdown2's handler types                             |
+| `title`    | `string?`                      | Display title shown in the card header and list mode                                                            |
+| `source`   | `string`                       | Element source text, base64 bytes (for uploaded images), or HTTPS URL (for `encoding: "uri"`)                   |
+| `encoding` | `'utf-8' \| 'base64' \| 'uri'` | Payload encoding (defaults to `'utf-8'`)                                                                        |
+| `params`   | `object?`                      | Optional handler parameters (e.g. `{ seed }` for Tartlet, `{ layout }` for Graphviz, `{ basemap }` for GeoJSON) |
 
 ---
 

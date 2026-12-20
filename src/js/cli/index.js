@@ -20,7 +20,8 @@ import { uid, now } from '../util.js';
 
 export const CLI_VERSION = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.0.0';
 
-const ROTOR_DATA_RE = /(<script\s+type="application\/json"\s+id="rotor-data">)([\s\S]*?)(<\/script>)/i;
+const ROTOR_DATA_RE =
+  /(<script\s+type="application\/json"\s+id="rotor-data">)([\s\S]*?)(<\/script>)/i;
 const VALID_DATE_SOURCES = new Set(['created', 'modified']);
 const VALID_GRANULARITIES = new Set(['day', 'week', 'month', 'quarter', 'year']);
 const VALID_SORTS = new Set(['created', 'modified', 'alpha']);
@@ -56,7 +57,9 @@ export function parseNotebookText(text) {
   if (trimmed.startsWith('<')) {
     const match = trimmed.match(ROTOR_DATA_RE);
     if (!match || !match[2].trim()) {
-      throw new CliDomainError('HTML file has no embedded Rotor notebook (<script id="rotor-data">).');
+      throw new CliDomainError(
+        'HTML file has no embedded Rotor notebook (<script id="rotor-data">).'
+      );
     }
     try {
       const doc = migrate(JSON.parse(match[2]));
@@ -77,9 +80,14 @@ export function serializeNotebook(doc, { format = 'json', htmlTemplate = null } 
   assertInvariants(doc);
   if (format === 'html') {
     if (!htmlTemplate || !ROTOR_DATA_RE.test(htmlTemplate)) {
-      throw new CliDomainError('Cannot write HTML output without an existing .rotor.html template.');
+      throw new CliDomainError(
+        'Cannot write HTML output without an existing .rotor.html template.'
+      );
     }
-    return htmlTemplate.replace(ROTOR_DATA_RE, (_m, open, _body, close) => open + embedJsonForHtml(doc) + close);
+    return htmlTemplate.replace(
+      ROTOR_DATA_RE,
+      (_m, open, _body, close) => open + embedJsonForHtml(doc) + close
+    );
   }
   return JSON.stringify(doc, null, 2) + '\n';
 }
@@ -103,7 +111,11 @@ export async function loadNotebook(filePath, stdinText = null) {
   return parseNotebookText(raw);
 }
 
-export async function saveNotebook(filePath, doc, { format = 'json', htmlTemplate = null, io = null } = {}) {
+export async function saveNotebook(
+  filePath,
+  doc,
+  { format = 'json', htmlTemplate = null, io = null } = {}
+) {
   const targetFormat =
     filePath && filePath !== '-' && /\.html?$/i.test(filePath) && htmlTemplate
       ? 'html'
@@ -162,12 +174,16 @@ function parseDimValuePair(spec, flagName = '--dim') {
   if (eq > 0 && (colon < 0 || eq < colon)) sep = eq;
   else if (colon > 0) sep = colon;
   if (sep <= 0) {
-    throw new CliUsageError(`Invalid ${flagName} "${spec}". Expected <dimension>=<value> (or <dimension>:<value>).`);
+    throw new CliUsageError(
+      `Invalid ${flagName} "${spec}". Expected <dimension>=<value> (or <dimension>:<value>).`
+    );
   }
   const dimRef = s.slice(0, sep).trim();
   const valRef = s.slice(sep + 1).trim();
   if (!dimRef || !valRef) {
-    throw new CliUsageError(`Invalid ${flagName} "${spec}". Both dimension and value are required.`);
+    throw new CliUsageError(
+      `Invalid ${flagName} "${spec}". Both dimension and value are required.`
+    );
   }
   return { dimRef, valRef };
 }
@@ -310,10 +326,14 @@ function ensureCoordValue(doc, dimRef, valRef, { strictValues = false } = {}) {
   if (dim.kind === 'date') {
     throw new CliDomainError(`Cannot assign coordinates on computed date dimension "${dim.name}".`);
   }
-  let val = dim.values.find((v) => v.id === valRef || v.label.toLowerCase() === valRef.toLowerCase());
+  let val = dim.values.find(
+    (v) => v.id === valRef || v.label.toLowerCase() === valRef.toLowerCase()
+  );
   if (!val) {
     if (strictValues) {
-      throw new CliDomainError(`Value "${valRef}" does not exist on dimension "${dim.name}" (--strict-values).`);
+      throw new CliDomainError(
+        `Value "${valRef}" does not exist on dimension "${dim.name}" (--strict-values).`
+      );
     }
     val = { id: uid('v'), label: valRef };
     dim.values.push(val);
@@ -368,7 +388,9 @@ export function updateRecord(
   const item = doc.items.find((i) => i.id === id);
   if (!item) throw new CliDomainError(`Record not found: "${id}".`);
   if (item.enc && content !== undefined) {
-    throw new CliDomainError(`Record "${id}" is encrypted; plaintext content cannot be overwritten directly.`);
+    throw new CliDomainError(
+      `Record "${id}" is encrypted; plaintext content cannot be overwritten directly.`
+    );
   }
   if (content !== undefined) item.content = String(content);
 
@@ -461,7 +483,9 @@ export function queryRecords(
     if (val) (exc[dim.id] ||= []).push(val.id);
   }
 
-  const q = String(query ?? '').trim().toLowerCase();
+  const q = String(query ?? '')
+    .trim()
+    .toLowerCase();
   const setOf = (it, did) => {
     const s = coordsOf(doc, it, did);
     return s.length ? s : [null];
@@ -520,7 +544,16 @@ export function formatRecordObject(doc, item) {
 
 export function projectNotebook(
   doc,
-  { viewRef = null, rows = null, cols = null, dims = [], excludes = [], query = '', showEmpty = true, showUnassigned = true } = {}
+  {
+    viewRef = null,
+    rows = null,
+    cols = null,
+    dims = [],
+    excludes = [],
+    query = '',
+    showEmpty = true,
+    showUnassigned = true,
+  } = {}
 ) {
   let baseView = null;
   if (viewRef) {
@@ -531,15 +564,16 @@ export function projectNotebook(
       doc.views.find((v) => v.name.toLowerCase().startsWith(low));
     if (!baseView) throw new CliDomainError(`View not found: "${viewRef}".`);
   } else {
-    baseView = doc.views.find((v) => v.id === doc.activeView) || doc.views[0] || {
-      id: 'w_adhoc',
-      name: 'Ad-hoc',
-      rows: [],
-      cols: [],
-      pages: {},
-      excludes: {},
-      options: { showEmpty: true, showUnassigned: true },
-    };
+    baseView = doc.views.find((v) => v.id === doc.activeView) ||
+      doc.views[0] || {
+        id: 'w_adhoc',
+        name: 'Ad-hoc',
+        rows: [],
+        cols: [],
+        pages: {},
+        excludes: {},
+        options: { showEmpty: true, showUnassigned: true },
+      };
   }
 
   const resolveAxis = (refs) =>
@@ -694,7 +728,15 @@ Exit codes:
 
 // ---- Argument parsing ----
 
-const REPEATABLE_FLAGS = new Set(['dim', 'exclude', 'unassigned', 'value', 'set-dim', 'add-dim', 'remove-dim']);
+const REPEATABLE_FLAGS = new Set([
+  'dim',
+  'exclude',
+  'unassigned',
+  'value',
+  'set-dim',
+  'add-dim',
+  'remove-dim',
+]);
 const BOOLEAN_FLAGS = new Set([
   'json',
   'help',
@@ -786,12 +828,18 @@ function formatTable(headers, rows) {
     Math.max(h.length, ...rows.map((r) => String(r[i] ?? '').length))
   );
   const sep = widths.map((w) => '-'.repeat(w)).join('  ');
-  const fmtRow = (cols) => cols.map((c, i) => String(c ?? '').padEnd(widths[i])).join('  ').trimEnd();
+  const fmtRow = (cols) =>
+    cols
+      .map((c, i) => String(c ?? '').padEnd(widths[i]))
+      .join('  ')
+      .trimEnd();
   return [fmtRow(headers), sep, ...rows.map(fmtRow)].join('\n') + '\n';
 }
 
 function summarizeText(str, max = 72) {
-  const single = String(str ?? '').replace(/\s+/g, ' ').trim();
+  const single = String(str ?? '')
+    .replace(/\s+/g, ' ')
+    .trim();
   return single.length > max ? single.slice(0, max - 1) + '…' : single;
 }
 
@@ -833,7 +881,8 @@ export async function runCli(argv, io = {}) {
     // ---- init ----
     if (cmd === 'init') {
       const file = positionals[1];
-      if (!file) throw new CliUsageError('Usage: rotor init <file> [--empty] [--title <name>] [--force]');
+      if (!file)
+        throw new CliUsageError('Usage: rotor init <file> [--empty] [--title <name>] [--force]');
       if (file !== '-' && !flags.force) {
         try {
           await access(file);
@@ -858,7 +907,9 @@ export async function runCli(argv, io = {}) {
             views: doc.views.length,
           });
         } else {
-          stdout(`Created ${file} (“${doc.title}”, ${doc.dimensions.length} dimensions, ${doc.items.length} records)\n`);
+          stdout(
+            `Created ${file} (“${doc.title}”, ${doc.dimensions.length} dimensions, ${doc.items.length} records)\n`
+          );
         }
       }
       return 0;
@@ -918,7 +969,10 @@ export async function runCli(argv, io = {}) {
         views: doc.views.length,
       };
       if (flags.json) emitJson(res);
-      else stdout(`OK: ${doc.title} (${doc.items.length} records, ${doc.dimensions.length} dimensions, ${doc.views.length} views)\n`);
+      else
+        stdout(
+          `OK: ${doc.title} (${doc.items.length} records, ${doc.dimensions.length} dimensions, ${doc.views.length} views)\n`
+        );
       return 0;
     }
 
@@ -940,7 +994,9 @@ export async function runCli(argv, io = {}) {
             id: d.id,
             name: d.name,
             kind: d.kind,
-            ...(d.kind === 'date' ? { source: d.source || 'created', granularity: d.granularity || 'week' } : {}),
+            ...(d.kind === 'date'
+              ? { source: d.source || 'created', granularity: d.granularity || 'week' }
+              : {}),
             ...(d.note ? { note: d.note } : {}),
             values: vals,
           };
@@ -1049,7 +1105,8 @@ export async function runCli(argv, io = {}) {
 
       if (sub === 'list' || sub === 'ls' || sub === 'search' || sub === 'find') {
         const { doc } = await loadNotebook(file, stdinText);
-        const positionalQuery = sub === 'search' || sub === 'find' ? positionals.slice(3).join(' ') : '';
+        const positionalQuery =
+          sub === 'search' || sub === 'find' ? positionals.slice(3).join(' ') : '';
         const query = flags.query ?? positionalQuery;
         const limit = flags.limit !== undefined ? Number(flags.limit) : null;
         const items = queryRecords(doc, {
@@ -1092,7 +1149,9 @@ export async function runCli(argv, io = {}) {
               `Coordinates: ${formatCoordsInline(rec.coords)}`,
               `Created:     ${rec.created}`,
               `Modified:    ${rec.modified}`,
-              rec.element ? `Element:     ${rec.element.type} (${rec.element.title || 'untitled'})` : null,
+              rec.element
+                ? `Element:     ${rec.element.type} (${rec.element.title || 'untitled'})`
+                : null,
               '',
               rec.content,
             ]
@@ -1246,7 +1305,8 @@ export async function runCli(argv, io = {}) {
 
       if (sub === 'add') {
         const name = positionals[3];
-        if (!name) throw new CliUsageError('Usage: rotor views add <file> <name> [--rows d1] [--cols d2]');
+        if (!name)
+          throw new CliUsageError('Usage: rotor views add <file> <name> [--rows d1] [--cols d2]');
         const { doc, format, htmlTemplate } = await loadNotebook(file, stdinText);
         const resolveAxis = (refs) =>
           refs.map((r) => {

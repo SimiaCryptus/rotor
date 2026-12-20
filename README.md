@@ -35,23 +35,23 @@ npm run serve        # Serve dist/ on http://localhost:8080
 
 ## Documentation
 
-| Document | Topic |
-| :--- | :--- |
-| [COGNOTIK.md](COGNOTIK.md) | End-user overview & feature walkthrough |
-| [docs/model.md](docs/model.md) | `rotor/1` data model, invariants, IDs, undo, and migrations |
-| [docs/format.md](docs/format.md) | `.rotor`, `.rotor.html`, and AES-256-GCM envelope format specification |
-| [docs/architecture.md](docs/architecture.md) | Source layout, module layering, state flow, and build pipeline |
-| [docs/views.md](docs/views.md) | Views, filters, projection semantics, and drag/edit gestures |
-| [docs/crypto.md](docs/crypto.md) | Password-based per-note encryption design and limits |
-| [docs/storage.md](docs/storage.md) | Browser storage, snapshots, file save modes, and conflict handling |
-| [docs/security.md](docs/security.md) | Threat model, CSP, sanitization, and key handling |
-| [docs/shortcuts.md](docs/shortcuts.md) | Keyboard shortcuts, mouse gestures, menus, and palette commands |
-| [docs/cli.md](docs/cli.md) | Standalone Node.js CLI (`rotor.mjs`) & programmatic scripting reference |
-| [docs/agents.md](docs/agents.md) | Optional Cognotik AI agents, scopes, and proposal review |
-| [docs/drive.md](docs/drive.md) | Google Drive build, OAuth/Picker setup, and autosave |
-| [docs/elements.md](docs/elements.md) | External element cards (images, Tartlet, Plotly, Vega-Lite, Mermaid, maps, etc.) |
-| [docs/embedding.md](docs/embedding.md) | Embeddable library (`rotor.js`), `<rotor-view>` custom element, and `mount()` API |
-| [docs/pwa.md](docs/pwa.md) | PWA manifest, OS file handlers, and service worker |
+| Document                                     | Topic                                                                             |
+| :------------------------------------------- | :-------------------------------------------------------------------------------- |
+| [COGNOTIK.md](COGNOTIK.md)                   | End-user overview & feature walkthrough                                           |
+| [docs/model.md](docs/model.md)               | `rotor/1` data model, invariants, IDs, undo, and migrations                       |
+| [docs/format.md](docs/format.md)             | `.rotor`, `.rotor.html`, and AES-256-GCM envelope format specification            |
+| [docs/architecture.md](docs/architecture.md) | Source layout, module layering, state flow, and build pipeline                    |
+| [docs/views.md](docs/views.md)               | Views, filters, projection semantics, and drag/edit gestures                      |
+| [docs/crypto.md](docs/crypto.md)             | Password-based per-note encryption design and limits                              |
+| [docs/storage.md](docs/storage.md)           | Browser storage, snapshots, file save modes, and conflict handling                |
+| [docs/security.md](docs/security.md)         | Threat model, CSP, sanitization, and key handling                                 |
+| [docs/shortcuts.md](docs/shortcuts.md)       | Keyboard shortcuts, mouse gestures, menus, and palette commands                   |
+| [docs/cli.md](docs/cli.md)                   | Standalone Node.js CLI (`rotor.mjs`) & programmatic scripting reference           |
+| [docs/agents.md](docs/agents.md)             | Optional Cognotik AI agents, scopes, and proposal review                          |
+| [docs/drive.md](docs/drive.md)               | Google Drive build, OAuth/Picker setup, and autosave                              |
+| [docs/elements.md](docs/elements.md)         | External element cards (images, Tartlet, Plotly, Vega-Lite, Mermaid, maps, etc.)  |
+| [docs/embedding.md](docs/embedding.md)       | Embeddable library (`rotor.js`), `<rotor-view>` custom element, and `mount()` API |
+| [docs/pwa.md](docs/pwa.md)                   | PWA manifest, OS file handlers, and service worker                                |
 
 ## License
 

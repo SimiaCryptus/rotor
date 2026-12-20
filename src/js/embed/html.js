@@ -41,9 +41,7 @@ export function parseRotorSource(input, { fallbackStarter = false } = {}) {
   }
   const trimmed = input.trim();
   if (trimmed.startsWith('<')) {
-    const m = trimmed.match(
-      /<script[^>]*\bid=["']rotor-data["'][^>]*>([\s\S]*?)<\/script>/i
-    );
+    const m = trimmed.match(/<script[^>]*\bid=["']rotor-data["'][^>]*>([\s\S]*?)<\/script>/i);
     if (!m || !m[1].trim()) {
       throw new Error('HTML source has no embedded rotor-data notebook');
     }
@@ -76,8 +74,13 @@ function renderCardHtml(doc, view, item, primary, cellMode, plaintexts) {
   let body;
   if (cellMode === 'list') {
     if (item.element && !locked) {
-      const firstCap = text.split('\n').find((l) => l.trim())?.replace(/^#+\s*/, '');
-      const line = firstCap ? `${elementSummary(item.element)} — ${firstCap}` : elementSummary(item.element);
+      const firstCap = text
+        .split('\n')
+        .find((l) => l.trim())
+        ?.replace(/^#+\s*/, '');
+      const line = firstCap
+        ? `${elementSummary(item.element)} — ${firstCap}`
+        : elementSummary(item.element);
       body = `<span class="rv-card-line">${escapeHtml(line)}</span>`;
     } else {
       const firstLine =
@@ -174,9 +177,7 @@ export function renderToHtml(docOrSource, options = {}) {
     `<th class="rv-corner" scope="col">${escapeHtml(cornerLabel)}</th>`,
     ...proj.colKeys.map((c) => {
       const label =
-        c.length === 0
-          ? 'Notes'
-          : c.map((vid, i) => valLabel(doc, view.cols[i], vid)).join(' / ');
+        c.length === 0 ? 'Notes' : c.map((vid, i) => valLabel(doc, view.cols[i], vid)).join(' / ');
       const count = proj.colCount(c);
       return `<th class="rv-col-head" scope="col"><span class="rv-head-label">${escapeHtml(label)}</span><span class="rv-count">${count}</span></th>`;
     }),

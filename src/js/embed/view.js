@@ -2,14 +2,7 @@
 // Zero shared mutable state, Shadow DOM isolation, fail-closed remote `src` policy,
 // and in-memory-only AES-256-GCM note decryption.
 import { clone, now, uid } from '../util.js';
-import {
-  assertInvariants,
-  coordsOf,
-  dimOf,
-  isDate,
-  starterDoc,
-  valLabel,
-} from '../model/doc.js';
+import { assertInvariants, coordsOf, dimOf, isDate, starterDoc, valLabel } from '../model/doc.js';
 import { cellAddress, project } from '../model/project.js';
 import { parseCapture } from '../model/capture.js';
 import { renderMarkdown } from '../model/markdown.js';
@@ -27,7 +20,10 @@ import {
 let cachedSheet = null;
 function getStyleSheet() {
   if (cachedSheet) return cachedSheet;
-  if (typeof CSSStyleSheet !== 'undefined' && typeof CSSStyleSheet.prototype.replaceSync === 'function') {
+  if (
+    typeof CSSStyleSheet !== 'undefined' &&
+    typeof CSSStyleSheet.prototype.replaceSync === 'function'
+  ) {
     const s = new CSSStyleSheet();
     s.replaceSync(defaultCss);
     cachedSheet = s;
@@ -38,12 +34,14 @@ function getStyleSheet() {
 
 /** Remove common indentation and surrounding blank lines (for sources inlined in HTML). */
 export function dedent(text) {
-  const lines = String(text ?? '').replace(/\r\n?/g, '\n').split('\n');
+  const lines = String(text ?? '')
+    .replace(/\r\n?/g, '\n')
+    .split('\n');
   while (lines.length > 0 && lines[0].trim() === '') lines.shift();
   while (lines.length > 0 && lines[lines.length - 1].trim() === '') lines.pop();
   const indents = lines
     .filter((l) => l.trim() !== '')
-    .map((l) => (/^[ \t]*/.exec(l)?.[0].length ?? 0));
+    .map((l) => /^[ \t]*/.exec(l)?.[0].length ?? 0);
   const cut = indents.length === 0 ? 0 : Math.min(...indents);
   return lines.map((l) => l.slice(cut)).join('\n');
 }
@@ -225,7 +223,8 @@ class RotorViewImpl {
     }
     try {
       const fetchFn = this.#options.fetch || globalThis.fetch;
-      if (typeof fetchFn !== 'function') throw new Error('fetch() is not available in this environment');
+      if (typeof fetchFn !== 'function')
+        throw new Error('fetch() is not available in this environment');
       const res = await fetchFn(check.url, { credentials: 'omit' });
       if (!res.ok) throw new Error(`HTTP ${res.status} loading ${check.url}`);
       const text = await res.text();
@@ -341,7 +340,8 @@ class RotorViewImpl {
   async unlock(password) {
     if (!this.#doc || this.#destroyed || !password) return 0;
     if (!cryptoAvailable()) {
-      this.#unlockError = 'Web Crypto is unavailable in this context (requires HTTPS or localhost).';
+      this.#unlockError =
+        'Web Crypto is unavailable in this context (requires HTTPS or localhost).';
       this.#render();
       return 0;
     }
@@ -632,7 +632,9 @@ class RotorViewImpl {
             'Cancel'
           )
         ),
-        this.#unlockError ? el(d, 'span', { style: 'color: var(--rv-danger)' }, this.#unlockError) : null
+        this.#unlockError
+          ? el(d, 'span', { style: 'color: var(--rv-danger)' }, this.#unlockError)
+          : null
       );
       root.append(form);
     }
@@ -677,8 +679,20 @@ class RotorViewImpl {
       );
 
       const barChildren = [
-        el(d, 'label', { class: 'rv-control-group' }, el(d, 'span', { class: 'rv-label' }, 'Rows'), rowSel),
-        el(d, 'label', { class: 'rv-control-group' }, el(d, 'span', { class: 'rv-label' }, 'Cols'), colSel),
+        el(
+          d,
+          'label',
+          { class: 'rv-control-group' },
+          el(d, 'span', { class: 'rv-label' }, 'Rows'),
+          rowSel
+        ),
+        el(
+          d,
+          'label',
+          { class: 'rv-control-group' },
+          el(d, 'span', { class: 'rv-label' }, 'Cols'),
+          colSel
+        ),
         transposeBtn,
       ];
 
@@ -755,7 +769,9 @@ class RotorViewImpl {
     const proj = project(this.#doc, v, this.#search);
 
     if (proj.rowKeys.length === 0 || proj.colKeys.length === 0) {
-      tableWrap.replaceChildren(el(d, 'p', { class: 'rv-empty' }, 'No matching items in this projection.'));
+      tableWrap.replaceChildren(
+        el(d, 'p', { class: 'rv-empty' }, 'No matching items in this projection.')
+      );
       return;
     }
 
@@ -895,13 +911,20 @@ class RotorViewImpl {
                 ?.replace(/^#+\s*/, '') || '(empty)';
             card.append(el(d, 'span', { class: 'rv-card-line' }, firstLine));
           } else {
-            card.append(el(d, 'div', { class: 'rv-card-md', html: renderMarkdown(text || '*(empty)*') }));
+            card.append(
+              el(d, 'div', { class: 'rv-card-md', html: renderMarkdown(text || '*(empty)*') })
+            );
           }
 
           const badges = [];
           if (isEnc && !locked) {
             badges.push(
-              el(d, 'span', { class: 'rv-badge', title: 'Encrypted · decrypted for this session' }, '🔓')
+              el(
+                d,
+                'span',
+                { class: 'rv-badge', title: 'Encrypted · decrypted for this session' },
+                '🔓'
+              )
             );
           }
           if (!primary) {
@@ -915,11 +938,18 @@ class RotorViewImpl {
                       .join(', ')}`
                 )
                 .join('; ') || 'several places';
-            badges.push(el(d, 'span', { class: 'rv-badge', title: `Echo — also in ${where}` }, '↺'));
+            badges.push(
+              el(d, 'span', { class: 'rv-badge', title: `Echo — also in ${where}` }, '↺')
+            );
           }
           if (item.provenance && !item.provenance.edited) {
             badges.push(
-              el(d, 'span', { class: 'rv-badge', title: `drafted by ${item.provenance.agent || 'agent'}` }, '✦')
+              el(
+                d,
+                'span',
+                { class: 'rv-badge', title: `drafted by ${item.provenance.agent || 'agent'}` },
+                '✦'
+              )
             );
           }
           if (badges.length) card.append(el(d, 'div', { class: 'rv-badges' }, ...badges));

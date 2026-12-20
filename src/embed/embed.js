@@ -16,7 +16,10 @@ const verEl = document.getElementById('version');
 if (verEl) verEl.textContent = `v${version}`;
 
 // Adopt defaultCss for the static renderToHtml() section
-if (typeof CSSStyleSheet !== 'undefined' && typeof CSSStyleSheet.prototype.replaceSync === 'function') {
+if (
+  typeof CSSStyleSheet !== 'undefined' &&
+  typeof CSSStyleSheet.prototype.replaceSync === 'function'
+) {
   const sheet = new CSSStyleSheet();
   sheet.replaceSync(defaultCss);
   document.adoptedStyleSheets = [...document.adoptedStyleSheets, sheet];

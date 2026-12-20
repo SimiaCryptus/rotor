@@ -100,12 +100,7 @@ function showNativeDialog(id, title, bodyNodes, triggerEl) {
   const dlg = h(
     'dialog',
     { id, class: 'rotor-dialog', 'aria-labelledby': `${id}-title` },
-    h(
-      'div',
-      { class: 'rotor-dialog-head' },
-      h('h2', { id: `${id}-title` }, title),
-      closeBtn
-    ),
+    h('div', { class: 'rotor-dialog-head' }, h('h2', { id: `${id}-title` }, title), closeBtn),
     h('div', { class: 'rotor-dialog-body' }, ...bodyNodes)
   );
   dlg.addEventListener('click', (e) => {
@@ -134,9 +129,7 @@ export function openAbout(triggerEl) {
         log.info('Log level changed', { level: e.target.value });
       },
     },
-    ...LOG_LEVELS.map((lvl) =>
-      h('option', { value: lvl, selected: getLogLevel() === lvl }, lvl)
-    )
+    ...LOG_LEVELS.map((lvl) => h('option', { value: lvl, selected: getLogLevel() === lvl }, lvl))
   );
 
   const copyStatus = h('span', { class: 'muted about-copy-status', 'aria-live': 'polite' });
@@ -257,7 +250,12 @@ export function openAbout(triggerEl) {
     )
   );
 
-  showNativeDialog('aboutDialog', 'About Rotor', [identity, privacy, links, diagnostics], triggerEl);
+  showNativeDialog(
+    'aboutDialog',
+    'About Rotor',
+    [identity, privacy, links, diagnostics],
+    triggerEl
+  );
 }
 
 export function openShortcuts(triggerEl) {

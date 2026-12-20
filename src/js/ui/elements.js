@@ -79,7 +79,8 @@ export function installElementFrameHost() {
       frame.style.height = `${Math.max(48, Math.min(cap, Math.ceil(data.height)))}px`;
       host?.setAttribute('data-m2-ready', '');
     } else if (data.type === 'm2-error') {
-      const msg = typeof data.message === 'string' ? data.message.slice(0, 300) : 'could not render';
+      const msg =
+        typeof data.message === 'string' ? data.message.slice(0, 300) : 'could not render';
       host?.setAttribute('data-m2-error', msg);
     }
   });
@@ -104,7 +105,9 @@ export async function readImageFileAsElement(file) {
   if (!file) throw new Error('No file selected');
   const type = (file.type || '').toLowerCase();
   if (!isImageType(type)) {
-    throw new Error(`Unsupported image type "${type || 'unknown'}". Use PNG, JPEG, GIF, WebP, AVIF, or SVG.`);
+    throw new Error(
+      `Unsupported image type "${type || 'unknown'}". Use PNG, JPEG, GIF, WebP, AVIF, or SVG.`
+    );
   }
   if (file.size > MAX_IMAGE_FILE_BYTES) {
     throw new Error(`Image is too large (${(file.size / 1024 / 1024).toFixed(1)} MB; max 4 MB).`);

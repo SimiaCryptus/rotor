@@ -125,7 +125,8 @@ export const ELEMENT_CATALOG = [
     encoding: 'utf-8',
     defaultTitle: 'Mermaid diagram',
     sandbox: 'mermaid',
-    template: 'flowchart LR\n  Cube[Rotor Cube] --> Proj[Projection]\n  Proj --> View[Writable View]',
+    template:
+      'flowchart LR\n  Cube[Rotor Cube] --> Proj[Projection]\n  Proj --> View[Writable View]',
     hint: 'Flowchart, sequence, state, or ER diagram',
   },
   {
@@ -149,7 +150,8 @@ export const ELEMENT_CATALOG = [
     encoding: 'utf-8',
     defaultTitle: 'Equation',
     sandbox: 'math',
-    template: 'E = mc^2 \\quad\\text{and}\\quad \\int_0^\\infty e^{-x^2}\\,dx = \\frac{\\sqrt{\\pi}}{2}',
+    template:
+      'E = mc^2 \\quad\\text{and}\\quad \\int_0^\\infty e^{-x^2}\\,dx = \\frac{\\sqrt{\\pi}}{2}',
     hint: 'LaTeX math rendered with MathJax',
   },
   {
@@ -161,7 +163,8 @@ export const ELEMENT_CATALOG = [
     encoding: 'utf-8',
     defaultTitle: 'Calculator',
     sandbox: 'datacalc',
-    template: 'input seats: integer = 10 { min: 1 }\ninput price: money(USD) = 29 { min: 0 }\nmrr = seats * price\nview form(seats, price) -> mrr',
+    template:
+      'input seats: integer = 10 { min: 1 }\ninput price: money(USD) = 29 { min: 0 }\nmrr = seats * price\nview form(seats, price) -> mrr',
     hint: 'Interactive reactive formula sheet',
   },
   {
@@ -200,7 +203,8 @@ export const ELEMENT_CATALOG = [
     encoding: 'utf-8',
     defaultTitle: '3D scene',
     sandbox: 'x3d',
-    template: '<X3D><Scene><Shape><Appearance><Material diffuseColor="0.4 0.35 0.95"/></Appearance><Box/></Shape></Scene></X3D>',
+    template:
+      '<X3D><Scene><Shape><Appearance><Material diffuseColor="0.4 0.35 0.95"/></Appearance><Box/></Shape></Scene></X3D>',
     hint: 'Interactive 3D X3D XML scene',
   },
   {
@@ -222,7 +226,8 @@ export const ELEMENT_CATALOG = [
     type: 'text/uri-list',
     encoding: 'utf-8',
     defaultTitle: 'Embedded page',
-    template: 'https://www.openstreetmap.org/export/embed.html?bbox=-0.0106%2C51.4747%2C0.0057%2C51.4813&layer=mapnik',
+    template:
+      'https://www.openstreetmap.org/export/embed.html?bbox=-0.0106%2C51.4747%2C0.0057%2C51.4813&layer=mapnik',
     hint: 'HTTPS page in a sandboxed iframe (click-to-load)',
   },
 ];
@@ -262,7 +267,9 @@ export function isImageType(type) {
 }
 
 export function elementCatalogEntry(kindOrType) {
-  const q = String(kindOrType || '').trim().toLowerCase();
+  const q = String(kindOrType || '')
+    .trim()
+    .toLowerCase();
   if (!q) return null;
   if (IMAGE_TYPES.has(q)) return ELEMENT_CATALOG.find((e) => e.id === 'image') || null;
   return (
@@ -469,8 +476,7 @@ export function renderElementHtml(el, options = {}) {
     const rows = parseCsvRows(source);
     if (!rows.length) return '<div class="el-empty">Empty CSV table.</div>';
     const [head, ...body] = rows;
-    const tr = (r, tag) =>
-      `<tr>${r.map((c) => `<${tag}>${escapeHtml(c)}</${tag}>`).join('')}</tr>`;
+    const tr = (r, tag) => `<tr>${r.map((c) => `<${tag}>${escapeHtml(c)}</${tag}>`).join('')}</tr>`;
     return `<div class="el-table-wrap"><table class="el-table"><thead>${tr(head, 'th')}</thead><tbody>${body
       .slice(0, 50)
       .map((r) => tr(r, 'td'))
@@ -526,7 +532,12 @@ export function renderElementHtml(el, options = {}) {
   if (type === 'application/vnd.plotly.v1+json') {
     try {
       const parsed = JSON.parse(source);
-      if (!parsed || typeof parsed !== 'object' || Array.isArray(parsed) || !Array.isArray(parsed.data)) {
+      if (
+        !parsed ||
+        typeof parsed !== 'object' ||
+        Array.isArray(parsed) ||
+        !Array.isArray(parsed.data)
+      ) {
         throw new Error('a Plotly figure must be a JSON object with a "data" array');
       }
       const pretty = JSON.stringify(parsed, null, 2);

@@ -1,67 +1,107 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en" data-default-theme="system">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Episode 1 — The Note Cube &amp; Rotation</title>
-  <meta name="demo-duration" content="74.5s" />
-  <meta name="demo-tts-provider" content="elevenlabs" />
-  <meta name="demo-cue-count" content="7" />
-  <meta name="demo-timeline" content="timeline.json" />
-  <link rel="stylesheet" href="../../themes.css" />
-  <link rel="stylesheet" href="../../demo.css" />
-  <script src="../../theme.js"></script>
-</head>
-<body>
-  <header class="site-header">
-    <div class="site-header-inner">
-      <div class="site-header-top">
-        <nav class="breadcrumbs"><a href="../index.html">Demo Series</a></nav>
-        <label class="theme-picker">Theme <select id="demo-theme-select" aria-label="Color theme"></select></label>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Episode 1 — The Note Cube &amp; Rotation</title>
+    <meta name="demo-duration" content="74.5s" />
+    <meta name="demo-tts-provider" content="elevenlabs" />
+    <meta name="demo-cue-count" content="7" />
+    <meta name="demo-timeline" content="timeline.json" />
+    <link rel="stylesheet" href="../../themes.css" />
+    <link rel="stylesheet" href="../../demo.css" />
+    <script src="../../theme.js"></script>
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="site-header-inner">
+        <div class="site-header-top">
+          <nav class="breadcrumbs"><a href="../index.html">Demo Series</a></nav>
+          <label class="theme-picker"
+            >Theme
+            <select id="demo-theme-select" aria-label="Color theme"></select
+          ></label>
+        </div>
+        <h1>Episode 1 — The Note Cube &amp; Rotation</h1>
+        <ul class="meta-list">
+          <li><strong>Generated:</strong> 2026-12-18T17:57:15.095Z</li>
+          <li><strong>Tests:</strong> 1/1 passed</li>
+          <li><strong>Screenshots:</strong> 5</li>
+          <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
+          <li>
+            <strong>Video:</strong> <a href="video.mp4">video.mp4</a> (74.5s, 7 cues via
+            <code>elevenlabs</code>)
+          </li>
+          <li>
+            <strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a>
+          </li>
+        </ul>
       </div>
-      <h1>Episode 1 — The Note Cube &amp; Rotation</h1>
-      <ul class="meta-list">
-        <li><strong>Generated:</strong> 2026-12-18T17:57:15.095Z</li>
-        <li><strong>Tests:</strong> 1/1 passed</li>
-        <li><strong>Screenshots:</strong> 5</li>
-        <li><strong>Timeline Metadata:</strong> <a href="timeline.json">timeline.json</a></li>
-        <li><strong>Video:</strong> <a href="video.mp4">video.mp4</a> (74.5s, 7 cues via <code>elevenlabs</code>)</li>
-        <li><strong>Subtitles:</strong> <a href="video.srt">SRT</a> / <a href="video.vtt">VTT</a></li>
-      </ul>
-    </div>
-  </header>
-  <main>
-    <section class="video-section">
-      <h2>Narrated Video</h2>
-      <video class="video-player" controls preload="metadata" src="video.mp4">
-        <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
-      </video>
-      <p class="video-links">Download: <a href="video.mp4">video.mp4</a> · Subtitles: <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a></p>
-    </section>
-    <section class="report-section">
-      <h2>1. Episode 1: The note cube, rotation, display modes, and saved views <span class="status-badge passed">PASS (74.2s)</span></h2>
+    </header>
+    <main>
+      <section class="video-section">
+        <h2>Narrated Video</h2>
+        <video class="video-player" controls preload="metadata" src="video.mp4">
+          <track kind="subtitles" srclang="en" label="English" src="video.vtt" />
+        </video>
+        <p class="video-links">
+          Download: <a href="video.mp4">video.mp4</a> · Subtitles:
+          <a href="video.srt">video.srt</a> / <a href="video.vtt">video.vtt</a>
+        </p>
+      </section>
+      <section class="report-section">
+        <h2>
+          1. Episode 1: The note cube, rotation, display modes, and saved views
+          <span class="status-badge passed">PASS (74.2s)</span>
+        </h2>
         <figure class="screenshot-card">
-          <figcaption>Starter notebook projected as Topic × Status, showing multi-topic echo badges.</figcaption>
-          <img src="screenshots/01-starter-cube.webp" alt="Starter notebook projected as Topic × Status, showing multi-topic echo badges." loading="lazy" />
+          <figcaption>
+            Starter notebook projected as Topic × Status, showing multi-topic echo badges.
+          </figcaption>
+          <img
+            src="screenshots/01-starter-cube.webp"
+            alt="Starter notebook projected as Topic × Status, showing multi-topic echo badges."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
           <figcaption>Transposed grid with Status on rows and Topic on columns.</figcaption>
-          <img src="screenshots/02-transposed-grid.webp" alt="Transposed grid with Status on rows and Topic on columns." loading="lazy" />
+          <img
+            src="screenshots/02-transposed-grid.webp"
+            alt="Transposed grid with Status on rows and Topic on columns."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>Count matrix cell mode for high-level overview of note distribution.</figcaption>
-          <img src="screenshots/03-count-mode.webp" alt="Count matrix cell mode for high-level overview of note distribution." loading="lazy" />
+          <figcaption>
+            Count matrix cell mode for high-level overview of note distribution.
+          </figcaption>
+          <img
+            src="screenshots/03-count-mode.webp"
+            alt="Count matrix cell mode for high-level overview of note distribution."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
-          <figcaption>Nested rows with Status and Week after pivoting via the command palette.</figcaption>
-          <img src="screenshots/04-week-on-rows.webp" alt="Nested rows with Status and Week after pivoting via the command palette." loading="lazy" />
+          <figcaption>
+            Nested rows with Status and Week after pivoting via the command palette.
+          </figcaption>
+          <img
+            src="screenshots/04-week-on-rows.webp"
+            alt="Nested rows with Status and Week after pivoting via the command palette."
+            loading="lazy"
+          />
         </figure>
         <figure class="screenshot-card">
           <figcaption>Switched back to the saved Topic × Status view.</figcaption>
-          <img src="screenshots/05-saved-view-return.webp" alt="Switched back to the saved Topic × Status view." loading="lazy" />
+          <img
+            src="screenshots/05-saved-view-return.webp"
+            alt="Switched back to the saved Topic × Status view."
+            loading="lazy"
+          />
         </figure>
-    </section>
-  </main>
-  <footer class="site-footer">Generated by <code>Rotor</code> Playwright demo suite.</footer>
-</body>
+      </section>
+    </main>
+    <footer class="site-footer">Generated by <code>Rotor</code> Playwright demo suite.</footer>
+  </body>
 </html>

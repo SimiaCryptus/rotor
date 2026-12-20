@@ -200,7 +200,8 @@ export function buildDiagnosticsReport(context = {}) {
     app: 'Rotor',
     generatedAt: new Date().toISOString(),
     url: typeof globalThis.location !== 'undefined' ? globalThis.location.href : undefined,
-    userAgent: typeof globalThis.navigator !== 'undefined' ? globalThis.navigator.userAgent : undefined,
+    userAgent:
+      typeof globalThis.navigator !== 'undefined' ? globalThis.navigator.userAgent : undefined,
     online: typeof globalThis.navigator !== 'undefined' ? globalThis.navigator.onLine : undefined,
     logLevel: currentLevel,
     supportsFileSystemAccess:

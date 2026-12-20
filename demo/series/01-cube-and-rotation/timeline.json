@@ -65,11 +65,7 @@
         "badge": "Episode 1",
         "title": "The Note Cube & Rotation",
         "subtitle": "See the same notes from any angle by rotating dimensions across rows and columns.",
-        "commands": [
-          "Ctrl+T Transpose",
-          "Cell Modes",
-          "Saved Views"
-        ],
+        "commands": ["Ctrl+T Transpose", "Cell Modes", "Saved Views"],
         "theme": "system"
       },
       "id": 1,

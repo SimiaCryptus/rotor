@@ -16,11 +16,7 @@ import { commit } from '../store.js';
 import { render } from './render.js';
 import { headerLabel } from './grid.js';
 import { deleteItem, setItemElement } from './actions.js';
-import {
-  isElementOriginAllowed,
-  pickImageFile,
-  wireElementConsentButtons,
-} from './elements.js';
+import { isElementOriginAllowed, pickImageFile, wireElementConsentButtons } from './elements.js';
 import { announce } from './status.js';
 import { openAgents } from './agents-panel.js';
 import { AGENTS } from '../ai/agents.js';
@@ -108,11 +104,7 @@ function buildElementInspector(it) {
       },
     },
     ...ELEMENT_CATALOG.map((k) =>
-      h(
-        'option',
-        { value: k.id, selected: entry?.id === k.id },
-        `${k.icon} ${k.label}`
-      )
+      h('option', { value: k.id, selected: entry?.id === k.id }, `${k.icon} ${k.label}`)
     )
   );
 
@@ -124,7 +116,11 @@ function buildElementInspector(it) {
     oninput: (e) => {
       const cur = state.doc.items.find((y) => y.id === it.id)?.element;
       if (!cur) return;
-      setItemElement(it.id, { ...cur, title: e.target.value }, { coalesceKey: 'el-title:' + it.id });
+      setItemElement(
+        it.id,
+        { ...cur, title: e.target.value },
+        { coalesceKey: 'el-title:' + it.id }
+      );
     },
   });
 
@@ -311,11 +307,7 @@ export function renderEditor() {
       h(
         'span',
         { class: 'cell-editor-badge' },
-        it.element
-          ? 'Caption / Notes'
-          : sideMode === 'wysiwyg'
-            ? '✦ WYSIWYG'
-            : 'Markdown source'
+        it.element ? 'Caption / Notes' : sideMode === 'wysiwyg' ? '✦ WYSIWYG' : 'Markdown source'
       ),
       h('span', { class: 'editor-mode-tools' }, attachSel, toggleBtn)
     );

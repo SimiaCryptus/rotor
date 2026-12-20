@@ -65,11 +65,7 @@
         "badge": "Episode 2",
         "title": "Quick Capture & Writable Projections",
         "subtitle": "Add notes with inline coordinates, edit Markdown, and move cards directly across cells.",
-        "commands": [
-          "Quick Capture",
-          "Markdown Editor",
-          "Drag & Undo"
-        ],
+        "commands": ["Quick Capture", "Markdown Editor", "Drag & Undo"],
         "theme": "system"
       },
       "id": 1,

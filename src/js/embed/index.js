@@ -46,6 +46,14 @@ export {
   renderElementHtml,
   validateElement,
 } from '../model/elements.js';
-export { LOCKED, cryptoAvailable, newSalt, deriveKey, deriveKeyFor, encryptWith, decryptWith } from '../cipher.js';
+export {
+  LOCKED,
+  cryptoAvailable,
+  newSalt,
+  deriveKey,
+  deriveKeyFor,
+  encryptWith,
+  decryptWith,
+} from '../cipher.js';
 
 export const version = typeof __APP_VERSION__ !== 'undefined' ? __APP_VERSION__ : '1.0.0';

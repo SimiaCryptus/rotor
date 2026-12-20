@@ -8,10 +8,10 @@ For domain semantics, invariants, and undo/navigation rules, see [model.md](mode
 
 ## 1. Format Identity
 
-| Container | Extension(s) | MIME Type | Encoding | Format Identifier |
-| :--- | :--- | :--- | :--- | :--- |
-| **Standalone notebook** | `.rotor`, `.rotor.json`, `.json` | `application/vnd.rotor+json` (or `application/json`) | UTF-8 JSON | `"format": "rotor/1"` |
-| **Self-contained HTML notebook** | `.rotor.html`, `.html` | `text/html; charset=utf-8` | UTF-8 HTML5 + embedded JSON | `<script type="application/json" id="rotor-data">…</script>` |
+| Container                        | Extension(s)                     | MIME Type                                            | Encoding                    | Format Identifier                                            |
+| :------------------------------- | :------------------------------- | :--------------------------------------------------- | :-------------------------- | :----------------------------------------------------------- |
+| **Standalone notebook**          | `.rotor`, `.rotor.json`, `.json` | `application/vnd.rotor+json` (or `application/json`) | UTF-8 JSON                  | `"format": "rotor/1"`                                        |
+| **Self-contained HTML notebook** | `.rotor.html`, `.html`           | `text/html; charset=utf-8`                           | UTF-8 HTML5 + embedded JSON | `<script type="application/json" id="rotor-data">…</script>` |
 
 - **JSON formatting**: `.rotor` and `.json` exports are pretty-printed UTF-8 JSON (2-space indent). Parsers accept any valid RFC 8259 JSON encoding of a `rotor/1` object.
 - **Embedded HTML payload**: In `.rotor.html`, the first `<script type="application/json" id="rotor-data">…</script>` element before the application `<script>` holds the serialized `rotor/1` JSON. To prevent premature tag termination or JS line-separator hazards, serialization MUST escape:
@@ -25,72 +25,72 @@ For domain semantics, invariants, and undo/navigation rules, see [model.md](mode
 
 ```ts
 export interface RotorDocument {
-  format: `rotor/${number}`;        // Currently "rotor/1"
-  id: string;                       // Notebook identity (e.g. "doc_8f3a1c2e")
-  title: string;                    // Display title & default filename stem
-  rev: number;                      // Monotonically increasing revision integer (>= 1)
-  savedAt: string | null;           // ISO-8601 UTC timestamp of last file save, or null
-  savedRev?: number;                // Revision at last file save
-  dimensions: RotorDimension[];     // Ordered dimension definitions
-  items: RotorItem[];               // Notes in the cube
-  views: RotorView[];               // Saved projections (at least 1 after migration)
-  activeView: string;               // ID of currently active RotorView
+  format: `rotor/${number}`; // Currently "rotor/1"
+  id: string; // Notebook identity (e.g. "doc_8f3a1c2e")
+  title: string; // Display title & default filename stem
+  rev: number; // Monotonically increasing revision integer (>= 1)
+  savedAt: string | null; // ISO-8601 UTC timestamp of last file save, or null
+  savedRev?: number; // Revision at last file save
+  dimensions: RotorDimension[]; // Ordered dimension definitions
+  items: RotorItem[]; // Notes in the cube
+  views: RotorView[]; // Saved projections (at least 1 after migration)
+  activeView: string; // ID of currently active RotorView
 }
 
 export interface RotorDimension {
-  id: string;                       // Unique ID (e.g. "d_topic")
-  name: string;                     // Display name (unique case-insensitively in UI)
+  id: string; // Unique ID (e.g. "d_topic")
+  name: string; // Display name (unique case-insensitively in UI)
   kind: 'categorical' | 'ordinal' | 'date';
-  note?: string;                    // Optional Markdown description
-  values: RotorValue[];             // Display-ordered values; MUST be [] for kind === 'date'
-  source?: 'created' | 'modified';  // Date dimensions only (default: "created")
+  note?: string; // Optional Markdown description
+  values: RotorValue[]; // Display-ordered values; MUST be [] for kind === 'date'
+  source?: 'created' | 'modified'; // Date dimensions only (default: "created")
   granularity?: 'day' | 'week' | 'month' | 'quarter' | 'year'; // Date dims only (default: "week")
 }
 
 export interface RotorValue {
-  id: string;                       // Unique ID within dimension (e.g. "v_open")
-  label: string;                    // Display label (unique case-insensitively per dimension)
-  note?: string;                    // Optional Markdown description
+  id: string; // Unique ID within dimension (e.g. "v_open")
+  label: string; // Display label (unique case-insensitively per dimension)
+  note?: string; // Optional Markdown description
 }
 
 export interface RotorItem {
-  id: string;                       // Unique ID (e.g. "i_1a2b3c4d")
-  content: string;                  // Markdown text, or placeholder when `enc` is present
+  id: string; // Unique ID (e.g. "i_1a2b3c4d")
+  content: string; // Markdown text, or placeholder when `enc` is present
   coords: Record<string, string[]>; // Map: non-date dimId -> valueId[]
-  created: string;                  // ISO-8601 timestamp
-  modified: string;                 // ISO-8601 timestamp
-  enc?: RotorEncryptedEnvelope;     // Present iff note text is encrypted
-  provenance?: RotorProvenance;     // Optional AI agent origin metadata
+  created: string; // ISO-8601 timestamp
+  modified: string; // ISO-8601 timestamp
+  enc?: RotorEncryptedEnvelope; // Present iff note text is encrypted
+  provenance?: RotorProvenance; // Optional AI agent origin metadata
 }
 
 export interface RotorEncryptedEnvelope {
-  v: 1;                             // Envelope format version
-  alg: 'AES-GCM';                   // 256-bit AES-GCM (128-bit auth tag appended to ct)
-  kdf: 'PBKDF2-SHA256';             // PBKDF2 with HMAC-SHA-256
-  iter: number;                     // Iteration count (current default: 250000)
-  salt: string;                     // Base64-encoded 16-byte random salt
-  iv: string;                       // Base64-encoded 12-byte random nonce
-  ct: string;                       // Base64-encoded ciphertext + GCM authentication tag
+  v: 1; // Envelope format version
+  alg: 'AES-GCM'; // 256-bit AES-GCM (128-bit auth tag appended to ct)
+  kdf: 'PBKDF2-SHA256'; // PBKDF2 with HMAC-SHA-256
+  iter: number; // Iteration count (current default: 250000)
+  salt: string; // Base64-encoded 16-byte random salt
+  iv: string; // Base64-encoded 12-byte random nonce
+  ct: string; // Base64-encoded ciphertext + GCM authentication tag
 }
 
 export interface RotorProvenance {
-  agent: string;                    // Agent identifier (e.g. "synthesize")
-  model: string;                    // Model identifier
-  at: string;                       // ISO-8601 timestamp
-  sources: string[];                // Historical item IDs (informational; may not exist)
-  edited?: boolean;                 // Set to true once edited manually
+  agent: string; // Agent identifier (e.g. "synthesize")
+  model: string; // Model identifier
+  at: string; // ISO-8601 timestamp
+  sources: string[]; // Historical item IDs (informational; may not exist)
+  edited?: boolean; // Set to true once edited manually
 }
 
 export interface RotorView {
-  id: string;                       // Unique ID (e.g. "w_main")
-  name: string;                     // Display name
-  rows: string[];                   // Ordered dimension IDs on Row shelf
-  cols: string[];                   // Ordered dimension IDs on Column shelf
-  pages: Record<string, (string | null)[]>;     // Whitelist filter (null = unassigned "—")
+  id: string; // Unique ID (e.g. "w_main")
+  name: string; // Display name
+  rows: string[]; // Ordered dimension IDs on Row shelf
+  cols: string[]; // Ordered dimension IDs on Column shelf
+  pages: Record<string, (string | null)[]>; // Whitelist filter (null = unassigned "—")
   excludes?: Record<string, (string | null)[]>; // Blacklist filter (null = unassigned "—")
   options: {
-    showEmpty?: boolean;            // Show rows/cols with zero items
-    showUnassigned?: boolean;       // Show the "—" unassigned bucket
+    showEmpty?: boolean; // Show rows/cols with zero items
+    showUnassigned?: boolean; // Show the "—" unassigned bucket
     cellMode?: 'stack' | 'list' | 'count';
     sort?: 'created' | 'modified' | 'alpha';
   };

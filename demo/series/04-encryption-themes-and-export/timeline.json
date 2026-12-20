@@ -56,11 +56,7 @@
         "badge": "Episode 4",
         "title": "Encryption, Themes & Portable Saving",
         "subtitle": "Lock sensitive notes with AES-GCM, switch OKLCH themes, and save as a single HTML file.",
-        "commands": [
-          "AES-GCM Lock",
-          "13 OKLCH Themes",
-          "Save as HTML"
-        ],
+        "commands": ["AES-GCM Lock", "13 OKLCH Themes", "Save as HTML"],
         "theme": "system"
       },
       "id": 1,

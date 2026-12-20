@@ -29,14 +29,40 @@ Drop a rotatable Rotor notebook directly into any HTML page using an inline `<sc
       "title": "Project Notes",
       "rev": 1,
       "dimensions": [
-        { "id": "d_topic", "name": "Topic", "kind": "categorical", "values": [{ "id": "v_ai", "label": "AI" }] },
-        { "id": "d_status", "name": "Status", "kind": "categorical", "values": [{ "id": "v_open", "label": "Open" }, { "id": "v_done", "label": "Done" }] }
+        {
+          "id": "d_topic",
+          "name": "Topic",
+          "kind": "categorical",
+          "values": [{ "id": "v_ai", "label": "AI" }]
+        },
+        {
+          "id": "d_status",
+          "name": "Status",
+          "kind": "categorical",
+          "values": [
+            { "id": "v_open", "label": "Open" },
+            { "id": "v_done", "label": "Done" }
+          ]
+        }
       ],
       "items": [
-        { "id": "i_1", "content": "**Embedded cube** with live rotation.", "coords": { "d_topic": ["v_ai"], "d_status": ["v_open"] }, "created": "2026-12-01T00:00:00Z", "modified": "2026-12-01T00:00:00Z" }
+        {
+          "id": "i_1",
+          "content": "**Embedded cube** with live rotation.",
+          "coords": { "d_topic": ["v_ai"], "d_status": ["v_open"] },
+          "created": "2026-12-01T00:00:00Z",
+          "modified": "2026-12-01T00:00:00Z"
+        }
       ],
       "views": [
-        { "id": "w_main", "name": "Topic × Status", "rows": ["d_topic"], "cols": ["d_status"], "pages": {}, "options": { "showEmpty": true, "showUnassigned": false } }
+        {
+          "id": "w_main",
+          "name": "Topic × Status",
+          "rows": ["d_topic"],
+          "cols": ["d_status"],
+          "pages": {},
+          "options": { "showEmpty": true, "showUnassigned": false }
+        }
       ],
       "activeView": "w_main"
     }
@@ -119,31 +145,28 @@ document.querySelector('#out').innerHTML = renderToHtml(starterDoc(), {
 
 Remote `src` permissions layer from page-level `<meta name="rotor-permissions">` defaults, to `<rotor-view>` attributes, to explicit JS options:
 
-| JS Option (`MountOptions`) | `<rotor-view>` Attribute | `<meta name="rotor-permissions">` Directive | Default | Effect |
-| :--- | :--- | :--- | :--- | :--- |
-| `theme` | `theme` | *(n/a)* | `'auto'` | Color theme: `'auto'`, `'light'`, `'dark'`, `'warm'`, or `'oceanic'` |
-| `view` | `view` | *(n/a)* | `doc.activeView` | Initial view ID or case-insensitive view name |
-| `cellMode` | `cell-mode` | *(n/a)* | view's `cellMode` | Cell display mode: `'stack'`, `'list'`, or `'count'` |
-| `search` | `search` | *(n/a)* | `''` | Initial text filter |
-| `controls` | `controls` | *(n/a)* | `'full'` | Control bar density: `'full'`, `'minimal'`, or `'none'` |
-| `editable` | `editable` | *(n/a)* | `false` | Enables in-memory drag-to-reclassify and quick capture |
-| `showHeader` | `show-header` | *(n/a)* | `true` | Show/hide the notebook title header (`show-header="false"`) |
-| `fallbackStarter` | `starter` | *(n/a)* | `false` | Load the built-in starter notebook when no source is provided |
-| `src` | `src` | *(n/a)* | `undefined` | Remote `.rotor` / `.rotor.html` URL (requires permission) |
-| `baseUrl` | `base-url` | *(n/a)* | `document.baseURI` | Base URL for resolving relative `src` paths |
-| `permissions.allowOrigins` | `allow-origins` | `allow-origins <rules>` | `[]` | Space-separated allowed origins (`self`, `https://*.example.com`, `http://localhost:PORT`) |
-| `permissions.allowFetch` | `allow-fetch` | `allow-fetch <rules>` | `[]` | Origins permitted for `src` fetches |
-| `permissions.logLevel` | `log-level` | `log-level <level>` | `'warn'` | Diagnostic verbosity: `'warn'`, `'debug'`, or `'silent'` |
-| `shadow` | *(JS only)* | *(n/a)* | `true` | Render inside an open Shadow Root with adopted `defaultCss` |
-| `onChange` / `onRotate` / `onSelect` | *(DOM events)* | *(n/a)* | `undefined` | `<rotor-view>` also dispatches bubbling `rotor-change`, `rotor-rotate`, and `rotor-select` events |
+| JS Option (`MountOptions`)           | `<rotor-view>` Attribute | `<meta name="rotor-permissions">` Directive | Default            | Effect                                                                                            |
+| :----------------------------------- | :----------------------- | :------------------------------------------ | :----------------- | :------------------------------------------------------------------------------------------------ |
+| `theme`                              | `theme`                  | _(n/a)_                                     | `'auto'`           | Color theme: `'auto'`, `'light'`, `'dark'`, `'warm'`, or `'oceanic'`                              |
+| `view`                               | `view`                   | _(n/a)_                                     | `doc.activeView`   | Initial view ID or case-insensitive view name                                                     |
+| `cellMode`                           | `cell-mode`              | _(n/a)_                                     | view's `cellMode`  | Cell display mode: `'stack'`, `'list'`, or `'count'`                                              |
+| `search`                             | `search`                 | _(n/a)_                                     | `''`               | Initial text filter                                                                               |
+| `controls`                           | `controls`               | _(n/a)_                                     | `'full'`           | Control bar density: `'full'`, `'minimal'`, or `'none'`                                           |
+| `editable`                           | `editable`               | _(n/a)_                                     | `false`            | Enables in-memory drag-to-reclassify and quick capture                                            |
+| `showHeader`                         | `show-header`            | _(n/a)_                                     | `true`             | Show/hide the notebook title header (`show-header="false"`)                                       |
+| `fallbackStarter`                    | `starter`                | _(n/a)_                                     | `false`            | Load the built-in starter notebook when no source is provided                                     |
+| `src`                                | `src`                    | _(n/a)_                                     | `undefined`        | Remote `.rotor` / `.rotor.html` URL (requires permission)                                         |
+| `baseUrl`                            | `base-url`               | _(n/a)_                                     | `document.baseURI` | Base URL for resolving relative `src` paths                                                       |
+| `permissions.allowOrigins`           | `allow-origins`          | `allow-origins <rules>`                     | `[]`               | Space-separated allowed origins (`self`, `https://*.example.com`, `http://localhost:PORT`)        |
+| `permissions.allowFetch`             | `allow-fetch`            | `allow-fetch <rules>`                       | `[]`               | Origins permitted for `src` fetches                                                               |
+| `permissions.logLevel`               | `log-level`              | `log-level <level>`                         | `'warn'`           | Diagnostic verbosity: `'warn'`, `'debug'`, or `'silent'`                                          |
+| `shadow`                             | _(JS only)_              | _(n/a)_                                     | `true`             | Render inside an open Shadow Root with adopted `defaultCss`                                       |
+| `onChange` / `onRotate` / `onSelect` | _(DOM events)_           | _(n/a)_                                     | `undefined`        | `<rotor-view>` also dispatches bubbling `rotor-change`, `rotor-rotate`, and `rotor-select` events |
 
 Example page-level `<meta>` tag:
 
 ```html
-<meta
-  name="rotor-permissions"
-  content="allow-fetch self https://example.com; log-level warn"
-/>
+<meta name="rotor-permissions" content="allow-fetch self https://example.com; log-level warn" />
 ```
 
 ---
@@ -168,10 +191,10 @@ Example page-level `<meta>` tag:
 
 Running `npm run build` emits `dist/lib/` (deployed to `https://rotor.cognotik.com/lib/`):
 
-| Artifact | Format | Notes |
-| :--- | :--- | :--- |
-| `dist/lib/rotor.js` | ES Module | Self-contained browser library (`defineElement`, `mount`, `renderToHtml`, core model) |
-| `dist/lib/rotor.umd.js` | UMD / IIFE (`window.rotor`) | Single-file drop-in for classic `<script>` tags |
-| `dist/lib/embed.html`, `embed.js`, `embed.css` | Demo page | Interactive embedding showcase with strict CSP |
+| Artifact                                       | Format                      | Notes                                                                                 |
+| :--------------------------------------------- | :-------------------------- | :------------------------------------------------------------------------------------ |
+| `dist/lib/rotor.js`                            | ES Module                   | Self-contained browser library (`defineElement`, `mount`, `renderToHtml`, core model) |
+| `dist/lib/rotor.umd.js`                        | UMD / IIFE (`window.rotor`) | Single-file drop-in for classic `<script>` tags                                       |
+| `dist/lib/embed.html`, `embed.js`, `embed.css` | Demo page                   | Interactive embedding showcase with strict CSP                                        |
 
 Cross-origin ES module imports from `https://rotor.cognotik.com/lib/*` are served with `Access-Control-Allow-Origin: *` via CloudFront.

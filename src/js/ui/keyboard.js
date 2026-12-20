@@ -39,7 +39,11 @@ export function initKeyboard() {
     } else if (mod && e.key.toLowerCase() === 'j') {
       e.preventDefault();
       openAgents();
-    } else if (e.key === 'Escape' && !e.defaultPrevented && !document.querySelector('dialog[open]')) {
+    } else if (
+      e.key === 'Escape' &&
+      !e.defaultPrevented &&
+      !document.querySelector('dialog[open]')
+    ) {
       // Inline cell editor handles its own Escape. Otherwise close details editor first, then deselect.
       if (state.detailsId) {
         const id = state.detailsId;

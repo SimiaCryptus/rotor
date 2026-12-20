@@ -26,7 +26,13 @@
 
 body {
   margin: 0;
-  font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+  font-family:
+    system-ui,
+    -apple-system,
+    BlinkMacSystemFont,
+    'Segoe UI',
+    Roboto,
+    sans-serif;
   background: var(--bg);
   color: var(--fg);
   line-height: 1.55;
@@ -128,7 +134,7 @@ main {
 }
 
 .btn:hover,
-.btn[aria-pressed="true"] {
+.btn[aria-pressed='true'] {
   border-color: var(--accent);
   color: var(--accent);
 }

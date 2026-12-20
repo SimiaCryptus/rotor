@@ -24,17 +24,7 @@
     "infoCount": 0,
     "findings": [],
     "duration": 69.376,
-    "samples": [
-      3.854,
-      11.563,
-      19.271,
-      26.98,
-      34.688,
-      42.396,
-      50.105,
-      57.813,
-      65.522
-    ],
+    "samples": [3.854, 11.563, 19.271, 26.98, 34.688, 42.396, 50.105, 57.813, 65.522],
     "transitionSamples": [],
     "transitionSamplesDropped": 0,
     "tolerance": 2,
@@ -62,13 +52,7 @@
     "infoCount": 0,
     "findings": [],
     "enabled": true,
-    "samples": [
-      3.854,
-      19.271,
-      34.688,
-      50.105,
-      65.522
-    ],
+    "samples": [3.854, 19.271, 34.688, 50.105, 65.522],
     "checked": 2,
     "passed": 2
   },

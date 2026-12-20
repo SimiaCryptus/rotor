@@ -81,7 +81,11 @@ const COMMANDS = [
       }),
   ]),
   ['cli', 'Open Node.js CLI & Agent Onboarding docs (rotor.mjs)', () => openCliDocs(null, 'human')],
-  ['cli agent', 'Open Agent Onboarding cheatsheet for rotor.mjs CLI', () => openCliDocs(null, 'agent')],
+  [
+    'cli agent',
+    'Open Agent Onboarding cheatsheet for rotor.mjs CLI',
+    () => openCliDocs(null, 'agent'),
+  ],
   ['rotate', 'Transpose rows and columns', () => transpose()],
   ['rows', 'rows <dim> — put a dimension on rows', (a) => placeDim(a, 'Rows')],
   ['cols', 'cols <dim> — put a dimension on columns', (a) => placeDim(a, 'Columns')],

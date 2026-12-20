@@ -39,57 +39,57 @@ node rotor.mjs <command> [subcommand] <file|-> [options]
 
 ### Notebook & Projection Commands
 
-| Command | Description | Exit Code |
-| :--- | :--- | :--- |
-| `init <file>` | Create a new notebook (starter template by default, or `--empty`, `--title <name>`, `--force`) | `0` ok · `1` exists · `2` usage |
-| `info <file\|->` (`summary`) | Show notebook metadata, revision, and counts of records, dimensions, views, and encrypted items | `0` ok · `1` invalid · `2` usage/IO |
-| `validate <file\|->` (`check`) | Validate `rotor/1` schema and `assertInvariants(doc)` | `0` clean · `1` invalid · `2` usage/IO |
-| `pivot <file\|->` (`project`) | Project a 2D pivot table using a saved `--view` or ad-hoc `--rows`/`--cols` and filters | `0` ok · `1` domain · `2` usage/IO |
-| `prompt` | Print a compact LLM/agent onboarding cheatsheet to `stdout` | `0` ok |
+| Command                        | Description                                                                                     | Exit Code                              |
+| :----------------------------- | :---------------------------------------------------------------------------------------------- | :------------------------------------- |
+| `init <file>`                  | Create a new notebook (starter template by default, or `--empty`, `--title <name>`, `--force`)  | `0` ok · `1` exists · `2` usage        |
+| `info <file\|->` (`summary`)   | Show notebook metadata, revision, and counts of records, dimensions, views, and encrypted items | `0` ok · `1` invalid · `2` usage/IO    |
+| `validate <file\|->` (`check`) | Validate `rotor/1` schema and `assertInvariants(doc)`                                           | `0` clean · `1` invalid · `2` usage/IO |
+| `pivot <file\|->` (`project`)  | Project a 2D pivot table using a saved `--view` or ad-hoc `--rows`/`--cols` and filters         | `0` ok · `1` domain · `2` usage/IO     |
+| `prompt`                       | Print a compact LLM/agent onboarding cheatsheet to `stdout`                                     | `0` ok                                 |
 
 ### Dimension Commands (`dims` / `dim`)
 
-| Command | Description |
-| :--- | :--- |
-| `dims list <file\|->` | List all dimensions, their kind (`categorical` or `date`), values, and per-value record counts |
-| `dims add <file> <name>` | Add a dimension (`--kind categorical\|date`, `--values a,b`, repeatable `--value <v>`, `--source created\|modified`, `--granularity day\|week\|month\|quarter\|year`, `--note <desc>`) |
-| `dims rename <file> <dim> <new>` | Rename a dimension (matches by ID or case-insensitive name/prefix) |
-| `dims delete <file> <dim>` | Remove a dimension (records are preserved; coordinates on that dimension and view references are cleaned up) |
-| `dims add-value <file> <dim> <label>` | Add a new value to a categorical dimension |
-| `dims remove-value <file> <dim> <val>` | Remove a value from a categorical dimension (and strip it from records and views) |
+| Command                                | Description                                                                                                                                                                            |
+| :------------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `dims list <file\|->`                  | List all dimensions, their kind (`categorical` or `date`), values, and per-value record counts                                                                                         |
+| `dims add <file> <name>`               | Add a dimension (`--kind categorical\|date`, `--values a,b`, repeatable `--value <v>`, `--source created\|modified`, `--granularity day\|week\|month\|quarter\|year`, `--note <desc>`) |
+| `dims rename <file> <dim> <new>`       | Rename a dimension (matches by ID or case-insensitive name/prefix)                                                                                                                     |
+| `dims delete <file> <dim>`             | Remove a dimension (records are preserved; coordinates on that dimension and view references are cleaned up)                                                                           |
+| `dims add-value <file> <dim> <label>`  | Add a new value to a categorical dimension                                                                                                                                             |
+| `dims remove-value <file> <dim> <val>` | Remove a value from a categorical dimension (and strip it from records and views)                                                                                                      |
 
 ### Record Commands (`records` / `record` / `items` / `notes`)
 
-| Command | Description |
-| :--- | :--- |
-| `records list <file\|->` | List records, optionally filtered by `-d/--dim <dim=val>`, `-x/--exclude <dim=val>`, `--unassigned <dim>`, `-q/--query <text>`, `--sort created\|modified\|alpha`, `--limit <n>` |
-| `records search <file\|-> [query]` | Search records by full-text query (matches content, element title, and element type) and/or dimension filters |
-| `records get <file\|-> <id>` | Inspect full details of a single record (content, labeled coordinates, timestamps, element metadata) |
-| `records add <file> [content]` | Add a record with `-d/--dim <dim=val>` (repeatable), `--capture` (inline `dim:value` parsing), `--content <text>`, `--stdin`, `--strict-values`, or `--element <json>` |
-| `records update <file> <id>` | Update content (`--content`, `--stdin`) and coordinates (`--set-dim <dim=val>`, `--add-dim <dim=val>`, `--remove-dim <dim[=val]>`) |
-| `records delete <file> <id>` (`rm`) | Delete a record by ID |
+| Command                             | Description                                                                                                                                                                      |
+| :---------------------------------- | :------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `records list <file\|->`            | List records, optionally filtered by `-d/--dim <dim=val>`, `-x/--exclude <dim=val>`, `--unassigned <dim>`, `-q/--query <text>`, `--sort created\|modified\|alpha`, `--limit <n>` |
+| `records search <file\|-> [query]`  | Search records by full-text query (matches content, element title, and element type) and/or dimension filters                                                                    |
+| `records get <file\|-> <id>`        | Inspect full details of a single record (content, labeled coordinates, timestamps, element metadata)                                                                             |
+| `records add <file> [content]`      | Add a record with `-d/--dim <dim=val>` (repeatable), `--capture` (inline `dim:value` parsing), `--content <text>`, `--stdin`, `--strict-values`, or `--element <json>`           |
+| `records update <file> <id>`        | Update content (`--content`, `--stdin`) and coordinates (`--set-dim <dim=val>`, `--add-dim <dim=val>`, `--remove-dim <dim[=val]>`)                                               |
+| `records delete <file> <id>` (`rm`) | Delete a record by ID                                                                                                                                                            |
 
 ### View Commands (`views` / `view`)
 
-| Command | Description |
-| :--- | :--- |
-| `views list <file\|->` | List saved views, active status, row/column axes, and filter dimensions |
+| Command                   | Description                                                                          |
+| :------------------------ | :----------------------------------------------------------------------------------- |
+| `views list <file\|->`    | List saved views, active status, row/column axes, and filter dimensions              |
 | `views add <file> <name>` | Save a new view (`--rows d1,d2`, `--cols d1,d2`, `-d/--dim <dim=val>`, `--activate`) |
 
 ---
 
 ## 4. Common Flags & Matching Rules
 
-| Flag | Description |
-| :--- | :--- |
-| `--json` | Emit structured machine-readable JSON on `stdout` |
-| `-o, --out <path\|->` | Write modified notebook to `<path>` (or `-` for `stdout`) instead of modifying `<file>` in place |
-| `-d, --dim <dim=val>` | Repeatable coordinate assignment (on `add`) or whitelist filter (on `list`/`search`/`pivot`). Also accepts `<dim>:<val>`. |
-| `-x, --exclude <dim=val>` | Repeatable blacklist filter (hide records having this dimension value) |
-| `--unassigned <dim>` | Match records with no value assigned on `<dim>` (`—` bucket) |
-| `-q, --query <text>` | Case-insensitive substring search across note content, element title, and element type |
-| `--strict-values` | Fail with exit code `1` if a referenced categorical value does not already exist (default auto-creates new values on `add`/`update`) |
-| `-h, --help` / `-v, --version` | Print help text or version and exit |
+| Flag                           | Description                                                                                                                          |
+| :----------------------------- | :----------------------------------------------------------------------------------------------------------------------------------- |
+| `--json`                       | Emit structured machine-readable JSON on `stdout`                                                                                    |
+| `-o, --out <path\|->`          | Write modified notebook to `<path>` (or `-` for `stdout`) instead of modifying `<file>` in place                                     |
+| `-d, --dim <dim=val>`          | Repeatable coordinate assignment (on `add`) or whitelist filter (on `list`/`search`/`pivot`). Also accepts `<dim>:<val>`.            |
+| `-x, --exclude <dim=val>`      | Repeatable blacklist filter (hide records having this dimension value)                                                               |
+| `--unassigned <dim>`           | Match records with no value assigned on `<dim>` (`—` bucket)                                                                         |
+| `-q, --query <text>`           | Case-insensitive substring search across note content, element title, and element type                                               |
+| `--strict-values`              | Fail with exit code `1` if a referenced categorical value does not already exist (default auto-creates new values on `add`/`update`) |
+| `-h, --help` / `-v, --version` | Print help text or version and exit                                                                                                  |
 
 **Flexible resolution:** Dimension and value references accept either exact IDs (`d_topic`, `v_ai`) or case-insensitive names/prefixes (`topic`, `AI`). Use `—`, `-`, or `unassigned` to filter for unassigned cells.
 

@@ -22,12 +22,7 @@ import { setView } from '../nav.js';
 import { render } from './render.js';
 import { announce } from './status.js';
 import { openMenu } from './contextmenu.js';
-import {
-  startCellEdit,
-  stopCellEdit,
-  abortCellEdit,
-  getActiveCellStartedAt,
-} from './milkdown.js';
+import { startCellEdit, stopCellEdit, abortCellEdit, getActiveCellStartedAt } from './milkdown.js';
 import { openDetails } from './editor.js';
 import { attachNote } from './describe.js';
 import { openAgents } from './agents-panel.js';
@@ -63,7 +58,10 @@ function renderCardContent(card, item) {
   card.classList.toggle('has-element', Boolean(item.element && !locked));
   if (mode === 'list') {
     if (item.element && !locked) {
-      const firstCap = (text || '').split('\n').find((l) => l.trim())?.replace(/^#+\s*/, '');
+      const firstCap = (text || '')
+        .split('\n')
+        .find((l) => l.trim())
+        ?.replace(/^#+\s*/, '');
       card.textContent = firstCap
         ? `${elementSummary(item.element)} — ${firstCap}`
         : elementSummary(item.element);
@@ -80,7 +78,11 @@ function renderCardContent(card, item) {
       'div',
       { class: 'card-el-header' },
       h('span', { class: 'card-el-icon', 'aria-hidden': 'true' }, entry?.icon || '📎'),
-      h('span', { class: 'card-el-title' }, item.element.title || entry?.label || item.element.type),
+      h(
+        'span',
+        { class: 'card-el-title' },
+        item.element.title || entry?.label || item.element.type
+      ),
       entry?.label && item.element.title && item.element.title !== entry.label
         ? h('span', { class: 'card-el-type' }, entry.label)
         : null
@@ -658,7 +660,8 @@ function cellEl(v, r, c, placements, ri, ci) {
       );
     });
     card.addEventListener('keydown', (e) => {
-      if (card.classList.contains('inline-editing') || e.target.closest?.('.inline-ed-wrap')) return;
+      if (card.classList.contains('inline-editing') || e.target.closest?.('.inline-ed-wrap'))
+        return;
       if (e.key === 'Backspace' && !e.shiftKey) {
         e.preventDefault();
         removeFromCell(item.id, cellAddress(v, r, c));

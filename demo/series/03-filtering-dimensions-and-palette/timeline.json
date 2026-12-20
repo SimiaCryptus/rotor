@@ -65,11 +65,7 @@
         "badge": "Episode 3",
         "title": "Dimensions, Filtering & Command Palette",
         "subtitle": "Create custom dimensions, slice with whitelist/blacklist filters, and save custom views.",
-        "commands": [
-          "/ Command Palette",
-          "dim add",
-          "Filter & Search"
-        ],
+        "commands": ["/ Command Palette", "dim add", "Filter & Search"],
         "theme": "system"
       },
       "id": 1,
