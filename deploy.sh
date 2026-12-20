@@ -9,7 +9,25 @@
 #   GOOGLE_APP_ID     (default from .env.defaults: enables Google Picker)
 set -euo pipefail
 
-cd "$(dirname "${BASH_SOURCE[0]}")"
+export AWS_PAGER=""
+ROOT_DIR="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+cd "$ROOT_DIR"
+
+DRY_RUN=0
+for arg in "$@"; do
+  case "$arg" in
+    --no-recurse) ;; # leaf repo; accepted for uniform invocation
+    --dry-run) DRY_RUN=1 ;;
+    -h|--help)
+      echo "Usage: ./deploy.sh [--no-recurse] [--dry-run]"
+      exit 0
+      ;;
+    *)
+      echo "Unknown argument: $arg" >&2
+      exit 2
+      ;;
+  esac
+done
 
 for env_file in .env.defaults .env; do
   if [[ -f "$env_file" ]]; then
@@ -110,7 +128,12 @@ deploy() {
 main() {
   preflight
   install_deps
+  ./fixup.sh --no-recurse
   build
+  if [[ "$DRY_RUN" -eq 1 ]]; then
+    log "[dry-run] Would upload dist/ to s3://$BUCKET/ and invalidate CloudFront $DISTRIBUTION_ID"
+    return 0
+  fi
   deploy
   log "Deployed to https://$BUCKET/"
 }
