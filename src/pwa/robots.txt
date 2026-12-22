@@ -1,0 +1,3 @@
+# robots.txt for Rotor (https://rotor.cognotik.com)
+User-agent: *
+Allow: /

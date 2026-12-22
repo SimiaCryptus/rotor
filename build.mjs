@@ -146,6 +146,7 @@ async function emitSiteAssets() {
     await Promise.all([
         copyFile(r("src/pwa/manifest.webmanifest"), path.join(d, "manifest.webmanifest")),
         copyFile(r("src/pwa/sw.js"), path.join(d, "sw.js")),
+        copyFile(r("src/pwa/robots.txt"), path.join(d, "robots.txt")),
         ...STATIC_ICONS.map(file => copyFile(r(`src/pwa/${file}`), path.join(d, file))),
         ...LEGAL_PAGES.map(file => copyFile(r(`src/${file}`), path.join(d, file))),
         ...EMBED_FILES.map(file => copyFile(r(`src/embed/${file}`), path.join(libDir, file))),

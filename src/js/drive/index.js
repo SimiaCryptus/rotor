@@ -10,9 +10,9 @@ import { saveHTML, buildHTML, saveRotor } from '../io.js';
 import { isInstalled } from '../pwa.js';
 import { announce, status } from '../ui/status.js';
 import { driveAvailable, MIME, EXT } from './config.js';
-import { connect, hasToken, loadGis, signOut } from './auth.js';
+import { connect, hasToken, signOut } from './auth.js';
 import { getMeta, download, createFile, updateFile } from './api.js';
-import { pickFile, preloadPicker } from './picker.js';
+import { pickFile } from './picker.js';
 
 export { driveAvailable };
 
@@ -318,8 +318,7 @@ async function handleState(st) {
 export function initDrive() {
   if (!driveAvailable()) return;
   // Drive commands live in the File menu (ui/menubar.js) and the palette.
-  loadGis().catch(() => {});
-  preloadPicker();
+  // Google Identity Services & Picker SDKs are loaded lazily on user sign-in / Drive interaction.
 
   onPersist(() => {
     seq++;
