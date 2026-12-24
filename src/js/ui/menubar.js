@@ -20,6 +20,7 @@ import { openAgents, openAgentSettings, openAgentLog } from './agents-panel.js';
 import { encryptScope, unlockPrompt, lockAll, exportRecoveryScript } from './locks.js';
 import { flushCellEdit } from './milkdown.js';
 import { openDetails } from './editor.js';
+import { resetPanelLayout } from './panel.js';
 import { editSelectedInline } from './grid.js';
 import { render } from './render.js';
 import {
@@ -197,6 +198,7 @@ function viewMenu() {
       },
     },
     { label: 'Clear all filters', action: clearAllFilters },
+    { label: 'Reset inspector layout', action: resetPanelLayout },
     '-',
     {
       label: 'Saved views',

@@ -15,7 +15,8 @@ footer {
 }
 
 header {
-  padding: 10px 16px;
+  padding: max(10px, env(safe-area-inset-top)) max(16px, env(safe-area-inset-right)) 10px
+    max(16px, env(safe-area-inset-left));
   z-index: 6;
 }
 
@@ -31,6 +32,8 @@ header::after {
 }
 
 .shelves {
+  padding-left: max(16px, env(safe-area-inset-left));
+  padding-right: max(16px, env(safe-area-inset-right));
   z-index: 5;
 }
 .shelves > select:first-of-type {
@@ -40,5 +43,6 @@ header::after {
 footer {
   border-top: 1px solid var(--line);
   border-bottom: 0;
-  padding: 10px 16px;
+  padding: 10px max(16px, env(safe-area-inset-right)) max(10px, env(safe-area-inset-bottom))
+    max(16px, env(safe-area-inset-left));
 }

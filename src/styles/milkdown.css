@@ -40,6 +40,7 @@ body.fe-dragging * {
   right: 6px;
   bottom: 6px;
   height: min(320px, 40vh);
+  height: min(320px, 40dvh);
 }
 
 /* ===================== inline lightweight WYSIWYG cell ===================== */

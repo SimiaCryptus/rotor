@@ -39,6 +39,7 @@ body {
   display: flex;
   flex-direction: column;
   height: 100vh;
+  height: 100dvh;
   overflow: hidden;
   position: relative;
   isolation: isolate;
@@ -135,4 +136,12 @@ body::after {
 .sr {
   position: absolute;
   left: -9999px;
+}
+
+body.is-dragging,
+body.is-dragging *,
+body.is-resizing,
+body.is-resizing * {
+  user-select: none !important;
+  -webkit-user-select: none !important;
 }

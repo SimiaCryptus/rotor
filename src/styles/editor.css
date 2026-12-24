@@ -10,8 +10,16 @@ aside {
   -webkit-backdrop-filter: blur(22px) saturate(170%);
   backdrop-filter: blur(22px) saturate(170%);
   box-shadow: var(--shadow-lg);
+  min-width: 0;
+  min-height: 0;
   overflow: hidden;
   display: none;
+}
+
+@supports not (backdrop-filter: blur(1px)) {
+  aside {
+    background: var(--solid);
+  }
 }
 
 aside.open {
@@ -90,8 +98,10 @@ aside[data-dock='float'] {
 
 #editorBody {
   flex: 1;
+  min-width: 0;
   min-height: 0;
   overflow: auto;
+  overscroll-behavior: contain;
   padding: 12px 18px 16px;
 }
 
@@ -100,33 +110,34 @@ aside[data-dock='float'] {
   position: absolute;
   z-index: 3;
   touch-action: none;
+  outline: none;
 }
 .ed-rz[data-edge='n'] {
   top: 0;
   left: 12px;
   right: 12px;
-  height: 5px;
+  height: 6px;
   cursor: ns-resize;
 }
 .ed-rz[data-edge='s'] {
   bottom: 0;
   left: 12px;
   right: 12px;
-  height: 5px;
+  height: 6px;
   cursor: ns-resize;
 }
 .ed-rz[data-edge='e'] {
   right: 0;
   top: 12px;
   bottom: 12px;
-  width: 5px;
+  width: 6px;
   cursor: ew-resize;
 }
 .ed-rz[data-edge='w'] {
   left: 0;
   top: 12px;
   bottom: 12px;
-  width: 5px;
+  width: 6px;
   cursor: ew-resize;
 }
 .ed-rz[data-edge='ne'] {
@@ -157,8 +168,13 @@ aside[data-dock='float'] {
   height: 12px;
   cursor: nwse-resize;
 }
-.ed-rz:hover {
+.ed-rz:hover,
+.ed-rz.is-active {
   background: color-mix(in oklab, var(--acc) 35%, transparent);
+}
+.ed-rz:focus-visible {
+  background: color-mix(in oklab, var(--acc) 55%, transparent);
+  box-shadow: inset 0 0 0 2px var(--acc);
 }
 
 aside:not([data-dock='float']) .ed-rz {
@@ -289,12 +305,56 @@ aside .dimrow button {
     bottom: 0 !important;
     width: auto !important;
     height: 60vh !important;
+    height: 60dvh !important;
     margin: 0 !important;
+    padding-bottom: env(safe-area-inset-bottom);
     border-radius: 16px 16px 0 0;
     z-index: 40;
   }
   .ed-rz,
-  .ed-head .ed-dockbtn {
+  .ed-head .ed-dockbtn,
+  .ed-head .ed-resetbtn {
     display: none !important;
+  }
+  .ed-head {
+    min-height: 48px;
+    padding: 4px 8px 4px max(12px, env(safe-area-inset-left));
+  }
+  .ed-head button {
+    min-width: 44px;
+    min-height: 44px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+  }
+  #editorBody {
+    padding: 12px max(16px, env(safe-area-inset-right)) calc(16px + env(safe-area-inset-bottom))
+      max(16px, env(safe-area-inset-left));
+  }
+  aside button,
+  aside .dimrow button {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  aside .dimrow label {
+    min-height: 44px;
+    padding: 6px 14px 6px 10px;
+    font-size: 14px;
+  }
+  aside input:not([type='checkbox']),
+  aside select,
+  aside textarea,
+  #capture,
+  #search,
+  #palIn {
+    font-size: 16px;
+  }
+  aside input:not([type='checkbox']),
+  aside select {
+    min-height: 44px;
+  }
+  footer .hint {
+    display: none;
   }
 }
