@@ -1,30 +1,30 @@
 WEBVTT
 
 1
-00:00:02.851 --> 00:00:10.771
+00:00:02.627 --> 00:00:10.547
 Every view in Rotor is writable. Let's capture new notes, edit Markdown, and update coordinates directly inside the grid.
 
 2
-00:00:11.231 --> 00:00:22.111
+00:00:11.005 --> 00:00:21.885
 At the bottom, Quick Capture parses inline dimension tags. Typing topic colon AI and status colon in progress drops the note straight into that intersection.
 
 3
-00:00:23.484 --> 00:00:35.324
+00:00:23.762 --> 00:00:35.602
 If you mention a new value like topic colon Design alongside topic colon AI, Rotor creates the Design row on the fly and places an echo of the note in both rows.
 
 4
-00:00:36.958 --> 00:00:45.118
+00:00:37.393 --> 00:00:45.553
 Click any note to open the side editor. You can edit in rich WYSIWYG mode or toggle to raw Markdown source with a live preview.
 
 5
-00:00:49.231 --> 00:00:55.951
+00:00:51.956 --> 00:00:58.676
 Under Coordinates, you can inspect and change any dimension directly—and see every cell placement listed below.
 
 6
-00:01:01.234 --> 00:01:10.114
+00:01:05.030 --> 00:01:13.910
 Dragging a card from Open to Done updates only the Status dimension while preserving its Topic, and Control Z undoes the move cleanly.
 
 7
-00:01:11.516 --> 00:01:15.916
+00:01:15.553 --> 00:01:19.953
 Write once, edit anywhere, and every projection stays in sync.
 

@@ -3,8 +3,8 @@
   "slug": "03-filtering-dimensions-and-palette",
   "title": "Episode 3 — Dimensions, Filtering & Command Palette",
   "projectName": "Rotor",
-  "generatedAt": "2026-12-18T18:00:24.584Z",
-  "clockOriginEpochMs": 1797616722136,
+  "generatedAt": "2026-12-25T14:28:35.797Z",
+  "clockOriginEpochMs": 1798208808795,
   "viewport": {
     "width": 1440,
     "height": 1000
@@ -13,26 +13,26 @@
     "videoRelPath": "video.mp4",
     "srtRelPath": "video.srt",
     "vttRelPath": "video.vtt",
-    "durationMs": 95600,
-    "rawVideoDurationMs": 95080
+    "durationMs": 99440,
+    "rawVideoDurationMs": 98920
   },
   "segments": {
     "introSplash": {
       "startMs": 2,
-      "endMs": 2485,
-      "durationMs": 2483,
+      "endMs": 2462,
+      "durationMs": 2460,
       "label": "Dimensions, Filtering & Command Palette"
     },
     "gameplay": {
-      "startMs": 2485,
-      "endMs": 91273,
-      "durationMs": 88788,
+      "startMs": 2462,
+      "endMs": 95118,
+      "durationMs": 92656,
       "label": "gameplay"
     },
     "outroSplash": {
-      "startMs": 91273,
-      "endMs": 95126,
-      "durationMs": 3853,
+      "startMs": 95118,
+      "endMs": 98974,
+      "durationMs": 3856,
       "label": "Explore Rotor · Cube Notebook"
     },
     "sections": [
@@ -40,8 +40,8 @@
         "title": "Episode 3: Custom dimensions, header filtering, live search, and saved views",
         "status": "passed",
         "startMs": 0,
-        "endMs": 95128,
-        "durationMs": 95197
+        "endMs": 98976,
+        "durationMs": 99035
       }
     ]
   },
@@ -50,32 +50,36 @@
       "kind": "splash_intro",
       "label": "Dimensions, Filtering & Command Palette",
       "startMs": 2,
-      "endMs": 2485,
+      "endMs": 2462,
       "box": {
-        "x": 165.1,
-        "y": 277.4,
-        "width": 1109.7,
-        "height": 467.1,
-        "normX": 0.1147,
-        "normY": 0.2774,
-        "normWidth": 0.7706,
-        "normHeight": 0.4671
+        "x": 166.1,
+        "y": 280,
+        "width": 1107.8,
+        "height": 466.3,
+        "normX": 0.1154,
+        "normY": 0.28,
+        "normWidth": 0.7693,
+        "normHeight": 0.4663
       },
       "data": {
         "badge": "Episode 3",
         "title": "Dimensions, Filtering & Command Palette",
         "subtitle": "Create custom dimensions, slice with whitelist/blacklist filters, and save custom views.",
-        "commands": ["/ Command Palette", "dim add", "Filter & Search"],
+        "commands": [
+          "/ Command Palette",
+          "dim add",
+          "Filter & Search"
+        ],
         "theme": "system"
       },
       "id": 1,
-      "durationMs": 2483
+      "durationMs": 2460
     },
     {
       "kind": "narration",
       "label": "cue-1",
-      "startMs": 2951,
-      "endMs": 10391,
+      "startMs": 2624,
+      "endMs": 10064,
       "durationMs": 7440,
       "data": {
         "cueIndex": 1,
@@ -88,8 +92,8 @@
     {
       "kind": "narration",
       "label": "cue-2",
-      "startMs": 10852,
-      "endMs": 18932,
+      "startMs": 10525,
+      "endMs": 18605,
       "durationMs": 8080,
       "data": {
         "cueIndex": 2,
@@ -102,8 +106,8 @@
     {
       "kind": "click",
       "label": "palIn",
-      "startMs": 15553,
-      "endMs": 16172,
+      "startMs": 15398,
+      "endMs": 16042,
       "point": {
         "x": 720,
         "y": 174.3,
@@ -127,16 +131,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 10932
+        "glideStartMs": 10586
       },
       "id": 4,
-      "durationMs": 619
+      "durationMs": 644
     },
     {
       "kind": "type",
       "label": "palIn",
-      "startMs": 16172,
-      "endMs": 17092,
+      "startMs": 16042,
+      "endMs": 16965,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -162,13 +166,13 @@
         "text": "dim add Priority"
       },
       "id": 5,
-      "durationMs": 920
+      "durationMs": 923
     },
     {
       "kind": "screenshot",
       "label": "added-priority-dimension",
-      "startMs": 19406,
-      "endMs": 20341,
+      "startMs": 19079,
+      "endMs": 20962,
       "data": {
         "slug": "added-priority-dimension",
         "narrative": "Added a new Priority dimension via the command palette.",
@@ -176,13 +180,13 @@
         "index": 1
       },
       "id": 6,
-      "durationMs": 935
+      "durationMs": 1883
     },
     {
       "kind": "narration",
       "label": "cue-3",
-      "startMs": 20341,
-      "endMs": 27221,
+      "startMs": 20962,
+      "endMs": 27842,
       "durationMs": 6880,
       "data": {
         "cueIndex": 3,
@@ -195,8 +199,8 @@
     {
       "kind": "click",
       "label": "capture",
-      "startMs": 23609,
-      "endMs": 24129,
+      "startMs": 24389,
+      "endMs": 24921,
       "point": {
         "x": 476,
         "y": 969.5,
@@ -220,16 +224,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 20341
+        "glideStartMs": 20962
       },
       "id": 8,
-      "durationMs": 520
+      "durationMs": 532
     },
     {
       "kind": "click",
       "label": "capture",
-      "startMs": 27225,
-      "endMs": 27623,
+      "startMs": 28683,
+      "endMs": 29270,
       "point": {
         "x": 476,
         "y": 969.5,
@@ -253,16 +257,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 24146
+        "glideStartMs": 24935
       },
       "id": 9,
-      "durationMs": 398
+      "durationMs": 587
     },
     {
       "kind": "type",
       "label": "capture",
-      "startMs": 27623,
-      "endMs": 29907,
+      "startMs": 29270,
+      "endMs": 31542,
       "point": {
         "x": 476,
         "y": 969.5,
@@ -288,13 +292,13 @@
         "text": "Review security audit topic:AI status:Open priority:High"
       },
       "id": 10,
-      "durationMs": 2284
+      "durationMs": 2272
     },
     {
       "kind": "click",
       "label": "capture",
-      "startMs": 33040,
-      "endMs": 33643,
+      "startMs": 34744,
+      "endMs": 35451,
       "point": {
         "x": 476,
         "y": 969.5,
@@ -318,16 +322,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 30288
+        "glideStartMs": 31917
       },
       "id": 11,
-      "durationMs": 603
+      "durationMs": 707
     },
     {
       "kind": "click",
       "label": "capture",
-      "startMs": 36287,
-      "endMs": 36834,
+      "startMs": 38439,
+      "endMs": 38836,
       "point": {
         "x": 476,
         "y": 969.5,
@@ -351,16 +355,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 33660
+        "glideStartMs": 35467
       },
       "id": 12,
-      "durationMs": 547
+      "durationMs": 397
     },
     {
       "kind": "type",
       "label": "capture",
-      "startMs": 36834,
-      "endMs": 39440,
+      "startMs": 38836,
+      "endMs": 41426,
       "point": {
         "x": 476,
         "y": 969.5,
@@ -386,13 +390,13 @@
         "text": "Archive legacy benchmarks topic:History status:Done priority:Low"
       },
       "id": 13,
-      "durationMs": 2606
+      "durationMs": 2590
     },
     {
       "kind": "narration",
       "label": "cue-4",
-      "startMs": 39821,
-      "endMs": 46621,
+      "startMs": 41811,
+      "endMs": 48611,
       "durationMs": 6800,
       "data": {
         "cueIndex": 4,
@@ -405,13 +409,13 @@
     {
       "kind": "click",
       "label": "palIn",
-      "startMs": 43885,
-      "endMs": 44797,
+      "startMs": 45730,
+      "endMs": 46528,
       "point": {
         "x": 720,
-        "y": 172.1,
+        "y": 171.4,
         "normX": 0.5,
-        "normY": 0.1721
+        "normY": 0.1714
       },
       "box": {
         "x": 437.7,
@@ -430,16 +434,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 39859
+        "glideStartMs": 41851
       },
       "id": 15,
-      "durationMs": 912
+      "durationMs": 798
     },
     {
       "kind": "type",
       "label": "palIn",
-      "startMs": 44797,
-      "endMs": 45575,
+      "startMs": 46529,
+      "endMs": 47298,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -465,13 +469,13 @@
         "text": "unused topic"
       },
       "id": 16,
-      "durationMs": 778
+      "durationMs": 769
     },
     {
       "kind": "click",
       "label": "palIn",
-      "startMs": 49183,
-      "endMs": 49975,
+      "startMs": 51185,
+      "endMs": 51699,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -495,16 +499,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 45988
+        "glideStartMs": 47715
       },
       "id": 17,
-      "durationMs": 792
+      "durationMs": 514
     },
     {
       "kind": "type",
       "label": "palIn",
-      "startMs": 49975,
-      "endMs": 50778,
+      "startMs": 51699,
+      "endMs": 52508,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -530,13 +534,13 @@
         "text": "rows priority"
       },
       "id": 18,
-      "durationMs": 803
+      "durationMs": 809
     },
     {
       "kind": "screenshot",
       "label": "priority-by-status",
-      "startMs": 51166,
-      "endMs": 52216,
+      "startMs": 52897,
+      "endMs": 54171,
       "data": {
         "slug": "priority-by-status",
         "narrative": "Pivoted the cube to Priority × Status.",
@@ -544,13 +548,13 @@
         "index": 2
       },
       "id": 19,
-      "durationMs": 1050
+      "durationMs": 1274
     },
     {
       "kind": "narration",
       "label": "cue-5",
-      "startMs": 52216,
-      "endMs": 61096,
+      "startMs": 54171,
+      "endMs": 63051,
       "durationMs": 8880,
       "data": {
         "cueIndex": 5,
@@ -563,8 +567,8 @@
     {
       "kind": "click",
       "label": "Hide “Done”",
-      "startMs": 55166,
-      "endMs": 56048,
+      "startMs": 57951,
+      "endMs": 58675,
       "point": {
         "x": 1049,
         "y": 221.9,
@@ -588,16 +592,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 52277
+        "glideStartMs": 54551
       },
       "id": 21,
-      "durationMs": 882
+      "durationMs": 724
     },
     {
       "kind": "screenshot",
       "label": "header-blacklist-filter",
-      "startMs": 61570,
-      "endMs": 62887,
+      "startMs": 63526,
+      "endMs": 64993,
       "data": {
         "slug": "header-blacklist-filter",
         "narrative": "Hid Done notes using the column header context menu.",
@@ -605,13 +609,13 @@
         "index": 3
       },
       "id": 22,
-      "durationMs": 1317
+      "durationMs": 1467
     },
     {
       "kind": "narration",
       "label": "cue-6",
-      "startMs": 62887,
-      "endMs": 68887,
+      "startMs": 64993,
+      "endMs": 70993,
       "durationMs": 6000,
       "data": {
         "cueIndex": 6,
@@ -624,20 +628,20 @@
     {
       "kind": "click",
       "label": "search",
-      "startMs": 66119,
-      "endMs": 66651,
+      "startMs": 68296,
+      "endMs": 68880,
       "point": {
-        "x": 1170.8,
+        "x": 1119.1,
         "y": 26.1,
-        "normX": 0.813,
+        "normX": 0.7771,
         "normY": 0.0261
       },
       "box": {
-        "x": 1075.8,
+        "x": 1024.1,
         "y": 10,
         "width": 190,
         "height": 32.3,
-        "normX": 0.7471,
+        "normX": 0.7112,
         "normY": 0.01,
         "normWidth": 0.1319,
         "normHeight": 0.0323
@@ -649,30 +653,30 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 62888
+        "glideStartMs": 64993
       },
       "id": 24,
-      "durationMs": 532
+      "durationMs": 584
     },
     {
       "kind": "click",
       "label": "search",
-      "startMs": 70355,
-      "endMs": 70726,
+      "startMs": 72755,
+      "endMs": 73159,
       "point": {
-        "x": 1135.8,
+        "x": 1084.1,
         "y": 26.1,
-        "normX": 0.7887,
+        "normX": 0.7528,
         "normY": 0.0261
       },
       "box": {
-        "x": 1019.6,
+        "x": 993.5,
         "y": 10,
-        "width": 246.2,
+        "width": 220.5,
         "height": 32.3,
-        "normX": 0.708,
+        "normX": 0.69,
         "normY": 0.01,
-        "normWidth": 0.171,
+        "normWidth": 0.1532,
         "normHeight": 0.0323
       },
       "target": {
@@ -682,30 +686,30 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 66666
+        "glideStartMs": 68897
       },
       "id": 25,
-      "durationMs": 371
+      "durationMs": 404
     },
     {
       "kind": "type",
       "label": "search",
-      "startMs": 70726,
-      "endMs": 71456,
+      "startMs": 73159,
+      "endMs": 73880,
       "point": {
-        "x": 1145.5,
+        "x": 1111.2,
         "y": 26.1,
-        "normX": 0.7955,
+        "normX": 0.7717,
         "normY": 0.0261
       },
       "box": {
-        "x": 1025.1,
+        "x": 1008.4,
         "y": 10,
-        "width": 240.6,
+        "width": 205.7,
         "height": 32.3,
-        "normX": 0.7119,
+        "normX": 0.7003,
         "normY": 0.01,
-        "normWidth": 0.1671,
+        "normWidth": 0.1429,
         "normHeight": 0.0323
       },
       "target": {
@@ -717,13 +721,13 @@
         "text": "security"
       },
       "id": 26,
-      "durationMs": 730
+      "durationMs": 721
     },
     {
       "kind": "screenshot",
       "label": "live-search",
-      "startMs": 71975,
-      "endMs": 73165,
+      "startMs": 74402,
+      "endMs": 75614,
       "data": {
         "slug": "live-search",
         "narrative": "Live search filtering cells while preserving the Priority × Status grid.",
@@ -731,13 +735,13 @@
         "index": 4
       },
       "id": 27,
-      "durationMs": 1190
+      "durationMs": 1212
     },
     {
       "kind": "narration",
       "label": "cue-7",
-      "startMs": 73183,
-      "endMs": 79023,
+      "startMs": 75633,
+      "endMs": 81473,
       "durationMs": 5840,
       "data": {
         "cueIndex": 7,
@@ -750,13 +754,13 @@
     {
       "kind": "click",
       "label": "palIn",
-      "startMs": 76899,
-      "endMs": 77399,
+      "startMs": 79821,
+      "endMs": 80312,
       "point": {
         "x": 720,
-        "y": 171.4,
+        "y": 174.3,
         "normX": 0.5,
-        "normY": 0.1714
+        "normY": 0.1742
       },
       "box": {
         "x": 437.7,
@@ -775,16 +779,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 73231
+        "glideStartMs": 75676
       },
       "id": 29,
-      "durationMs": 500
+      "durationMs": 491
     },
     {
       "kind": "type",
       "label": "palIn",
-      "startMs": 77399,
-      "endMs": 78024,
+      "startMs": 80312,
+      "endMs": 80931,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -810,13 +814,13 @@
         "text": "unfilter"
       },
       "id": 30,
-      "durationMs": 625
+      "durationMs": 619
     },
     {
       "kind": "click",
       "label": "palIn",
-      "startMs": 81612,
-      "endMs": 82090,
+      "startMs": 84928,
+      "endMs": 85441,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -840,16 +844,16 @@
       },
       "data": {
         "button": "left",
-        "glideStartMs": 78444
+        "glideStartMs": 81347
       },
       "id": 31,
-      "durationMs": 478
+      "durationMs": 513
     },
     {
       "kind": "type",
       "label": "palIn",
-      "startMs": 82090,
-      "endMs": 83264,
+      "startMs": 85441,
+      "endMs": 86619,
       "point": {
         "x": 720,
         "y": 171.4,
@@ -875,13 +879,13 @@
         "text": "view new Priority Board"
       },
       "id": 32,
-      "durationMs": 1174
+      "durationMs": 1178
     },
     {
       "kind": "screenshot",
       "label": "saved-priority-board",
-      "startMs": 83652,
-      "endMs": 84810,
+      "startMs": 87013,
+      "endMs": 88657,
       "data": {
         "slug": "saved-priority-board",
         "narrative": "Saved the custom Priority × Status layout as Priority Board.",
@@ -889,13 +893,13 @@
         "index": 5
       },
       "id": 33,
-      "durationMs": 1158
+      "durationMs": 1644
     },
     {
       "kind": "narration",
       "label": "cue-8",
-      "startMs": 84810,
-      "endMs": 90810,
+      "startMs": 88657,
+      "endMs": 94657,
       "durationMs": 6000,
       "data": {
         "cueIndex": 8,
@@ -908,8 +912,8 @@
     {
       "kind": "splash_outro",
       "label": "Explore Rotor · Cube Notebook",
-      "startMs": 91273,
-      "endMs": 95126,
+      "startMs": 95118,
+      "endMs": 98974,
       "box": {
         "x": 168.4,
         "y": 245.9,
@@ -937,7 +941,7 @@
         }
       },
       "id": 35,
-      "durationMs": 3853
+      "durationMs": 3856
     }
   ]
 }

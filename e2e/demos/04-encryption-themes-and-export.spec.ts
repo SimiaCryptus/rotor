@@ -95,7 +95,12 @@ test("Episode 4: AES note encryption, OKLCH themes, snapshots, and single-file e
   await expect(secretCard).toBeVisible();
 
   await narrator.speakDuring(page, NARRATION.encrypt, async () => {
-    await demoClick(page, secretCard, paced, 350);
+    await demoClick(
+      page,
+      secretCard.getByRole("button", { name: "Open details editor" }),
+      paced,
+      350,
+    );
     await expect(page.locator("#editor.open")).toBeVisible();
     await demoClick(
       page,
@@ -103,8 +108,8 @@ test("Episode 4: AES note encryption, OKLCH themes, snapshots, and single-file e
       paced,
       350,
     );
-    const pw1 = page.locator('input[aria-label="Password"]');
-    const pw2 = page.locator('input[aria-label="Repeat password"]');
+    const pw1 = page.getByLabel("Password", { exact: true });
+    const pw2 = page.getByLabel("Repeat password", { exact: true });
     await expect(pw1).toBeVisible();
     await demoType(page, pw1, "RotorVault#2026!", paced, 300);
     await demoType(page, pw2, "RotorVault#2026!", paced, 300);
