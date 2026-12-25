@@ -1,0 +1,19 @@
+# Rotor — Agent Guide
+
+> A single-file local-first notebook where notes live in a multi-dimensional cube: rotate dimensions across rows, columns, and filters, inspect and transform `.rotor` cubes headlessly with the zero-dependency Node.js CLI, encrypt notes locally, and review optional AI agent proposals.
+
+## Agent Onboarding
+
+- [Node.js CLI & Scripting Reference (Markdown)](https://rotor.cognotik.com/docs/cli.md): Download and run the single-file zero-dependency `rotor.mjs` CLI and ES module library to create notebooks, manage dimensions and records, query coordinates, project pivot tables, and validate invariants.
+
+## Agent Entry Points
+
+- [Standalone Node.js CLI & Library](https://rotor.cognotik.com/rotor.mjs): Single-file, zero-dependency Node.js 22+ ES module (`curl -fsSL https://rotor.cognotik.com/rotor.mjs -o rotor.mjs`; run `node rotor.mjs --help`).
+- [Rotor Notebook App](https://rotor.cognotik.com/): Offline-capable multi-dimensional cube notebook in the browser.
+- [Embeddable Library](https://rotor.cognotik.com/lib/rotor.js): Standalone browser module (`<rotor-view>`) for embedding interactive cube views.
+
+## Related
+
+- [llms.txt](https://rotor.cognotik.com/llms.txt): Site discovery index for LLMs.
+- [Tool Overview](https://tools.cognotik.com/rotor/): Standalone overview, demos, and showcase video on Cognotik Tools.
+- [Source Repository](https://github.com/SimiaCryptus/Rotor): Open-source repository for Rotor.
